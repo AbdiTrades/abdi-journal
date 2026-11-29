@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdi Trades Trading Journal</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#667085;--line:#d9e0ea;--navy:#0b1f3a;--gold:#c9a227;--win:#1b7a4b;--loss:#b3261e;--winbg:#dcf2e4;--lossbg:#f9dedb;--open:#fff3c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e8edf3;--mute:#94a3b8;--line:#2b3947;--gold:#e0b84a;--win:#4cc38a;--loss:#ff7b72;--winbg:#163226;--lossbg:#3a1d1b;--open:#3b3315}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--card:#18222e;--ink:#e8edf3;--mute:#94a3b8;--line:#2b3947;--gold:#e0b84a;--win:#4cc38a;--loss:#ff7b72;--winbg:#163226;--lossbg:#3a1d1b;--open:#3b3315}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:16px 18px;border-bottom:3px solid var(--gold)}
+.top h1{margin:0;font:700 24px Georgia,"Times New Roman",serif}.top p{margin:2px 0 0;color:#cbd5e1;font-size:12px}
+.wrap{max-width:1150px;margin:0 auto;padding:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.c small{color:var(--mute);display:block;font-size:11px}.c b{font:700 21px Georgia,serif}
+.c.k{border:2px solid var(--gold)}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:12px}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.p h2{margin:0 0 8px;font:700 15px Georgia,serif}
+.legend{display:flex;gap:12px;justify-content:center;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+label{display:block;color:var(--mute);font-size:11px;margin-bottom:2px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+textarea{resize:vertical;min-height:50px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 14px;cursor:pointer;font-weight:700}
+.seg .on.P,.seg .on.ok{background:var(--winbg);color:var(--win)}.seg .on.L,.seg .on.no{background:var(--lossbg);color:var(--loss)}.seg .on.O{background:var(--open)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.slot{border:2px dashed var(--line);border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);cursor:pointer;overflow:hidden;position:relative;margin:0;font-size:13px}
+.slot.act{border-color:var(--gold)}.slot img{width:100%;max-height:220px;object-fit:contain;display:block}
+.slot input{display:none}
+.btn{background:var(--gold);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}
+.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:4px 10px;font-size:12px}
+.day{margin-bottom:14px}
+.dh{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;background:var(--navy);color:#fff;border-radius:10px 10px 0 0;padding:8px 12px;font-size:13px}
+.dh b{font-family:Georgia,serif}
+.t{background:var(--card);border:1px solid var(--line);border-top:0;padding:10px 12px}
+.t:last-child{border-radius:0 0 10px 10px}
+.t .h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.bd{border-radius:6px;padding:2px 10px;font-weight:700;font-size:12px}
+.bd.P{background:var(--winbg);color:var(--win)}.bd.L{background:var(--lossbg);color:var(--loss)}.bd.O{background:var(--open)}
+.tags{color:var(--mute);font-size:12px}
+.th{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.th figure{margin:0}.th img{height:110px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.th figcaption{font-size:11px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:26px;border:1px dashed var(--line);border-radius:12px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:12px}
+#lb img{max-width:100%;max-height:100%}
+#nav{background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:0 10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+#nav a{padding:12px 16px;color:var(--mute);text-decoration:none;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent}
+#nav a.on{color:var(--ink);border-color:var(--gold)}
+.view{display:none}.view.on{display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dw{text-align:center;font-size:11px;color:var(--mute)}
+.cd{min-height:66px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12px;display:flex;flex-direction:column;gap:2px;cursor:pointer;overflow:hidden}
+.cd.w{background:var(--winbg);color:var(--win)}.cd.l{background:var(--lossbg);color:var(--loss)}.cd small{color:var(--mute);font-size:10px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.sc{overflow-x:auto}table.m{width:100%;border-collapse:collapse;min-width:420px}table.m th,table.m td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}table.m th:first-child,table.m td:first-child{text-align:left}table.m th{color:var(--mute);font-size:11px}
+#auth{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}.ab a{font-size:12px;color:var(--mute)}
+.top{position:relative}.ub{position:absolute;right:14px;top:14px;font-size:12px;color:#cbd5e1;display:flex;gap:8px;align-items:center}
+#who{font-weight:700;color:#fff;cursor:pointer}.sig{text-align:center;color:var(--mute);font-size:12px;padding:18px 10px}
+#msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="ub"><span id="who"></span><button class="btn gh sm" id="so" style="color:#fff;border-color:#64748b">Sign out</button></div><h1>Abdi Trades Trading Journal</h1><p><span id="hi"></span>Created by <b>@abdi_trades</b> · Log each trade with before and after TradingView screenshots.</p></div>
+<nav id="nav"><a href="#dashboard">Dashboard</a><a href="#new">New trade</a><a href="#journal">Journal</a><a href="#calendar">Calendar</a><a href="#metrics">Metrics</a></nav>
+<div class="wrap">
+<div id="msg"></div>
+<section id="v-dashboard" class="view"><div class="cards" id="cards"></div>
+<div class="row">
+ <div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div>
+ <div class="p"><h2>Account balance by day</h2><div id="eq"></div></div>
+</div></section><section id="v-new" class="view"><div class="p" style="margin-bottom:14px">
+ <h2 id="ft">New trade</h2>
+ <div class="g">
+  <div><label>Date</label><input type="date" id="date"></div>
+  <div><label>Starting balance ($)</label><input type="number" step="0.01" id="start"></div>
+  <div><label>Pair</label><input value="XAUUSD" disabled></div>
+ </div>
+ <div class="g">
+  <div><label>Result (choose)</label><div class="seg" id="res"><button data-v="P" class="P">Profit</button><button data-v="L" class="L">Loss</button><button data-v="O" class="O">Open</button></div></div>
+  <div><label>RR</label><input type="number" step="0.1" min="0" id="rr" value="2"></div>
+  <div><label>Risk money ($)</label><input type="number" step="0.01" min="0" id="risk" value="10"></div>
+  <div><label>Won / lost ($)</label><input id="amt" disabled></div>
+  <div><label>All rules followed</label><div class="seg" id="rules"><button data-v="1" class="ok on">✓</button><button data-v="0" class="no">✗</button></div></div>
+ </div>
+ <div class="g">
+  <div><label>Entry type</label><select id="entry"><option>Confirmation</option><option>Aggressive</option></select></div>
+  <div><label>Trend</label><select id="trend"><option>Bullish</option><option>Bearish</option><option>Ranging</option></select></div>
+  <div><label>Session traded</label><select id="sess"><option>Asian</option><option selected>London</option><option>New York</option><option>London/NY overlap</option></select></div>
+  <div><label>Exit session</label><select id="exit"><option>Asian</option><option selected>London</option><option>New York</option><option>London/NY overlap</option></select></div>
+  <div><label>News</label><select id="news"><option>Confirmed</option><option>Not confirmed</option><option>No news</option></select></div>
+ </div>
+ <div class="slots">
+  <label class="slot" id="s-before"><input type="file" accept="image/*" data-s="before"><span>Before trading screenshot<br>Click to choose, or paste (Ctrl+V)</span></label>
+  <label class="slot" id="s-after"><input type="file" accept="image/*" data-s="after"><span>After trading screenshot<br>Click to choose, or paste (Ctrl+V)</span></label>
+ </div>
+ <div style="margin-bottom:10px"><label>Notes</label><textarea id="note" placeholder="Why you took the trade, what you learned"></textarea></div>
+ <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button>
+</div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
+</div>
+<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal</footer>
+<div id="auth"><div class="p ab"><h2>Abdi Trades Trading Journal</h2><p style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
+<label for="un">Username (needed only when creating an account)</label><input id="un" autocomplete="username" maxlength="21" placeholder="e.g. abdi_trades"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password (6+ characters)</label><input id="pw" type="password" autocomplete="current-password">
+<div id="aerr"></div><button class="btn" id="si">Sign in</button><button class="btn gh" id="su">Create account</button><button class="btn gh" id="gg">Continue with Google</button><p><a href="#" id="fp">Forgot password?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b></p></div></div>
+<div id="lb"><img alt="Screenshot"></div>
+<script type="module">
+import { firebaseConfig } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+var S={start:100,trades:[]},edit=null,uid=null,auth,db,unT,unS,unP,UN="",EM="",asked=false,D={res:"P",rules:true,before:null,after:null},act="before";
+function $(i){return document.getElementById(i)}
+function num(v){v=parseFloat(v);return isNaN(v)?0:v}
+function money(v){return (v<0?"-":"")+"$"+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function sg(v){return (v>0?"+":"")+money(v)}
+function cl(v){return v>0?"pos":v<0?"neg":""}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rid(){return Math.random().toString(36).slice(2,9)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
+function msg(t){$("msg").textContent=t}
+function err(e){msg("Error: "+(e&&e.message?e.message:e))}
+function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
+function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
+function askName(){
+  if(!uid)return;
+  var n=prompt("Choose a username (3-20 letters, numbers or _):",UN);
+  if(n===null)return;n=n.trim().replace(/^@/,"");
+  if(!validName(n)){msg("Username must be 3-20 letters, numbers or underscores.");return}
+  set(ref(db,"users/"+uid+"/profile/username"),n).catch(err);
+}
+function calc(){
+  var cs=S.trades.filter(function(t){return t.res!=="O"}),m={};
+  cs.forEach(function(t){m[t.date]=(m[t.date]||0)+amt(t)});
+  var bal=num(S.start),days=Object.keys(m).sort().map(function(d){var i=bal;bal+=m[d];return{date:d,init:i,pl:m[d],close:bal}});
+  var map={};days.forEach(function(d){map[d.date]=d});
+  return{cs:cs,days:days,map:map,bal:bal}
+}
+function render(){
+  var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.length-w,n=c.cs.length;
+  var net=c.bal-num(S.start),open=S.trades.length-n;
+  var avg=n?c.cs.reduce(function(s,t){return s+num(t.rr)},0)/n:0,rl=n?c.cs.filter(function(t){return t.rules}).length/n:0;
+  var cd=[["Account balance",money(c.bal),"k",""],["Net profit / loss",sg(net),"",cl(net)],["Total trades",n,"",""],["Win trades",w,"","pos"],["Loss trades",l,"","neg"],["Win rate",(n?Math.round(w/n*100):0)+"%","",""],["Average RR",avg.toFixed(2),"",""],["Rules followed",Math.round(rl*100)+"%","",""],["Open trades",open,"",""]];
+  $("cards").innerHTML=cd.map(function(x){return '<div class="c '+x[2]+'"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b></div>'}).join("");
+  var C=2*Math.PI*40,wl=n?C*w/n:0;
+  $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(n?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(n?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(n?Math.round(w/n*100):0)+'%</text></svg>';
+  var pts=[num(S.start)].concat(c.days.map(function(d){return d.close}));
+  if(pts.length<2){$("eq").innerHTML='<div class="empty">Save your first closed trade to see the balance curve.</div>'}
+  else{var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),r=mx-mn||1,W=560,H=150,P=14;
+   var xy=pts.map(function(v,i){return[P+i*(W-2*P)/(pts.length-1),H-P-(v-mn)/r*(H-2*P)]});
+   $("eq").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto"><polyline fill="none" stroke="var(--gold)" stroke-width="2.5" points="'+xy.map(function(p){return p.join(",")}).join(" ")+'"/>'+xy.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="var(--navy)" stroke="var(--gold)" stroke-width="1.5"/>'}).join("")+'<text x="'+P+'" y="12" font-size="11" fill="var(--mute)">'+money(mx)+'</text><text x="'+P+'" y="'+(H-2)+'" font-size="11" fill="var(--mute)">'+money(mn)+'</text></svg>'}
+  var ds=Object.keys(S.trades.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h="";
+  if(!ds.length)h='<div class="empty">No trades yet. Open “New trade” in the menu to add one.</div>';
+  ds.forEach(function(d){
+    var di=c.map[d],ts=S.trades.filter(function(t){return t.date===d});
+    h+='<div class="day" id="d-'+d+'"><div class="dh"><span><b>'+esc(d)+'</b></span>'+(di?'<span>Initial '+money(di.init)+'</span><span>Day <b class="'+(di.pl>=0?"":"")+'">'+sg(di.pl)+'</b></span><span>Closing <b>'+money(di.close)+'</b></span>':'<span>Open trades only</span>')+'</div>';
+    ts.forEach(function(t){
+      var a=amt(t),lab=t.res==="P"?"Profit":t.res==="L"?"Loss":"Open";
+      h+='<div class="t" data-id="'+t.id+'"><div class="h"><span class="bd '+t.res+'">'+lab+'</span>'+(t.res==="O"?'':'<b class="'+cl(a)+'">'+sg(a)+'</b>')+'<span class="tags">RR '+esc(t.rr)+' · Risk '+money(num(t.risk))+' · XAUUSD · '+esc(t.entry)+' · '+esc(t.trend)+' · '+esc(t.sess)+' → '+esc(t.exit)+' · News: '+esc(t.news)+' · Rules '+(t.rules?'✓':'✗')+'</span><span style="margin-left:auto"><button class="btn gh sm" data-e="1">Edit</button> <button class="btn gh sm" data-x="1">Delete</button></span></div>'+(t.note?'<div>'+esc(t.note)+'</div>':'')+
+      ((t.before||t.after)?'<div class="th">'+(t.before?'<figure><img src="'+esc(t.before.url)+'" alt="Before trading" data-z="1"><figcaption>Before</figcaption></figure>':'')+(t.after?'<figure><img src="'+esc(t.after.url)+'" alt="After trading" data-z="1"><figcaption>After</figcaption></figure>':'')+'</div>':'')+'</div>';
+    });
+    h+='</div>';
+  });
+  $("journal").innerHTML=h;renderCal(c);renderMet(c);
+}
+function slot(n){
+  var s=$("s-"+n),im=D[n];
+  s.querySelector("img")&&s.querySelector("img").remove();
+  s.querySelector("span").style.display=im?"none":"";
+  if(im){var i=document.createElement("img");i.src=im.url;i.alt=n+" screenshot";s.appendChild(i)}
+}
+function seg(id,v){[].forEach.call($(id).children,function(b){b.classList.toggle("on",b.dataset.v===String(v))})}
+function preview(){var t={res:D.res,risk:$("risk").value,rr:$("rr").value};$("amt").value=D.res==="O"?"Open trade":sg(amt(t))}
+function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,800/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var q=.72,d=c.toDataURL("image/jpeg",q);while(d.length>150000&&q>.3){q-=.1;d=c.toDataURL("image/jpeg",q)}ok(d)};im.onerror=no;im.src=u})}
+async function take(n,f){
+  if(!f||f.type.indexOf("image/")!==0)return;
+  msg("Adding screenshot…");
+  try{D[n]={url:await shrink(f)};msg("");slot(n)}
+  catch(e){msg("Could not add that image.")}
+}
+function reset(){
+  edit=null;D={res:"P",rules:true,before:null,after:null};
+  $("date").value=today();$("rr").value=2;$("risk").value=10;$("note").value="";$("ft").textContent="New trade";$("save").textContent="Save trade";
+  seg("res","P");seg("rules","1");slot("before");slot("after");preview();
+}
+$("res").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.res=b.dataset.v;seg("res",D.res);preview()};
+$("rules").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.rules=b.dataset.v==="1";seg("rules",b.dataset.v)};
+$("rr").oninput=$("risk").oninput=preview;
+$("start").onchange=function(){if(uid)set(ref(db,"users/"+uid+"/settings/start"),num(this.value)).catch(err)};
+document.querySelectorAll(".slot input").forEach(function(i){
+  i.onchange=function(){take(i.dataset.s,i.files[0]);i.value=""};
+  i.parentNode.addEventListener("click",function(){act=i.dataset.s;$("s-before").classList.toggle("act",act==="before");$("s-after").classList.toggle("act",act==="after")});
+});
+document.addEventListener("paste",function(e){
+  var it=[].filter.call(e.clipboardData?e.clipboardData.items:[],function(x){return x.type.indexOf("image/")===0})[0];
+  if(it){e.preventDefault();take(D.before&&!D.after&&act==="before"?"after":act,it.getAsFile())}
+});
+$("clr").onclick=reset;
+$("save").onclick=function(){
+  if(!$("date").value){msg("Choose a date.");return}
+  var t={id:edit||rid(),date:$("date").value,res:D.res,rr:num($("rr").value),risk:num($("risk").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,rules:D.rules,note:$("note").value.trim(),before:D.before,after:D.after};
+  if(!uid)return;
+  set(ref(db,"users/"+uid+"/trades/"+t.id),t).then(function(){msg("Trade saved to your account.")}).catch(err);
+  reset();go("journal");
+};
+$("journal").onclick=function(e){
+  var el=e.target.closest("[data-id]");if(!el)return;var id=el.dataset.id;
+  if(e.target.dataset.z){$("lb").querySelector("img").src=e.target.src;$("lb").style.display="flex";return}
+  if(e.target.dataset.x){if(confirm("Delete this trade?")){remove(ref(db,"users/"+uid+"/trades/"+id)).catch(err)}return}
+  if(e.target.dataset.e){
+    var t=S.trades.filter(function(x){return x.id===id})[0];edit=id;D={res:t.res,rules:t.rules,before:t.before||null,after:t.after||null};
+    $("date").value=t.date;$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";
+    ["entry","trend","sess","exit","news"].forEach(function(k){$(k).value=t[k]});
+    $("ft").textContent="Edit trade (add the after screenshot and result)";$("save").textContent="Update trade";
+    seg("res",D.res);seg("rules",D.rules?"1":"0");slot("before");slot("after");preview();go("new");
+  }
+};
+$("lb").onclick=function(){this.style.display="none"};
+var VIEWS=["dashboard","new","journal","calendar","metrics"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
+function go(v){location.hash=v}
+function route(){var v=location.hash.slice(1);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+function p2(n){return String(n).padStart(2,"0")}
+function renderCal(c){
+  var y=CM.getFullYear(),m=CM.getMonth(),pre=y+"-"+p2(m+1),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
+  var md=c.days.filter(function(d){return d.date.indexOf(pre)===0}),mp=md.reduce(function(s,d){return s+d.pl},0),wd=md.filter(function(d){return d.pl>0}).length;
+  var h='<div class="calh"><button class="btn gh sm" data-m="-1">‹ Prev</button><b>'+esc(CM.toLocaleString(undefined,{month:"long",year:"numeric"}))+'</b><button class="btn gh sm" data-m="1">Next ›</button></div><p style="text-align:center;margin:0 0 8px">Month profit / loss <b class="'+cl(mp)+'">'+sg(mp)+'</b> · Trading days '+md.length+' · Winning days '+wd+'</p><div class="cal">'+DN.map(function(d){return '<div class="dw">'+d+'</div>'}).join("");
+  for(var i=0;i<first;i++)h+="<div></div>";
+  for(var d=1;d<=dim;d++){
+    var k=pre+"-"+p2(d),di=c.map[k],n=S.trades.filter(function(t){return t.date===k}).length;
+    h+='<div class="cd '+(di?(di.pl>0?"w":di.pl<0?"l":""):"")+'" data-d="'+k+'"><span>'+d+'</span>'+(di?'<b>'+sg(di.pl)+'</b>':'')+(n?'<small>'+n+' trade'+(n>1?'s':'')+'</small>':'')+'</div>';
+  }
+  $("cal").innerHTML=h+"</div>";
+}
+$("cal").onclick=function(e){
+  var b=e.target.closest("[data-m]");if(b){CM.setMonth(CM.getMonth()+num(b.dataset.m));render();return}
+  var d=e.target.closest("[data-d]");if(d&&S.trades.some(function(t){return t.date===d.dataset.d})){go("journal");setTimeout(function(){var el=$("d-"+d.dataset.d);if(el)el.scrollIntoView()},150)}
+};
+function renderMet(c){
+  var cs=c.cs.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),W=cs.filter(function(t){return t.res==="P"}),L=cs.filter(function(t){return t.res==="L"});
+  var gw=W.reduce(function(s,t){return s+amt(t)},0),gl=-L.reduce(function(s,t){return s+amt(t)},0),am=cs.map(amt);
+  var sw=0,sl=0,cw=0,cL=0;cs.forEach(function(t){if(t.res==="P"){cw++;cL=0}else{cL++;cw=0}sw=Math.max(sw,cw);sl=Math.max(sl,cL)});
+  var pk=num(S.start),dd=0,bal=pk;c.days.forEach(function(d){bal=d.close;pk=Math.max(pk,bal);dd=Math.max(dd,pk-bal)});
+  var kp=[["Profit factor",gl?(gw/gl).toFixed(2):gw?"∞":"0"],["Average win",money(W.length?gw/W.length:0)],["Average loss",money(L.length?-gl/L.length:0)],["Best trade",sg(am.length?Math.max.apply(null,am):0)],["Worst trade",sg(am.length?Math.min.apply(null,am):0)],["Longest win streak",sw],["Longest loss streak",sl],["Max drawdown",money(dd)]];
+  var h='<div class="cards">'+kp.map(function(x){return '<div class="c"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+"</div>";
+  function grp(title,fn){
+    var o={};cs.forEach(function(t){var k=fn(t);(o[k]=o[k]||[]).push(t)});
+    var ks=Object.keys(o);if(!ks.length)return"";
+    return '<div class="p sc" style="margin-bottom:12px"><h2>'+title+'</h2><table class="m"><tr><th>Group</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net P/L</th></tr>'+ks.map(function(k){var a=o[k],w=a.filter(function(t){return t.res==="P"}).length,n=a.reduce(function(s,t){return s+amt(t)},0);return '<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+w+'</td><td>'+(a.length-w)+'</td><td>'+Math.round(w/a.length*100)+'%</td><td class="'+cl(n)+'">'+sg(n)+'</td></tr>'}).join("")+'</table></div>';
+  }
+  h+=grp("By entry type",function(t){return t.entry})+grp("By trend",function(t){return t.trend})+grp("By session traded",function(t){return t.sess})+grp("By exit session",function(t){return t.exit})+grp("By news",function(t){return t.news})+grp("By rules followed",function(t){return t.rules?"✓ Rules followed":"✗ Rules broken"})+grp("By day of week",function(t){return DN[new Date(t.date+"T00:00:00").getDay()]});
+  $("met").innerHTML=cs.length?h:h+'<div class="empty">Close a few trades to see your breakdowns.</div>';
+}
+reset();render();route();
+var cfgOk=firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.apiKey.indexOf("PASTE")!==0&&firebaseConfig.databaseURL&&firebaseConfig.databaseURL.indexOf("PASTE")!==0;
+function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").replace(/-/g," "):"Something went wrong")}
+if(!cfgOk){$("aerr").textContent="Setup needed: paste your Firebase details, including databaseURL, into firebase-config.js."}
+else{
+  var app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
+  $("si").onclick=function(){signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(aerr)};
+  $("su").onclick=function(){
+    var n=$("un").value.trim().replace(/^@/,"");
+    if(!validName(n)){$("aerr").textContent="Choose a username: 3-20 letters, numbers or underscores.";return}
+    createUserWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(aerr)};
+  $("who").onclick=askName;$("who").title="Click to change your username";
+  $("gg").onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(aerr)};
+  $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
+  $("so").onclick=function(){signOut(auth)};
+  onAuthStateChanged(auth,function(u){
+    if(unT){unT();unS();unP()}
+    if(!u){uid=null;S={start:100,trades:[]};$("auth").style.display="flex";UN="";EM="";asked=false;showName();render();return}
+    uid=u.uid;EM=u.email||"";$("auth").style.display="none";showName();$("aerr").textContent="";msg("Saved to your account.");
+    unT=onValue(ref(db,"users/"+uid+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
+    unS=onValue(ref(db,"users/"+uid+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;render()},err);
+    unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked){asked=true;askName()}},err);
+  });
+}
+</script>
+</body>
+</html>
