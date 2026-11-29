@@ -171,6 +171,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .kd{display:grid;grid-template-columns:84px 84px 1fr 52px;gap:8px;align-items:center;font-size:12px;margin-top:8px}
 .kb{position:relative;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px}.kb i{display:block;height:100%;border-radius:5px}
 .kb u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--gold);border-radius:2px}
+.adv summary{cursor:pointer;color:var(--mute);margin:2px 0 10px;font-size:13px}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -216,7 +217,21 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button>
 </div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
 <section id="v-calculator" class="view">
- <div class="p" style="margin-bottom:14px"><h2>Position size &amp; risk calculator</h2>
+ <div class="p" style="margin-bottom:14px"><h2>Quick pips &amp; profit / loss calculator</h2>
+  <p class="hint">Type your entry price, stop loss, target and lot size. Buy or sell is worked out for you.</p>
+  <div class="g">
+   <div><label>Pair</label><select id="qpair"></select></div>
+   <div><label>Current / entry price</label><input type="number" step="any" inputmode="decimal" id="qen"></div>
+   <div><label>Stop loss price</label><input type="number" step="any" inputmode="decimal" id="qsl"></div>
+   <div><label>Target price</label><input type="number" step="any" inputmode="decimal" id="qtp"></div>
+   <div><label>Lot size</label><input type="number" step="0.01" min="0" inputmode="decimal" id="qlots" value="0.10"></div>
+  </div>
+  <details class="adv"><summary>Pip size and contract size (change if your broker is different)</summary><div class="g"><div><label>Pip size (price move)</label><input type="number" step="any" id="qpip"></div><div><label>Contract size (units per lot)</label><input type="number" step="any" id="qcs"></div></div></details>
+  <div class="warn" id="qwarn"></div>
+  <div class="cards" id="qout"></div>
+  <p class="hint" id="qnote" style="margin:10px 0 0"></p>
+ </div>
+ <div class="p" style="margin-bottom:14px"><h2>Lot size calculator (from your risk)</h2>
   <p class="hint" id="cnote"></p>
   <div class="g">
    <div><label>Pair</label><select id="cpair"></select></div>
@@ -234,16 +249,6 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
   </div>
   <div class="warn" id="cwarn"></div>
   <div class="cards" id="cout"></div>
- </div>
- <div class="p"><h2>Pips &amp; profit / loss calculator</h2>
-  <p class="hint">Uses the pair, pip size and contract size above.</p>
-  <div class="g">
-   <div><label>Direction</label><div class="seg" id="pdir"><button data-v="B" class="P on">Buy</button><button data-v="S" class="L">Sell</button></div></div>
-   <div><label>Entry price</label><input type="number" step="any" id="pen"></div>
-   <div><label>Exit price</label><input type="number" step="any" id="pex"></div>
-   <div><label>Lot size</label><input type="number" step="0.01" min="0" id="plots" value="0.10"></div>
-  </div>
-  <div class="cards" id="pout"></div>
  </div>
  <div class="p" style="margin-top:14px"><h2>Consistency calculator</h2>
   <p class="hint">Checks the common prop-firm rule that your best day must not be more than a set % of your total profit. Firms differ (some compare to total profit, some to the profit target), so check your firm’s rule and edit the numbers if needed.</p>
@@ -271,7 +276,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v13</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v14</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
@@ -507,11 +512,19 @@ function calcSize(){
     cd("Lot size",ok&&mon?n2(lr,2):"—","","k")+cd("Risk at this lot",ok&&lr?"$"+n2(act,2):"—","neg")+cd("Potential profit",tpp&&lr?"$"+n2(pr,2):"—","pos");
   if(ok&&mon&&lr===0)$("cwarn").textContent="Risk is too small for even 0.01 lot at this stop loss. Raise the risk or tighten the stop.";
 }
-function calcPnl(){
-  var p=pairOf($("cpair").value),en=num($("pen").value),ex=num($("pex").value),lots=num($("plots").value),pip=num($("cpip").value),cs=num($("ccs").value),bal=num($("cbal").value);
-  var ok=en&&ex&&lots&&pip,pips=ok?(PD==="B"?ex-en:en-ex)/pip:0,v=pv(p,ex||en,pip,cs),pl=pips*lots*v,pc=bal?pl/bal*100:0;
-  $("pout").innerHTML=cd("Pips",ok?(pips>0?"+":"")+n2(pips,1):"—",cl(pips))+cd("Profit / loss",ok&&v?sg(pl):"—",cl(pl),"k")+cd("Pip value / lot",v?"$"+n2(v,2):"—")+cd("% of balance",ok&&v&&bal?(pc>0?"+":"")+n2(pc,2)+"%":"—",cl(pl));
+function pxs(v){return String(+v.toFixed(5))}
+function calcQuick(){
+  var p=pairOf($("qpair").value),en=num($("qen").value),sl=num($("qsl").value),tp=num($("qtp").value),lots=num($("qlots").value),pip=num($("qpip").value),cs=num($("qcs").value),w="";
+  var dir=sl?(sl<en?"B":"S"):tp?(tp>en?"B":"S"):"";
+  if(en&&sl&&sl===en)w="Stop loss cannot be the same as the entry price.";
+  else if(en&&tp&&dir&&((dir==="B"&&tp<=en)||(dir==="S"&&tp>=en)))w="The target is on the wrong side of your entry. Your stop loss is "+(dir==="B"?"below":"above")+" entry, so the target must be "+(dir==="B"?"above":"below")+" it.";
+  $("qwarn").textContent=w;
+  var v=pv(p,en,pip,cs),ok=!w&&en&&pip&&v&&lots,slp=ok&&sl?Math.abs(en-sl)/pip:0,tpp=ok&&tp?Math.abs(tp-en)/pip:0,loss=slp*lots*v,profit=tpp*lots*v;
+  $("qout").innerHTML=cd("Trade type",en&&dir?(dir==="B"?"BUY":"SELL"):"—",dir==="B"?"pos":dir==="S"?"neg":"")+cd("Risked pips",slp?n2(slp,1):"—")+cd("Target pips",tpp?n2(tpp,1):"—")+
+    cd("Loss if stopped",slp?"-$"+n2(loss,2):"—","neg","k")+cd("Profit at target",tpp?"+$"+n2(profit,2):"—","pos","k")+cd("Risk : Reward",slp&&tpp?"1 : "+n2(tpp/slp,2):"—")+
+    cd("Price distance",en&&(sl||tp)?(sl?"SL "+pxs(Math.abs(en-sl)):"")+(sl&&tp?" · ":"")+(tp?"TP "+pxs(Math.abs(tp-en)):""):"—")+cd("Value per pip (your lots)",v&&lots?"$"+n2(v*lots,2):"—");
 }
+function fillQuick(){var p=pairOf($("qpair").value);$("qpip").value=p.pip;$("qcs").value=p.cs;$("qnote").textContent=p.n+": "+p.nt+" Brokers differ, so check the pip size and contract size.";calcQuick()}
 function kFill(){
   var ds=lastC?lastC.days:[],tt=ds.reduce(function(s,d){return s+d.pl},0),bd=ds.reduce(function(m,d){return Math.max(m,d.pl)},0);
   $("ktot").value=ds.length?tt.toFixed(2):"";$("kbest").value=bd>0?bd.toFixed(2):"";
@@ -533,23 +546,23 @@ function calcCons(){
   });
   $("kdays").innerHTML=h;
 }
-function calcAll(){calcSize();calcPnl()}
+function calcAll(){calcSize()}
 function fillPair(){var p=pairOf($("cpair").value);$("cpip").value=p.pip;$("ccs").value=p.cs;$("cnote").textContent=p.n+": "+p.nt+" Brokers differ, so change the pip size and contract size to match yours.";calcAll()}
 function calcInit(){
-  var o=PAIRS.map(function(p){return '<option>'+p.n+'</option>'}).join("");$("pair").innerHTML=o;$("cpair").innerHTML=o;
+  var o=PAIRS.map(function(p){return '<option>'+p.n+'</option>'}).join("");$("pair").innerHTML=o;$("cpair").innerHTML=o;$("qpair").innerHTML=o;
   $("cpair").onchange=fillPair;
-  ["cen","csl","ctp","cpip","ccs","cmon","pen","pex","plots"].forEach(function(i){$(i).oninput=calcAll});
+  ["cen","csl","ctp","cpip","ccs","cmon"].forEach(function(i){$(i).oninput=calcAll});
+  $("qpair").onchange=fillQuick;["qen","qsl","qtp","qlots","qpip","qcs"].forEach(function(i){$(i).oninput=calcQuick});
   $("cpct").oninput=function(){syncMon();calcAll()};
   $("cbal").oninput=function(){balT=true;syncMon();calcAll()};
   $("cmon").oninput=function(){var b=num($("cbal").value);$("cpct").value=b?(num(this.value)/b*100).toFixed(2):"";calcAll()};
   $("cdir").onclick=function(e){var b=e.target.closest("button");if(!b)return;CD=b.dataset.v;seg("cdir",CD);calcAll()};
-  $("pdir").onclick=function(e){var b=e.target.closest("button");if(!b)return;PD=b.dataset.v;seg("pdir",PD);calcAll()};
   window.addEventListener("resize",function(){if(lastC)drawEq(lastC)});
   $("kpre").onchange=function(){if(this.value!=="x")$("kpct").value=this.value;calcCons()};
   $("kpct").oninput=function(){var m=["30","35","40","50"].indexOf(this.value)>=0;$("kpre").value=m?this.value:"x";calcCons()};
   $("ktot").oninput=$("kbest").oninput=function(){kT=true;calcCons()};
   $("kreset").onclick=function(){kT=false;kFill();calcCons()};
-  fillPair();calcCons();
+  fillPair();fillQuick();calcCons();
 }
 calcInit();
 reset();render();route();
