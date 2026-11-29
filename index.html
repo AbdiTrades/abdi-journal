@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
 <title>Abdi Trades Trading Journal</title>
 <style>
 :root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#667085;--line:#d9e0ea;--navy:#0b1f3a;--gold:#c9a227;--win:#1b7a4b;--loss:#b3261e;--winbg:#dcf2e4;--lossbg:#f9dedb;--open:#fff3c4;
@@ -73,7 +74,7 @@ textarea{resize:vertical;min-height:50px}
 .btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.22)}
 .btn:active{transform:translateY(0);box-shadow:none}
 .btn.gh:hover{background:var(--bg);border-color:var(--gold);filter:none}
-#so:hover{background:rgba(255,255,255,.18);border-color:var(--gold)}
+#so:hover{filter:brightness(1.1)}
 .seg button:hover:not(.on){background:var(--bg)}
 #nav a:hover{color:var(--ink);background:var(--bg)}
 .cd:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.18)}
@@ -92,12 +93,39 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 #auth.in .ab h2{color:var(--ink)}#auth.up .ab h2{color:var(--win)}
 #auth.up #su{background:#1b7a4b}
 #auth.up .ab input:focus-visible{outline-color:#1b7a4b}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:6;padding:10px 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:7}
+#mb{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;line-height:1;border-radius:10px;width:44px;height:44px;cursor:pointer;flex:none}
+.tt{flex:1;min-width:0}.tt h1{font-size:19px;line-height:1.2}
+#who{color:#fff;font-weight:700;font-size:13px;white-space:nowrap;max-width:32vw;overflow:hidden;text-overflow:ellipsis}
+#bd{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}#bd.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;bottom:0;left:0;width:280px;max-width:85vw;background:var(--card);border-right:1px solid var(--line);transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:31;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#dr.on{transform:none;visibility:visible}
+.dh2{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;background:var(--navy);color:#fff;font-size:16px}
+#mx{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;width:44px;height:44px}
+#nav{position:static;display:flex;flex-direction:column;gap:2px;padding:10px 8px;border:0;background:transparent;overflow:visible}
+#nav a{padding:13px 14px;border-radius:10px;border-bottom:0;font-size:15px;color:var(--ink)}
+#nav a.on{background:var(--bg);box-shadow:inset 4px 0 0 var(--gold)}
+.dfoot{margin-top:auto;padding:14px;border-top:1px solid var(--line)}
+.dfoot .btn{width:100%;padding:12px;background:var(--loss)}.dfoot p{margin:10px 0 0;text-align:center;color:var(--mute);font-size:12px}
+input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
+@media(max-width:600px){
+.wrap{padding:10px}.tt p{display:none}
+.cards{grid-template-columns:repeat(2,1fr)}.c b{font-size:18px}
+.g{grid-template-columns:1fr 1fr}.slots{grid-template-columns:1fr}
+.seg button{padding:7px 10px}
+.cd{min-height:48px;padding:3px;font-size:11px}.cd small{display:none}.cd b{font-size:10px;word-break:break-all}
+.th img{height:90px}.dh{font-size:12px}.t .h{gap:6px}
+}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
 <body>
-<div class="top"><div class="ub"><span id="who"></span><button class="btn gh sm" id="so" style="color:#fff;border-color:#64748b">Sign out</button></div><h1>Abdi Trades Trading Journal</h1><p><span id="hi"></span>Created by <b>@abdi_trades</b> · Log each trade with before and after TradingView screenshots.</p></div>
-<nav id="nav"><a href="#dashboard">Dashboard</a><a href="#new">New trade</a><a href="#journal">Journal</a><a href="#calendar">Calendar</a><a href="#metrics">Metrics</a></nav>
+<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>Abdi Trades Trading Journal</h1><p><span id="hi"></span>Created by <b>@abdi_trades</b> · Log each trade with before and after screenshots.</p></div><span id="who"></span></div>
+<div id="bd"></div>
+<aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a></nav>
+<div class="dfoot"><button class="btn" id="so">Log out</button><p>By <b>@abdi_trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
 <section id="v-dashboard" class="view"><div class="cards" id="cards"></div>
@@ -126,8 +154,8 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
   <div><label>News</label><select id="news"><option>Confirmed</option><option>Not confirmed</option><option>No news</option></select></div>
  </div>
  <div class="slots">
-  <label class="slot" id="s-before"><input type="file" accept="image/*" data-s="before"><span>Before trading screenshot<br>Click to choose, or paste (Ctrl+V)</span></label>
-  <label class="slot" id="s-after"><input type="file" accept="image/*" data-s="after"><span>After trading screenshot<br>Click to choose, or paste (Ctrl+V)</span></label>
+  <label class="slot" id="s-before"><input type="file" accept="image/*" data-s="before"><span>Before trading screenshot<br>Tap or click to choose a screenshot<br>(or paste with Ctrl+V)</span></label>
+  <label class="slot" id="s-after"><input type="file" accept="image/*" data-s="after"><span>After trading screenshot<br>Tap or click to choose a screenshot<br>(or paste with Ctrl+V)</span></label>
  </div>
  <div style="margin-bottom:10px"><label>Notes</label><textarea id="note" placeholder="Why you took the trade, what you learned"></textarea></div>
  <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button>
@@ -144,7 +172,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v5</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v6</p></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -163,6 +191,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
 function msg(t){$("msg").textContent=t}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
+function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
 function authView(v){var up=v==="signup";$("auth").className=up?"up":"in";$("f-in").style.display=up?"none":"";$("f-up").style.display=up?"":"none";$("asub").textContent=up?"Create your account":"Sign in to see your trades on any device.";$("aerr").textContent=""}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
@@ -262,7 +291,7 @@ $("journal").onclick=function(e){
 $("lb").onclick=function(){this.style.display="none"};
 var VIEWS=["dashboard","new","journal","calendar","metrics"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0)}
+function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false)}
 window.addEventListener("hashchange",route);
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
@@ -296,6 +325,8 @@ function renderMet(c){
   $("met").innerHTML=cs.length?h:h+'<div class="empty">Close a few trades to see your breakdowns.</div>';
 }
 reset();render();route();
+$("mb").onclick=function(){drawer(true)};$("mx").onclick=$("bd").onclick=function(){drawer(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")drawer(false)});
 $("go-up").onclick=function(){authView("signup");location.hash="signup"};
 $("go-in").onclick=function(){authView("signin");location.hash="signin"};
 var cfgOk=firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.apiKey.indexOf("PASTE")!==0&&firebaseConfig.databaseURL&&firebaseConfig.databaseURL.indexOf("PASTE")!==0;
@@ -315,7 +346,7 @@ else{
   $("so").onclick=function(){signOut(auth)};
   onAuthStateChanged(auth,function(u){
     if(unT){unT();unS();unP()}
-    if(!u){uid=null;S={start:100,trades:[]};$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");render();return}
+    if(!u){uid=null;S={start:100,trades:[]};$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");drawer(false);render();return}
     uid=u.uid;EM=u.email||"";$("auth").style.display="none";showName();$("aerr").textContent="";msg("Saved to your account.");
     unT=onValue(ref(db,"users/"+uid+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
     unS=onValue(ref(db,"users/"+uid+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;render()},err);
