@@ -158,6 +158,11 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .cmf{display:flex;gap:6px}.cmf input{flex:1}.nc{color:var(--mute);font-size:12px}
 .df2{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:8px 12px;text-align:right}
 @media(max-width:480px){.kc b{font-size:16px}.kc{padding:8px}.cm{min-width:100%}}
+.sep{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-top:0;border-bottom:0;padding:14px 14px 2px}
+.sep span{font:700 15px Georgia,serif;color:#fff;padding:5px 18px;border-radius:20px;background:var(--sc);white-space:nowrap}
+.sep i{flex:1;height:6px;border-radius:3px;background:var(--sc)}
+.sep.s1{--sc:#c9a227}.sep.s2{--sc:#2563eb}.sep.s3{--sc:#7c3aed}.sep.s4{--sc:#0d9488}.sep.s0{--sc:#ea580c}
+.t{border-top:0}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -214,7 +219,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v9</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v10</p></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -259,7 +264,7 @@ function tradeCard(t,n){
   var a=amt(t),lab=t.res==="P"?"Profit":t.res==="L"?"Loss":"Open",tr=TC[t.trend]||["c-gy",""],rc=t.res==="L"?"kr":t.res==="P"?"kw":"";
   var cs=t.comments?Object.keys(t.comments).map(function(k){return Object.assign({id:k},t.comments[k])}).sort(function(x,y){return x.at-y.at}):[];
   var th=(t.before||t.after)?'<div class="th">'+(t.before?'<figure><figcaption>Before trading</figcaption><img src="'+esc(t.before.url)+'" alt="Before trading" data-z="1"></figure>':'')+(t.after?'<figure><figcaption>After trading</figcaption><img src="'+esc(t.after.url)+'" alt="After trading" data-z="1"></figure>':'')+'</div>':'';
-  return '<div class="t r'+t.res+'" data-id="'+t.id+'"><div class="th1"><span class="chip c-bl">Trade '+n+'</span>'+(t.setup?'<b class="stp">'+esc(t.setup)+'</b>':'')+'<span class="bd '+t.res+'">'+lab+'</span>'+chip("c-gd","XAUUSD")+'<span class="acts"><button class="btn gh sm" data-e="1">Edit</button> <button class="btn gh sm" data-x="1">Delete</button></span></div>'+
+  return '<div class="sep s'+(n%5)+'"><span>Trade '+n+'</span><i></i></div><div class="t r'+t.res+'" data-id="'+t.id+'"><div class="th1">'+(t.setup?'<b class="stp">'+esc(t.setup)+'</b>':'')+'<span class="bd '+t.res+'">'+lab+'</span>'+chip("c-gd","XAUUSD")+'<span class="acts"><button class="btn gh sm" data-e="1">Edit</button> <button class="btn gh sm" data-x="1">Delete</button></span></div>'+
   '<div class="kcs"><div class="kc"><small>RR</small><b>1 : '+esc(t.rr)+'</b></div><div class="kc ko"><small>Risk money</small><b>'+money(num(t.risk))+'</b></div><div class="kc '+rc+'"><small>'+(t.res==="L"?"Lost":t.res==="P"?"Won":"Result")+'</small><b>'+(t.res==="O"?"Open":sg(a))+'</b></div></div>'+
   '<div class="its">'+it("Entry type",chip(EC[t.entry]||"c-gy",t.entry),EC[t.entry]||"c-gy")+it("Trend",chip(tr[0],tr[1]+t.trend),tr[0])+it("Session traded",chip(SC[t.sess]||"c-gy",t.sess),SC[t.sess]||"c-gy")+it("Exit session",chip(SC[t.exit]||"c-gy",t.exit),SC[t.exit]||"c-gy")+it("News",chip(NC[t.news]||"c-gy",t.news),NC[t.news]||"c-gy")+it("Rules",t.rules?chip("c-gn","✓ Followed"):chip("c-rd","✗ Broken"),t.rules?"c-gn":"c-rd")+'</div>'+
   (t.note?'<div class="nt"><small>Notes</small>'+esc(t.note)+'</div>':'')+
