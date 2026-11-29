@@ -67,7 +67,7 @@ textarea{resize:vertical;min-height:50px}
 #auth{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}.ab a{font-size:12px;color:var(--mute)}
 .top{position:relative}.ub{position:absolute;right:14px;top:14px;font-size:12px;color:#cbd5e1;display:flex;gap:8px;align-items:center}
-#who{font-weight:700;color:#fff;cursor:pointer}.sig{text-align:center;color:var(--mute);font-size:12px;padding:18px 10px}
+#who{font-weight:700;color:#fff;cursor:pointer}.sw{font-size:13px;color:var(--mute)}.sw a{color:var(--gold);font-weight:700}.sig{text-align:center;color:var(--mute);font-size:12px;padding:18px 10px}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -110,9 +110,17 @@ textarea{resize:vertical;min-height:50px}
 </div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
 </div>
 <footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal</footer>
-<div id="auth"><div class="p ab"><h2>Abdi Trades Trading Journal</h2><p style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
-<label for="un">Username (needed only when creating an account)</label><input id="un" autocomplete="username" maxlength="21" placeholder="e.g. abdi_trades"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password (6+ characters)</label><input id="pw" type="password" autocomplete="current-password">
-<div id="aerr"></div><button class="btn" id="si">Sign in</button><button class="btn gh" id="su">Create account</button><button class="btn gh" id="gg">Continue with Google</button><p><a href="#" id="fp">Forgot password?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b></p></div></div>
+<div id="auth"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
+<p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
+<div id="aerr"></div>
+<div id="f-in"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+<button class="btn" id="si">Sign in</button><button class="btn gh" id="gg">Continue with Google</button>
+<p><a href="#" id="fp">Forgot password?</a></p><button class="btn gh" id="go-up" style="width:100%;margin:10px 0 0">New here? Create an account</button></div>
+<div id="f-up" style="display:none"><label for="un">Username (3-20 letters, numbers or _)</label><input id="un" maxlength="21" autocomplete="username" placeholder="e.g. abdi_trades">
+<label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
+<label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
+<button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v3</p></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -131,6 +139,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
 function msg(t){$("msg").textContent=t}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
+function authView(v){var up=v==="signup";$("f-in").style.display=up?"none":"";$("f-up").style.display=up?"":"none";$("asub").textContent=up?"Create your account":"Sign in to see your trades on any device.";$("aerr").textContent=""}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function askName(){
@@ -229,7 +238,7 @@ $("journal").onclick=function(e){
 $("lb").onclick=function(){this.style.display="none"};
 var VIEWS=["dashboard","new","journal","calendar","metrics"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var v=location.hash.slice(1);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0)}
+function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
@@ -263,6 +272,8 @@ function renderMet(c){
   $("met").innerHTML=cs.length?h:h+'<div class="empty">Close a few trades to see your breakdowns.</div>';
 }
 reset();render();route();
+$("go-up").onclick=function(){authView("signup");location.hash="signup"};
+$("go-in").onclick=function(){authView("signin");location.hash="signin"};
 var cfgOk=firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.apiKey.indexOf("PASTE")!==0&&firebaseConfig.databaseURL&&firebaseConfig.databaseURL.indexOf("PASTE")!==0;
 function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").replace(/-/g," "):"Something went wrong")}
 if(!cfgOk){$("aerr").textContent="Setup needed: paste your Firebase details, including databaseURL, into firebase-config.js."}
@@ -272,14 +283,15 @@ else{
   $("su").onclick=function(){
     var n=$("un").value.trim().replace(/^@/,"");
     if(!validName(n)){$("aerr").textContent="Choose a username: 3-20 letters, numbers or underscores.";return}
-    createUserWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(aerr)};
+    if($("p1").value!==$("p2").value){$("aerr").textContent="Passwords do not match.";return}
+    createUserWithEmailAndPassword(auth,$("ue").value.trim(),$("p1").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(aerr)};
   $("who").onclick=askName;$("who").title="Click to change your username";
   $("gg").onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(aerr)};
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
   $("so").onclick=function(){signOut(auth)};
   onAuthStateChanged(auth,function(u){
     if(unT){unT();unS();unP()}
-    if(!u){uid=null;S={start:100,trades:[]};$("auth").style.display="flex";UN="";EM="";asked=false;showName();render();return}
+    if(!u){uid=null;S={start:100,trades:[]};$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");render();return}
     uid=u.uid;EM=u.email||"";$("auth").style.display="none";showName();$("aerr").textContent="";msg("Saved to your account.");
     unT=onValue(ref(db,"users/"+uid+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
     unS=onValue(ref(db,"users/"+uid+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;render()},err);
