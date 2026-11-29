@@ -68,6 +68,30 @@ textarea{resize:vertical;min-height:50px}
 .ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}.ab a{font-size:12px;color:var(--mute)}
 .top{position:relative}.ub{position:absolute;right:14px;top:14px;font-size:12px;color:#cbd5e1;display:flex;gap:8px;align-items:center}
 #who{font-weight:700;color:#fff;cursor:pointer}.sw{font-size:13px;color:var(--mute)}.sw a{color:var(--gold);font-weight:700}.sig{text-align:center;color:var(--mute);font-size:12px;padding:18px 10px}
+@media (hover:hover){
+.btn,.seg button,#nav a,.cd,.slot,.th img,.c,.t{transition:background .15s,border-color .15s,box-shadow .15s,transform .12s,filter .15s,color .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn.gh:hover{background:var(--bg);border-color:var(--gold);filter:none}
+#so:hover{background:rgba(255,255,255,.18);border-color:var(--gold)}
+.seg button:hover:not(.on){background:var(--bg)}
+#nav a:hover{color:var(--ink);background:var(--bg)}
+.cd:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.slot:hover{border-color:var(--gold);color:var(--ink)}
+.th img:hover{border-color:var(--gold);transform:scale(1.03)}
+.c:hover{border-color:var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.t:hover{background:var(--bg)}
+input:hover,select:hover,textarea:hover{border-color:var(--gold)}
+.ab a:hover,.sw a:hover,#who:hover{text-decoration:underline}
+}
+#auth{transition:background .3s}
+#auth.in{background:linear-gradient(135deg,#0b1f3a,#1d3557)}
+#auth.up{background:linear-gradient(135deg,#0c3b2c,#1b7a4b)}
+.ab{border-top:6px solid var(--gold)}
+#auth.up .ab{border-top-color:#1b7a4b}
+#auth.in .ab h2{color:var(--ink)}#auth.up .ab h2{color:var(--win)}
+#auth.up #su{background:#1b7a4b}
+#auth.up .ab input:focus-visible{outline-color:#1b7a4b}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -110,7 +134,7 @@ textarea{resize:vertical;min-height:50px}
 </div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
 </div>
 <footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal</footer>
-<div id="auth"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
+<div id="auth" class="in"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
 <div id="f-in"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
@@ -120,7 +144,7 @@ textarea{resize:vertical;min-height:50px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v3</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v5</p></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -139,7 +163,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
 function msg(t){$("msg").textContent=t}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
-function authView(v){var up=v==="signup";$("f-in").style.display=up?"none":"";$("f-up").style.display=up?"":"none";$("asub").textContent=up?"Create your account":"Sign in to see your trades on any device.";$("aerr").textContent=""}
+function authView(v){var up=v==="signup";$("auth").className=up?"up":"in";$("f-in").style.display=up?"none":"";$("f-up").style.display=up?"":"none";$("asub").textContent=up?"Create your account":"Sign in to see your trades on any device.";$("aerr").textContent=""}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function askName(){
