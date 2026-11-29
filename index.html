@@ -163,6 +163,8 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .sep i{flex:1;height:6px;border-radius:3px;background:var(--sc)}
 .sep.s1{--sc:#c9a227}.sep.s2{--sc:#2563eb}.sep.s3{--sc:#7c3aed}.sep.s4{--sc:#0d9488}.sep.s0{--sc:#ea580c}
 .t{border-top:0}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}#dlg.on{display:flex}
+.dbox{width:100%;max-width:340px}.dbox p{color:var(--mute);margin:0 0 10px}.dbt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -219,7 +221,8 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v10</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v11</p></div></div>
+<div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -242,12 +245,19 @@ function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on
 function authView(v){var up=v==="signup";$("auth").className=up?"up":"in";$("f-in").style.display=up?"none":"";$("f-up").style.display=up?"":"none";$("asub").textContent=up?"Create your account":"Sign in to see your trades on any device.";$("aerr").textContent=""}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
+function ask(o,cb){
+  $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";
+  $("dy").textContent=o.ok||"OK";$("dy").style.background=o.danger?"var(--loss)":"";$("dlg").classList.add("on");if(o.input)i.focus();
+  function done(v){$("dlg").classList.remove("on");$("dy").onclick=$("dn").onclick=null;cb(v)}
+  $("dn").onclick=function(){done(null)};$("dy").onclick=function(){done(o.input?i.value:true)};
+}
 function askName(){
   if(!uid)return;
-  var n=prompt("Choose a username (3-20 letters, numbers or _):",UN);
-  if(n===null)return;n=n.trim().replace(/^@/,"");
-  if(!validName(n)){msg("Username must be 3-20 letters, numbers or underscores.");return}
-  set(ref(db,"users/"+uid+"/profile/username"),n).catch(err);
+  ask({t:"Choose a username",m:"3-20 letters, numbers or _",input:1,val:UN,ok:"Save"},function(n){
+    if(n===null)return;n=n.trim().replace(/^@/,"");
+    if(!validName(n)){msg("Username must be 3-20 letters, numbers or underscores.");return}
+    set(ref(db,"users/"+uid+"/profile/username"),n).catch(err);
+  });
 }
 function calc(){
   var cs=S.trades.filter(function(t){return t.res!=="O"}),m={};
@@ -348,7 +358,7 @@ $("journal").onclick=function(e){
   if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,"users/"+uid+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).catch(err);inp.value="";return}
   if(e.target.dataset.cdel){remove(ref(db,"users/"+uid+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).catch(err);return}
   if(e.target.dataset.z){$("lb").querySelector("img").src=e.target.src;$("lb").style.display="flex";return}
-  if(e.target.dataset.x){if(confirm("Delete this trade?")){remove(ref(db,"users/"+uid+"/trades/"+id)).catch(err)}return}
+  if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)remove(ref(db,"users/"+uid+"/trades/"+id)).catch(err)});return}
   if(e.target.dataset.e){
     var t=S.trades.filter(function(x){return x.id===id})[0];edit=id;D={res:t.res,rules:t.rules,before:t.before||null,after:t.after||null};
     $("date").value=t.date;$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("setup").value=t.setup||"";
@@ -358,6 +368,7 @@ $("journal").onclick=function(e){
   }
 };
 $("journal").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList.contains("cin")){var b=e.target.parentNode.querySelector("[data-cadd]");if(b)b.click()}});
+$("di").onkeydown=function(e){if(e.key==="Enter")$("dy").click()};
 $("lb").onclick=function(){this.style.display="none"};
 var VIEWS=["dashboard","new","journal","calendar","metrics"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
