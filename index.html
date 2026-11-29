@@ -165,6 +165,12 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .t{border-top:0}
 #dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}#dlg.on{display:flex}
 .dbox{width:100%;max-width:340px}.dbox p{color:var(--mute);margin:0 0 10px}.dbt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.warn{color:var(--loss);font-size:12px;font-weight:700;min-height:16px;margin-bottom:6px}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+#cout .c,#pout .c{min-height:64px}.hint{color:var(--mute);font-size:12px;margin:0 0 10px}
+.kd{display:grid;grid-template-columns:84px 84px 1fr 52px;gap:8px;align-items:center;font-size:12px;margin-top:8px}
+.kb{position:relative;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px}.kb i{display:block;height:100%;border-radius:5px}
+.kb u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--gold);border-radius:2px}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -172,7 +178,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>Abdi Trades Trading Journal</h1><p><span id="hi"></span>Created by <b>@abdi_trades</b> · Log each trade with before and after screenshots.</p></div><span id="who"></span></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a></nav>
 <div class="dfoot"><button class="btn" id="so">Log out</button><p>By <b>@abdi_trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
@@ -185,7 +191,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  <div class="g">
   <div><label>Date</label><input type="date" id="date"><div class="tno" id="tno"></div></div>
   <div><label>Starting balance ($)</label><input type="number" step="0.01" id="start"></div>
-  <div><label>Pair</label><input value="XAUUSD" disabled></div>
+  <div><label>Pair</label><select id="pair"></select></div>
   <div><label>Setup name (optional)</label><input id="setup" maxlength="40" placeholder="e.g. London breakout"></div>
  </div>
  <div class="g">
@@ -209,6 +215,50 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  <div style="margin-bottom:10px"><label>Notes</label><textarea id="note" placeholder="Why you took the trade, what you learned"></textarea></div>
  <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button>
 </div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
+<section id="v-calculator" class="view">
+ <div class="p" style="margin-bottom:14px"><h2>Position size &amp; risk calculator</h2>
+  <p class="hint" id="cnote"></p>
+  <div class="g">
+   <div><label>Pair</label><select id="cpair"></select></div>
+   <div><label>Direction</label><div class="seg" id="cdir"><button data-v="B" class="P on">Buy</button><button data-v="S" class="L">Sell</button></div></div>
+   <div><label>Account balance ($)</label><input type="number" step="0.01" id="cbal"></div>
+   <div><label>Risk (%)</label><input type="number" step="0.1" min="0" id="cpct" value="1"></div>
+   <div><label>Risk money ($)</label><input type="number" step="0.01" min="0" id="cmon"></div>
+  </div>
+  <div class="g">
+   <div><label>Entry price</label><input type="number" step="any" id="cen"></div>
+   <div><label>Stop loss price</label><input type="number" step="any" id="csl"></div>
+   <div><label>Take profit price (optional)</label><input type="number" step="any" id="ctp"></div>
+   <div><label>Pip size (price move)</label><input type="number" step="any" id="cpip"></div>
+   <div><label>Contract size (units per lot)</label><input type="number" step="any" id="ccs"></div>
+  </div>
+  <div class="warn" id="cwarn"></div>
+  <div class="cards" id="cout"></div>
+ </div>
+ <div class="p"><h2>Pips &amp; profit / loss calculator</h2>
+  <p class="hint">Uses the pair, pip size and contract size above.</p>
+  <div class="g">
+   <div><label>Direction</label><div class="seg" id="pdir"><button data-v="B" class="P on">Buy</button><button data-v="S" class="L">Sell</button></div></div>
+   <div><label>Entry price</label><input type="number" step="any" id="pen"></div>
+   <div><label>Exit price</label><input type="number" step="any" id="pex"></div>
+   <div><label>Lot size</label><input type="number" step="0.01" min="0" id="plots" value="0.10"></div>
+  </div>
+  <div class="cards" id="pout"></div>
+ </div>
+ <div class="p" style="margin-top:14px"><h2>Consistency calculator</h2>
+  <p class="hint">Checks the common prop-firm rule that your best day must not be more than a set % of your total profit. Firms differ (some compare to total profit, some to the profit target), so check your firm’s rule and edit the numbers if needed.</p>
+  <div class="g">
+   <div><label>Rule: best day max (%)</label><select id="kpre"><option>30</option><option>35</option><option>40</option><option>50</option><option value="x">Custom</option></select></div>
+   <div><label>Rule percent</label><input type="number" step="1" min="1" max="100" id="kpct" value="30"></div>
+   <div><label>Total profit ($)</label><input type="number" step="0.01" id="ktot"></div>
+   <div><label>Best day profit ($)</label><input type="number" step="0.01" id="kbest"></div>
+   <div style="align-self:end"><button class="btn gh" id="kreset">Use my journal data</button></div>
+  </div>
+  <div class="cards" id="kout"></div>
+  <h2 style="margin:14px 0 0;font-size:14px">Your biggest winning days</h2>
+  <div id="kdays"></div>
+ </div>
+</section>
 </div>
 <footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal</footer>
 <div id="auth" class="in"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
@@ -221,7 +271,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v11</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v13</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
@@ -229,7 +279,7 @@ import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-var S={start:100,trades:[]},JF="all",edit=null,uid=null,auth,db,unT,unS,unP,UN="",EM="",asked=false,D={res:"P",rules:true,before:null,after:null},act="before";
+var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,UN="",EM="",asked=false,D={res:"P",rules:true,before:null,after:null},act="before";
 function $(i){return document.getElementById(i)}
 function num(v){v=parseFloat(v);return isNaN(v)?0:v}
 function money(v){return (v<0?"-":"")+"$"+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -274,11 +324,35 @@ function tradeCard(t,n){
   var a=amt(t),lab=t.res==="P"?"Profit":t.res==="L"?"Loss":"Open",tr=TC[t.trend]||["c-gy",""],rc=t.res==="L"?"kr":t.res==="P"?"kw":"";
   var cs=t.comments?Object.keys(t.comments).map(function(k){return Object.assign({id:k},t.comments[k])}).sort(function(x,y){return x.at-y.at}):[];
   var th=(t.before||t.after)?'<div class="th">'+(t.before?'<figure><figcaption>Before trading</figcaption><img src="'+esc(t.before.url)+'" alt="Before trading" data-z="1"></figure>':'')+(t.after?'<figure><figcaption>After trading</figcaption><img src="'+esc(t.after.url)+'" alt="After trading" data-z="1"></figure>':'')+'</div>':'';
-  return '<div class="sep s'+(n%5)+'"><span>Trade '+n+'</span><i></i></div><div class="t r'+t.res+'" data-id="'+t.id+'"><div class="th1">'+(t.setup?'<b class="stp">'+esc(t.setup)+'</b>':'')+'<span class="bd '+t.res+'">'+lab+'</span>'+chip("c-gd","XAUUSD")+'<span class="acts"><button class="btn gh sm" data-e="1">Edit</button> <button class="btn gh sm" data-x="1">Delete</button></span></div>'+
+  return '<div class="sep s'+(n%5)+'"><span>Trade '+n+'</span><i></i></div><div class="t r'+t.res+'" data-id="'+t.id+'"><div class="th1">'+(t.setup?'<b class="stp">'+esc(t.setup)+'</b>':'')+'<span class="bd '+t.res+'">'+lab+'</span>'+chip("c-gd",t.pair||"XAUUSD")+'<span class="acts"><button class="btn gh sm" data-e="1">Edit</button> <button class="btn gh sm" data-x="1">Delete</button></span></div>'+
   '<div class="kcs"><div class="kc"><small>RR</small><b>1 : '+esc(t.rr)+'</b></div><div class="kc ko"><small>Risk money</small><b>'+money(num(t.risk))+'</b></div><div class="kc '+rc+'"><small>'+(t.res==="L"?"Lost":t.res==="P"?"Won":"Result")+'</small><b>'+(t.res==="O"?"Open":sg(a))+'</b></div></div>'+
   '<div class="its">'+it("Entry type",chip(EC[t.entry]||"c-gy",t.entry),EC[t.entry]||"c-gy")+it("Trend",chip(tr[0],tr[1]+t.trend),tr[0])+it("Session traded",chip(SC[t.sess]||"c-gy",t.sess),SC[t.sess]||"c-gy")+it("Exit session",chip(SC[t.exit]||"c-gy",t.exit),SC[t.exit]||"c-gy")+it("News",chip(NC[t.news]||"c-gy",t.news),NC[t.news]||"c-gy")+it("Rules",t.rules?chip("c-gn","✓ Followed"):chip("c-rd","✗ Broken"),t.rules?"c-gn":"c-rd")+'</div>'+
   (t.note?'<div class="nt"><small>Notes</small>'+esc(t.note)+'</div>':'')+
   '<div class="mr">'+th+'<div class="cm"><div class="cmh">💬 Comments <span class="cmn">'+cs.length+'</span></div><div class="cml">'+(cs.length?cs.map(function(c){return '<div class="cmi">'+esc(c.text)+'<small>'+esc(new Date(c.at).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+'<button class="lk" data-cdel="'+esc(c.id)+'">Delete</button></small></div>'}).join(""):'<div class="nc">No comments yet. Add what you learned or what to improve.</div>')+'</div><div class="cmf"><input class="cin" data-ci="'+t.id+'" placeholder="Add a comment…" maxlength="500"><button class="btn sm" data-cadd="1">Post</button></div></div></div></div>';
+}
+function niceTicks(mn,mx,n){
+  var r=mx-mn||Math.max(Math.abs(mx)*0.02,1),raw=r/(n-1),p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p,st=(f<=1?1:f<=2?2:f<=5?5:10)*p,lo=Math.floor(mn/st+1e-9)*st,hi=Math.ceil(mx/st-1e-9)*st,t=[];
+  if(hi<=lo)hi=lo+st;
+  for(var v=lo;v<=hi+st/1000;v+=st)t.push(+v.toFixed(8));
+  return t;
+}
+function drawEq(c){
+  var el=$("eq"),pts=[{d:"Start",v:num(S.start)}].concat(c.days.map(function(x){return{d:x.date,v:x.close}}));
+  if(pts.length<2){el.innerHTML='<div class="empty">Save your first closed trade to see the balance curve.</div>';return}
+  var W=Math.max(el.clientWidth||560,300),H=240,L=64,R=18,T=16,B=38,vs=pts.map(function(p){return p.v}),tk=niceTicks(Math.min.apply(null,vs),Math.max.apply(null,vs),5),lo=tk[0],hi=tk[tk.length-1],st=tk[1]-tk[0];
+  function X(i){return L+i*(W-L-R)/(pts.length-1)}
+  function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B)}
+  function fm(v){return "$"+v.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:st<1?2:0})}
+  var g="",every=Math.max(1,Math.ceil(pts.length/6));
+  tk.forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+fm(v)+'</text>'});
+  pts.forEach(function(p,i){if(i%every===0||i===pts.length-1){var lb=p.d==="Start"?"Start":new Date(p.d+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"});g+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+(H-B)+'" y2="'+(H-B+4)+'" stroke="var(--mute)"/><text x="'+X(i)+'" y="'+(H-B+17)+'" text-anchor="'+(i===0?"start":i===pts.length-1?"end":"middle")+'" font-size="11" fill="var(--mute)">'+lb+'</text>'}});
+  var line=pts.map(function(p,i){return X(i)+","+Y(p.v)}).join(" "),area="M"+X(0)+","+(H-B)+" L"+line.replace(/ /g," L")+" L"+X(pts.length-1)+","+(H-B)+" Z";
+  var dots=pts.map(function(p,i){return '<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="4" fill="var(--navy)" stroke="var(--gold)" stroke-width="2"><title>'+esc(p.d)+': '+money(p.v)+'</title></circle>'}).join("");
+  var last=pts[pts.length-1],lx=X(pts.length-1),ly=Y(last.v);
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="display:block;max-width:100%"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a227" stop-opacity=".35"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient></defs>'+g+
+    '<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--mute)"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="var(--mute)"/>'+
+    '<path d="'+area+'" fill="url(#eg)"/><polyline fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" points="'+line+'"/>'+dots+
+    '<text x="'+lx+'" y="'+(ly-10)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">'+money(last.v)+'</text></svg>';
 }
 function render(){
   var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.length-w,n=c.cs.length;
@@ -288,11 +362,7 @@ function render(){
   $("cards").innerHTML=cd.map(function(x){return '<div class="c '+x[2]+'"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b></div>'}).join("");
   var C=2*Math.PI*40,wl=n?C*w/n:0;
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(n?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(n?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(n?Math.round(w/n*100):0)+'%</text></svg>';
-  var pts=[num(S.start)].concat(c.days.map(function(d){return d.close}));
-  if(pts.length<2){$("eq").innerHTML='<div class="empty">Save your first closed trade to see the balance curve.</div>'}
-  else{var mn=Math.min.apply(null,pts),mx=Math.max.apply(null,pts),r=mx-mn||1,W=560,H=150,P=14;
-   var xy=pts.map(function(v,i){return[P+i*(W-2*P)/(pts.length-1),H-P-(v-mn)/r*(H-2*P)]});
-   $("eq").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto"><polyline fill="none" stroke="var(--gold)" stroke-width="2.5" points="'+xy.map(function(p){return p.join(",")}).join(" ")+'"/>'+xy.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="var(--navy)" stroke="var(--gold)" stroke-width="1.5"/>'}).join("")+'<text x="'+P+'" y="12" font-size="11" fill="var(--mute)">'+money(mx)+'</text><text x="'+P+'" y="'+(H-2)+'" font-size="11" fill="var(--mute)">'+money(mn)+'</text></svg>'}
+  lastC=c;drawEq(c);
   var vis=S.trades.filter(function(t){return JF==="all"||t.res===JF});
   var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>';
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
@@ -306,6 +376,8 @@ function render(){
   $("journal").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
   renderCal(c);renderMet(c);
+  if(!balT&&$("cbal")){$("cbal").value=c.bal.toFixed(2);syncMon();calcAll()}
+  if($("ktot")){if(!kT)kFill();calcCons()}
 }
 function slot(n){
   var s=$("s-"+n),im=D[n];
@@ -327,7 +399,7 @@ async function take(n,f){
 function reset(){
   edit=null;D={res:"P",rules:true,before:null,after:null};
   $("date").value=today();$("rr").value=2;$("risk").value=10;$("note").value="";$("ft").textContent="New trade";$("save").textContent="Save trade";
-  seg("res","P");seg("rules","1");slot("before");slot("after");preview();$("setup").value="";tno();
+  seg("res","P");seg("rules","1");slot("before");slot("after");preview();$("setup").value="";$("pair").value="XAUUSD";tno();
 }
 $("res").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.res=b.dataset.v;seg("res",D.res);preview()};
 $("rules").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.rules=b.dataset.v==="1";seg("rules",b.dataset.v)};
@@ -346,7 +418,7 @@ $("clr").onclick=reset;
 $("save").onclick=function(){
   if(!$("date").value){msg("Choose a date.");return}
   var old=edit?(S.trades.filter(function(x){return x.id===edit})[0]||{}):{};
-  var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),date:$("date").value,res:D.res,rr:num($("rr").value),risk:num($("risk").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,rules:D.rules,note:$("note").value.trim(),before:D.before,after:D.after};
+  var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),pair:$("pair").value,date:$("date").value,res:D.res,rr:num($("rr").value),risk:num($("risk").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,rules:D.rules,note:$("note").value.trim(),before:D.before,after:D.after};
   if(!uid)return;
   set(ref(db,"users/"+uid+"/trades/"+t.id),t).then(function(){msg("Trade saved to your account.")}).catch(err);
   reset();go("journal");
@@ -361,7 +433,7 @@ $("journal").onclick=function(e){
   if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)remove(ref(db,"users/"+uid+"/trades/"+id)).catch(err)});return}
   if(e.target.dataset.e){
     var t=S.trades.filter(function(x){return x.id===id})[0];edit=id;D={res:t.res,rules:t.rules,before:t.before||null,after:t.after||null};
-    $("date").value=t.date;$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("setup").value=t.setup||"";
+    $("date").value=t.date;$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("setup").value=t.setup||"";$("pair").value=t.pair||"XAUUSD";
     ["entry","trend","sess","exit","news"].forEach(function(k){$(k).value=t[k]});
     $("ft").textContent="Edit trade (add the after screenshot and result)";$("save").textContent="Update trade";
     seg("res",D.res);seg("rules",D.rules?"1":"0");slot("before");slot("after");preview();tno();go("new");
@@ -370,9 +442,9 @@ $("journal").onclick=function(e){
 $("journal").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList.contains("cin")){var b=e.target.parentNode.querySelector("[data-cadd]");if(b)b.click()}});
 $("di").onkeydown=function(e){if(e.key==="Enter")$("dy").click()};
 $("lb").onclick=function(){this.style.display="none"};
-var VIEWS=["dashboard","new","journal","calendar","metrics"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
+var VIEWS=["dashboard","new","journal","calendar","metrics","calculator"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false)}
+function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC)drawEq(lastC)}
 window.addEventListener("hashchange",route);
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
@@ -402,9 +474,84 @@ function renderMet(c){
     var ks=Object.keys(o);if(!ks.length)return"";
     return '<div class="p sc" style="margin-bottom:12px"><h2>'+title+'</h2><table class="m"><tr><th>Group</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net P/L</th></tr>'+ks.map(function(k){var a=o[k],w=a.filter(function(t){return t.res==="P"}).length,n=a.reduce(function(s,t){return s+amt(t)},0);return '<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+w+'</td><td>'+(a.length-w)+'</td><td>'+Math.round(w/a.length*100)+'%</td><td class="'+cl(n)+'">'+sg(n)+'</td></tr>'}).join("")+'</table></div>';
   }
-  h+=grp("By entry type",function(t){return t.entry})+grp("By trend",function(t){return t.trend})+grp("By session traded",function(t){return t.sess})+grp("By exit session",function(t){return t.exit})+grp("By news",function(t){return t.news})+grp("By rules followed",function(t){return t.rules?"✓ Rules followed":"✗ Rules broken"})+grp("By day of week",function(t){return DN[new Date(t.date+"T00:00:00").getDay()]});
+  h+=grp("By pair",function(t){return t.pair||"XAUUSD"})+grp("By entry type",function(t){return t.entry})+grp("By trend",function(t){return t.trend})+grp("By session traded",function(t){return t.sess})+grp("By exit session",function(t){return t.exit})+grp("By news",function(t){return t.news})+grp("By rules followed",function(t){return t.rules?"✓ Rules followed":"✗ Rules broken"})+grp("By day of week",function(t){return DN[new Date(t.date+"T00:00:00").getDay()]});
   $("met").innerHTML=cs.length?h:h+'<div class="empty">Close a few trades to see your breakdowns.</div>';
 }
+var PAIRS=[
+ {n:"XAUUSD",pip:.1,cs:100,nt:"1 pip = 0.10 price move. 1 lot = 100 oz, so about $10 per pip per lot."},
+ {n:"EURUSD",pip:.0001,cs:100000,nt:"1 pip = 0.0001. 1 lot = 100,000 EUR, so $10 per pip per lot."},
+ {n:"GBPUSD",pip:.0001,cs:100000,nt:"1 pip = 0.0001. 1 lot = 100,000 GBP, so $10 per pip per lot."},
+ {n:"USDJPY",pip:.01,cs:100000,base:1,nt:"1 pip = 0.01. Pip value in dollars changes with the price (about $6.67 at 150)."},
+ {n:"AUDUSD",pip:.0001,cs:100000,nt:"1 pip = 0.0001. $10 per pip per lot."},
+ {n:"NZDUSD",pip:.0001,cs:100000,nt:"1 pip = 0.0001. $10 per pip per lot."},
+ {n:"USDCAD",pip:.0001,cs:100000,base:1,nt:"1 pip = 0.0001. Pip value in dollars changes with the price."},
+ {n:"USDCHF",pip:.0001,cs:100000,base:1,nt:"1 pip = 0.0001. Pip value in dollars changes with the price."},
+ {n:"XAGUSD",pip:.01,cs:5000,nt:"1 pip = 0.01 price move. 1 lot = 5,000 oz, so about $50 per pip per lot."},
+ {n:"NASDAQ",pip:1,cs:1,nt:"1 pip = 1 index point. Many brokers pay $1 per point per lot, some pay $10."},
+ {n:"US30",pip:1,cs:1,nt:"1 pip = 1 index point. Many brokers pay $1 per point per lot."},
+ {n:"BTCUSD",pip:1,cs:1,nt:"1 pip = $1 price move. 1 lot = 1 BTC on most brokers."},
+ {n:"ETHUSD",pip:1,cs:1,nt:"1 pip = $1 price move. 1 lot = 1 ETH on most brokers."}];
+function pairOf(n){return PAIRS.filter(function(p){return p.n===n})[0]||PAIRS[0]}
+function pv(p,price,pip,cs){if(p.base)return price?cs*pip/price:0;return cs*pip}
+function n2(v,d){return isFinite(v)?v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):"—"}
+function cd(l,v,c,k){return '<div class="c '+(k||"")+'"><small>'+l+'</small><b class="'+(c||"")+'">'+v+'</b></div>'}
+function syncMon(){var b=num($("cbal").value),p=num($("cpct").value);$("cmon").value=b&&p?(b*p/100).toFixed(2):""}
+function calcSize(){
+  var p=pairOf($("cpair").value),en=num($("cen").value),sl=num($("csl").value),tp=num($("ctp").value),pip=num($("cpip").value),cs=num($("ccs").value),mon=num($("cmon").value),v=pv(p,en,pip,cs),w="";
+  if(en&&sl&&((CD==="B"&&sl>=en)||(CD==="S"&&sl<=en)))w="Stop loss must be "+(CD==="B"?"below":"above")+" the entry for a "+(CD==="B"?"buy":"sell")+".";
+  if(en&&tp&&((CD==="B"&&tp<=en)||(CD==="S"&&tp>=en)))w=(w?w+" ":"")+"Take profit must be "+(CD==="B"?"above":"below")+" the entry.";
+  $("cwarn").textContent=w;
+  var ok=!w&&en&&sl&&pip&&v,slp=ok?Math.abs(en-sl)/pip:0,tpp=!w&&en&&tp&&pip?Math.abs(tp-en)/pip:0;
+  var lots=ok&&mon?mon/(slp*v):0,lr=Math.floor(lots*100+1e-9)/100,act=lr*slp*v,pr=lr*tpp*v;
+  $("cout").innerHTML=cd("Stop loss",ok?n2(slp,1)+" pips":"—")+cd("Take profit",tpp?n2(tpp,1)+" pips":"—")+cd("Risk : Reward",slp&&tpp?"1 : "+n2(tpp/slp,2):"—")+cd("Pip value / lot",v?"$"+n2(v,2):"—")+
+    cd("Lot size",ok&&mon?n2(lr,2):"—","","k")+cd("Risk at this lot",ok&&lr?"$"+n2(act,2):"—","neg")+cd("Potential profit",tpp&&lr?"$"+n2(pr,2):"—","pos");
+  if(ok&&mon&&lr===0)$("cwarn").textContent="Risk is too small for even 0.01 lot at this stop loss. Raise the risk or tighten the stop.";
+}
+function calcPnl(){
+  var p=pairOf($("cpair").value),en=num($("pen").value),ex=num($("pex").value),lots=num($("plots").value),pip=num($("cpip").value),cs=num($("ccs").value),bal=num($("cbal").value);
+  var ok=en&&ex&&lots&&pip,pips=ok?(PD==="B"?ex-en:en-ex)/pip:0,v=pv(p,ex||en,pip,cs),pl=pips*lots*v,pc=bal?pl/bal*100:0;
+  $("pout").innerHTML=cd("Pips",ok?(pips>0?"+":"")+n2(pips,1):"—",cl(pips))+cd("Profit / loss",ok&&v?sg(pl):"—",cl(pl),"k")+cd("Pip value / lot",v?"$"+n2(v,2):"—")+cd("% of balance",ok&&v&&bal?(pc>0?"+":"")+n2(pc,2)+"%":"—",cl(pl));
+}
+function kFill(){
+  var ds=lastC?lastC.days:[],tt=ds.reduce(function(s,d){return s+d.pl},0),bd=ds.reduce(function(m,d){return Math.max(m,d.pl)},0);
+  $("ktot").value=ds.length?tt.toFixed(2):"";$("kbest").value=bd>0?bd.toFixed(2):"";
+}
+function calcCons(){
+  var pct=num($("kpct").value),tot=num($("ktot").value),best=num($("kbest").value),ds=lastC?lastC.days:[];
+  var has=pct>0&&best>0,share=tot>0&&best>0?best/tot*100:0,maxDay=tot>0&&pct?tot*pct/100:0,need=has?best/(pct/100):0,more=Math.max(0,need-tot);
+  var pass=has&&tot>0&&share<=pct+1e-9,st=!has?"—":tot<=0?"No profit":pass?"PASS":"FAIL";
+  var wd=ds.filter(function(d){return d.pl>0}),ld=ds.filter(function(d){return d.pl<0});
+  $("kout").innerHTML=cd("Status",st,pass?"pos":has?"neg":"","k")+cd("Best day share",has&&tot>0?n2(share,1)+"%":"—",pass?"pos":has?"neg":"")+cd("Rule limit",pct?n2(pct,0)+"%":"—")+
+    cd("Max best day allowed",tot>0&&pct?"$"+n2(maxDay,2):"—")+cd("Total profit needed",has?"$"+n2(need,2):"—")+cd("Extra profit needed",has?(more>0.005?"$"+n2(more,2):"None"):"—",has&&more>0.005?"neg":"pos")+
+    cd("Winning days",ds.length?wd.length+" of "+ds.length+" ("+Math.round(wd.length/ds.length*100)+"%)":"—")+cd("Average winning day",wd.length?"$"+n2(wd.reduce(function(s,d){return s+d.pl},0)/wd.length,2):"—","pos")+cd("Average losing day",ld.length?"-$"+n2(-ld.reduce(function(s,d){return s+d.pl},0)/ld.length,2):"—","neg");
+  var top=wd.slice().sort(function(a,b){return b.pl-a.pl}).slice(0,8),h="";
+  if(!top.length)h='<div class="nc" style="margin-top:8px">No winning days in your journal yet.</div>';
+  else if(tot<=0)h='<div class="nc" style="margin-top:8px">Your total profit is not positive yet, so day shares cannot be worked out.</div>';
+  else top.forEach(function(d){
+    var sh=d.pl/tot*100,over=pct>0&&sh>pct+1e-9;
+    h+='<div class="kd"><span>'+esc(new Date(d.date+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"2-digit"}))+'</span><b class="pos">+$'+n2(d.pl,2)+'</b><div class="kb"><i style="width:'+Math.min(100,sh)+'%;background:'+(over?"var(--loss)":"var(--win)")+'"></i>'+(pct>0&&pct<=100?'<u style="left:calc('+pct+'% - 1px)"></u>':'')+'</div><b class="'+(over?"neg":"pos")+'">'+n2(sh,1)+'%</b></div>';
+  });
+  $("kdays").innerHTML=h;
+}
+function calcAll(){calcSize();calcPnl()}
+function fillPair(){var p=pairOf($("cpair").value);$("cpip").value=p.pip;$("ccs").value=p.cs;$("cnote").textContent=p.n+": "+p.nt+" Brokers differ, so change the pip size and contract size to match yours.";calcAll()}
+function calcInit(){
+  var o=PAIRS.map(function(p){return '<option>'+p.n+'</option>'}).join("");$("pair").innerHTML=o;$("cpair").innerHTML=o;
+  $("cpair").onchange=fillPair;
+  ["cen","csl","ctp","cpip","ccs","cmon","pen","pex","plots"].forEach(function(i){$(i).oninput=calcAll});
+  $("cpct").oninput=function(){syncMon();calcAll()};
+  $("cbal").oninput=function(){balT=true;syncMon();calcAll()};
+  $("cmon").oninput=function(){var b=num($("cbal").value);$("cpct").value=b?(num(this.value)/b*100).toFixed(2):"";calcAll()};
+  $("cdir").onclick=function(e){var b=e.target.closest("button");if(!b)return;CD=b.dataset.v;seg("cdir",CD);calcAll()};
+  $("pdir").onclick=function(e){var b=e.target.closest("button");if(!b)return;PD=b.dataset.v;seg("pdir",PD);calcAll()};
+  window.addEventListener("resize",function(){if(lastC)drawEq(lastC)});
+  $("kpre").onchange=function(){if(this.value!=="x")$("kpct").value=this.value;calcCons()};
+  $("kpct").oninput=function(){var m=["30","35","40","50"].indexOf(this.value)>=0;$("kpre").value=m?this.value:"x";calcCons()};
+  $("ktot").oninput=$("kbest").oninput=function(){kT=true;calcCons()};
+  $("kreset").onclick=function(){kT=false;kFill();calcCons()};
+  fillPair();calcCons();
+}
+calcInit();
 reset();render();route();
 $("mb").onclick=function(){drawer(true)};$("mx").onclick=$("bd").onclick=function(){drawer(false)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")drawer(false)});
