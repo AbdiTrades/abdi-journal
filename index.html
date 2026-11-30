@@ -188,7 +188,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  <div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div>
  <div class="p"><h2>Account balance by day</h2><div id="eq"></div></div>
 </div></section><section id="v-new" class="view"><div class="p" style="margin-bottom:14px">
- <h2 id="ft">New trade</h2>
+ <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><button class="btn gh sm" id="bk">← Back</button><h2 id="ft" style="margin:0">New trade</h2></div>
  <div class="g">
   <div><label>Date</label><input type="date" id="date"><div class="tno" id="tno"></div></div>
   <div><label>Starting balance ($)</label><input type="number" step="0.01" id="start"></div>
@@ -214,7 +214,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
   <label class="slot" id="s-after"><input type="file" accept="image/*" data-s="after"><span>After trading screenshot<br>Tap or click to choose a screenshot<br>(or paste with Ctrl+V)</span></label>
  </div>
  <div style="margin-bottom:10px"><label>Notes</label><textarea id="note" placeholder="Why you took the trade, what you learned"></textarea></div>
- <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button>
+ <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button> <button class="btn gh" id="cx">Cancel</button>
 </div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
 <section id="v-calculator" class="view">
  <div class="p" style="margin-bottom:14px"><h2>Quick pips &amp; profit / loss calculator</h2>
@@ -257,8 +257,9 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
    <div><label>Rule percent</label><input type="number" step="1" min="1" max="100" id="kpct" value="30"></div>
    <div><label>Total profit ($)</label><input type="number" step="0.01" id="ktot"></div>
    <div><label>Best day profit ($)</label><input type="number" step="0.01" id="kbest"></div>
-   <div style="align-self:end"><button class="btn gh" id="kreset">Use my journal data</button></div>
+   <div style="align-self:end;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ksave">Save</button><button class="btn gh" id="kreset">Reset</button></div>
   </div>
+  <div class="nc" id="kstat" style="margin:0 0 10px"></div>
   <div class="cards" id="kout"></div>
   <h2 style="margin:14px 0 0;font-size:14px">Your biggest winning days</h2>
   <div id="kdays"></div>
@@ -276,7 +277,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v14</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v15</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
@@ -284,7 +285,7 @@ import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,UN="",EM="",asked=false,D={res:"P",rules:true,before:null,after:null},act="before";
+var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:true,before:null,after:null},act="before";
 function $(i){return document.getElementById(i)}
 function num(v){v=parseFloat(v);return isNaN(v)?0:v}
 function money(v){return (v<0?"-":"")+"$"+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -382,7 +383,7 @@ function render(){
   [].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
   renderCal(c);renderMet(c);
   if(!balT&&$("cbal")){$("cbal").value=c.bal.toFixed(2);syncMon();calcAll()}
-  if($("ktot")){if(!kT)kFill();calcCons()}
+  if($("ktot")){kBump();if(!kT)kFill();calcCons()}
 }
 function slot(n){
   var s=$("s-"+n),im=D[n];
@@ -420,6 +421,12 @@ document.addEventListener("paste",function(e){
   if(it){e.preventDefault();take(D.before&&!D.after&&act==="before"?"after":act,it.getAsFile())}
 });
 $("clr").onclick=reset;
+function leave(){reset();go(PV&&PV!=="new"?PV:"journal")}
+$("bk").onclick=$("cx").onclick=function(){
+  var has=edit||D.before||D.after||$("note").value.trim()||$("setup").value.trim();
+  if(has)ask({t:edit?"Discard your changes?":"Discard this trade?",m:"What you entered on this form will not be saved.",ok:"Discard",danger:true},function(v){if(v)leave()});
+  else leave();
+};
 $("save").onclick=function(){
   if(!$("date").value){msg("Choose a date.");return}
   var old=edit?(S.trades.filter(function(x){return x.id===edit})[0]||{}):{};
@@ -449,7 +456,7 @@ $("di").onkeydown=function(e){if(e.key==="Enter")$("dy").click()};
 $("lb").onclick=function(){this.style.display="none"};
 var VIEWS=["dashboard","new","journal","calendar","metrics","calculator"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC)drawEq(lastC)}
+function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";if(v==="new"&&CV&&CV!=="new")PV=CV;CV=v;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC)drawEq(lastC)}
 window.addEventListener("hashchange",route);
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
@@ -525,15 +532,32 @@ function calcQuick(){
     cd("Price distance",en&&(sl||tp)?(sl?"SL "+pxs(Math.abs(en-sl)):"")+(sl&&tp?" · ":"")+(tp?"TP "+pxs(Math.abs(tp-en)):""):"—")+cd("Value per pip (your lots)",v&&lots?"$"+n2(v*lots,2):"—");
 }
 function fillQuick(){var p=pairOf($("qpair").value);$("qpip").value=p.pip;$("qcs").value=p.cs;$("qnote").textContent=p.n+": "+p.nt+" Brokers differ, so check the pip size and contract size.";calcQuick()}
+function jStats(){var ds=lastC?lastC.days:[];return{n:ds.length,tot:ds.reduce(function(t,d){return t+d.pl},0),best:ds.reduce(function(m,d){return Math.max(m,d.pl)},0)}}
+function syncPre(){var m=["30","35","40","50"].indexOf(String($("kpct").value))>=0;$("kpre").value=m?String($("kpct").value):"x"}
+function kBump(){var k=S.cons,j=jStats();if(k&&uid&&j.best>(k.best||0)+1e-9){k.best=j.best;set(ref(db,"users/"+uid+"/settings/consistency/best"),j.best).catch(err)}}
 function kFill(){
-  var ds=lastC?lastC.days:[],tt=ds.reduce(function(s,d){return s+d.pl},0),bd=ds.reduce(function(m,d){return Math.max(m,d.pl)},0);
-  $("ktot").value=ds.length?tt.toFixed(2):"";$("kbest").value=bd>0?bd.toFixed(2):"";
+  var j=jStats(),k=S.cons;
+  if(k){var b=Math.max(k.best||0,j.best);$("kpct").value=k.pct;syncPre();$("ktot").value=(j.tot+(k.offset||0)).toFixed(2);$("kbest").value=b>0?b.toFixed(2):""}
+  else{$("ktot").value=j.n?j.tot.toFixed(2):"";$("kbest").value=j.best>0?j.best.toFixed(2):""}
+}
+function kSave(){
+  if(!uid)return;
+  var pct=num($("kpct").value);if(!(pct>0&&pct<=100)){msg("Enter a rule percent between 1 and 100.");return}
+  var j=jStats(),tot=$("ktot").value===""?j.tot:num($("ktot").value),cons={pct:pct,offset:+(tot-j.tot).toFixed(2),best:Math.max(0,num($("kbest").value))};
+  set(ref(db,"users/"+uid+"/settings/consistency"),cons).then(function(){msg("Consistency settings saved.")}).catch(err);
+  S.cons=cons;kT=false;kFill();calcCons();
+}
+function kClear(){
+  ask({t:"Clear saved consistency settings?",m:"The rule, total profit and best day record go back to your journal data.",ok:"Clear",danger:true},function(v){
+    if(!v||!uid)return;remove(ref(db,"users/"+uid+"/settings/consistency")).catch(err);S.cons=null;kT=false;kFill();calcCons();
+  });
 }
 function calcCons(){
   var pct=num($("kpct").value),tot=num($("ktot").value),best=num($("kbest").value),ds=lastC?lastC.days:[];
   var has=pct>0&&best>0,share=tot>0&&best>0?best/tot*100:0,maxDay=tot>0&&pct?tot*pct/100:0,need=has?best/(pct/100):0,more=Math.max(0,need-tot);
   var pass=has&&tot>0&&share<=pct+1e-9,st=!has?"—":tot<=0?"No profit":pass?"PASS":"FAIL";
   var wd=ds.filter(function(d){return d.pl>0}),ld=ds.filter(function(d){return d.pl<0});
+  $("kstat").textContent=kT?"Unsaved changes. Press Save to keep them.":S.cons?"✓ Saved. Total profit now updates by itself from your new wins and losses. Your best day record stays at "+money(S.cons.best||0)+" until a bigger day beats it.":"Not saved yet. Press Save and these settings will update by themselves as you add wins and losses.";
   $("kout").innerHTML=cd("Status",st,pass?"pos":has?"neg":"","k")+cd("Best day share",has&&tot>0?n2(share,1)+"%":"—",pass?"pos":has?"neg":"")+cd("Rule limit",pct?n2(pct,0)+"%":"—")+
     cd("Max best day allowed",tot>0&&pct?"$"+n2(maxDay,2):"—")+cd("Total profit needed",has?"$"+n2(need,2):"—")+cd("Extra profit needed",has?(more>0.005?"$"+n2(more,2):"None"):"—",has&&more>0.005?"neg":"pos")+
     cd("Winning days",ds.length?wd.length+" of "+ds.length+" ("+Math.round(wd.length/ds.length*100)+"%)":"—")+cd("Average winning day",wd.length?"$"+n2(wd.reduce(function(s,d){return s+d.pl},0)/wd.length,2):"—","pos")+cd("Average losing day",ld.length?"-$"+n2(-ld.reduce(function(s,d){return s+d.pl},0)/ld.length,2):"—","neg");
@@ -558,10 +582,10 @@ function calcInit(){
   $("cmon").oninput=function(){var b=num($("cbal").value);$("cpct").value=b?(num(this.value)/b*100).toFixed(2):"";calcAll()};
   $("cdir").onclick=function(e){var b=e.target.closest("button");if(!b)return;CD=b.dataset.v;seg("cdir",CD);calcAll()};
   window.addEventListener("resize",function(){if(lastC)drawEq(lastC)});
-  $("kpre").onchange=function(){if(this.value!=="x")$("kpct").value=this.value;calcCons()};
-  $("kpct").oninput=function(){var m=["30","35","40","50"].indexOf(this.value)>=0;$("kpre").value=m?this.value:"x";calcCons()};
+  $("kpre").onchange=function(){kT=true;if(this.value!=="x")$("kpct").value=this.value;calcCons()};
+  $("kpct").oninput=function(){kT=true;syncPre();calcCons()};
   $("ktot").oninput=$("kbest").oninput=function(){kT=true;calcCons()};
-  $("kreset").onclick=function(){kT=false;kFill();calcCons()};
+  $("ksave").onclick=kSave;$("kreset").onclick=kClear;
   fillPair();fillQuick();calcCons();
 }
 calcInit();
@@ -586,11 +610,12 @@ else{
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
   $("so").onclick=function(){signOut(auth)};
   onAuthStateChanged(auth,function(u){
-    if(unT){unT();unS();unP()}
+    if(unT){unT();unS();unP();unC()}
     if(!u){uid=null;S={start:100,trades:[]};$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");drawer(false);render();return}
     uid=u.uid;EM=u.email||"";$("auth").style.display="none";showName();$("aerr").textContent="";msg("Saved to your account.");
     unT=onValue(ref(db,"users/"+uid+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
     unS=onValue(ref(db,"users/"+uid+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;render()},err);
+    unC=onValue(ref(db,"users/"+uid+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
     unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked){asked=true;askName()}},err);
   });
 }
