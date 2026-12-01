@@ -186,11 +186,15 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .cl span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
 .cl .y{background:var(--winbg);color:var(--win)}.cl .n{background:var(--lossbg);color:var(--loss)}
 .tt h1 .tj{display:block;margin-top:3px;color:#e0b84a;font:700 12px/1.2 "Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;max-width:46vw}
+.tr #who{max-width:46vw}
+#acc{width:auto;max-width:100%;min-height:0;height:32px;padding:0 8px;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--gold);border-radius:8px;cursor:pointer}
+#acc option{color:#111;background:#fff}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
 <body>
-<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>Abdi Trades<span class="tj">Trading Journal</span></h1><p><span id="hi"></span>Created by <b>@abdi_trades</b> · Log each trade with before and after screenshots.</p></div><span id="who"></span></div>
+<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>Abdi Trades<span class="tj">Trading Journal</span></h1><p><span id="hi"></span>Created by <b>@abdi_trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><select id="acc" aria-label="Trading account"></select><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
 <nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a></nav>
@@ -237,6 +241,11 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
   <p class="hint">Each line becomes a tick box in the checklist on every new trade. Trades you already saved keep the rules they were saved with.</p>
   <button class="btn" id="ssave">Save settings</button> <button class="btn gh" id="sdef">Reset to default rules</button>
   <div class="nc" id="sst" style="margin-top:8px;min-height:16px"></div></div>
+ <div class="p" style="margin-top:14px"><h2>Trading accounts</h2>
+  <p class="hint">Each account keeps its own trades, starting balance, rules and consistency settings. Switch accounts from the top right of the page.</p>
+  <div style="margin-bottom:10px;max-width:300px"><label for="aname">Current account name</label><input id="aname" maxlength="21"></div>
+  <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
+  <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
 </section>
 <section id="v-calculator" class="view">
  <div class="p" style="margin-bottom:14px"><h2>Quick pips &amp; profit / loss calculator</h2>
@@ -307,7 +316,7 @@ import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
+var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
 function $(i){return document.getElementById(i)}
 function num(v){v=parseFloat(v);return isNaN(v)?0:v}
 function money(v){return (v<0?"-":"")+"$"+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -337,6 +346,59 @@ function askName(){
     set(ref(db,"users/"+uid+"/profile/username"),n).catch(err);
   });
 }
+function base(){return "users/"+uid+(ACC==="main"?"":"/accs/"+ACC)}
+function accName(id){var a=ACCS.filter(function(x){return x.id===id})[0];return a?a.name:"Main account"}
+function renderAcc(){
+  $("acc").innerHTML=ACCS.map(function(a){return '<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>'}).join("")+'<option value="__new">＋ Add account</option>';
+  $("acc").value=ACC;
+  if(document.activeElement!==$("aname"))$("aname").value=accName(ACC);
+  $("adel").style.display=ACC==="main"?"none":"";
+}
+function unsub(){[unT,unS,unC,unR].forEach(function(f){if(f)f()});unT=unS=unC=unR=null}
+function sub(){
+  unsub();
+  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
+  unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
+  unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
+  unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
+}
+function switchAcc(id,quiet){
+  ACC=id;try{localStorage.setItem("xj_acc_"+uid,id)}catch(e){}
+  edit=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
+  applyRules(null);reset();renderAcc();$("aname").value=accName(ACC);sub();render();
+  if(!quiet)msg("Switched to "+accName(id)+".");
+}
+function onAccList(v){
+  v=v||{};
+  var ex=Object.keys(v).filter(function(k){return k!=="main"&&v[k]&&v[k].name}).sort(function(a,b){return (v[a].at||0)-(v[b].at||0)}).map(function(k){return{id:k,name:v[k].name}});
+  ACCS=[{id:"main",name:(v.main&&v.main.name)||"Main account"}].concat(ex);
+  if(!ACCS.some(function(a){return a.id===ACC})){switchAcc("main",true);return}
+  renderAcc();
+}
+function addAcc(){
+  ask({t:"New trading account",m:"Give it a name, for example Prop firm 50K.",input:1,ok:"Create"},function(n){
+    n=n===null?"":n.trim().slice(0,21);
+    if(!n||!uid){renderAcc();return}
+    var id="a"+rid();
+    set(ref(db,"users/"+uid+"/accountList/"+id),{name:n,at:Date.now()}).then(function(){switchAcc(id,true);go("settings");msg("Account “"+n+"” created. Set its starting balance and rules in Settings.")}).catch(err);
+  });
+}
+function delAcc(){
+  if(ACC==="main"){$("ast").textContent="The main account cannot be deleted.";return}
+  var id=ACC,nm=accName(id);
+  ask({t:"Delete “"+nm+"”?",m:"All trades and settings in this account will be permanently deleted. This cannot be undone.",ok:"Delete",danger:true},function(v){
+    if(!v||!uid)return;
+    remove(ref(db,"users/"+uid+"/accs/"+id)).then(function(){return remove(ref(db,"users/"+uid+"/accountList/"+id))}).then(function(){switchAcc("main")}).catch(err);
+  });
+}
+$("acc").onchange=function(){var v=this.value;if(v==="__new"){addAcc();return}switchAcc(v)};
+$("aadd").onclick=addAcc;$("adel").onclick=delAcc;
+$("arn").onclick=function(){
+  var n=$("aname").value.trim().slice(0,21);
+  if(!n){$("ast").textContent="Type a name first.";return}
+  if(!uid){$("ast").textContent="Sign in first.";return}
+  set(ref(db,"users/"+uid+"/accountList/"+ACC+"/name"),n).then(function(){$("ast").textContent="✓ Renamed."}).catch(err);
+};
 function calc(){
   var cs=S.trades.filter(function(t){return t.res!=="O"}),m={};
   cs.forEach(function(t){m[t.date]=(m[t.date]||0)+amt(t)});
@@ -471,7 +533,7 @@ $("res").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.res
 $("chk").onchange=function(e){var i=e.target;if(i.dataset.i==null||!D.rl[+i.dataset.i])return;D.rl[+i.dataset.i].y=i.checked;ckSync()};
 $("rr").oninput=$("risk").oninput=preview;
 $("date").onchange=$("date").oninput=tno;
-$("start").onchange=function(){if(uid)set(ref(db,"users/"+uid+"/settings/start"),num(this.value)).catch(err)};
+$("start").onchange=function(){if(uid)set(ref(db,base()+"/settings/start"),num(this.value)).catch(err)};
 document.querySelectorAll(".slot input").forEach(function(i){
   i.onchange=function(){take(i.dataset.s,i.files[0]);i.value=""};
   i.parentNode.addEventListener("click",function(){act=i.dataset.s;$("s-before").classList.toggle("act",act==="before");$("s-after").classList.toggle("act",act==="after")});
@@ -487,8 +549,9 @@ $("ssave").onclick=function(){
   var rules=$("srules").value.split("\n").map(function(x){return x.trim().slice(0,80)}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,12);
   if(!rules.length){$("sst").textContent="Add at least one trading rule.";return}
   if(!uid){$("sst").textContent="Sign in first.";return}
+  var sv=$("sstart").value;
   $("sst").textContent="Saving…";
-  set(ref(db,"users/"+uid+"/settings/rules"),rules).then(function(){return $("sstart").value===""?null:set(ref(db,"users/"+uid+"/settings/start"),num($("sstart").value))}).then(function(){sT=false;$("sst").textContent="✓ Saved. Your checklist now uses these rules."}).catch(function(e){$("sst").textContent="Error: "+(e&&e.message?e.message:e)});
+  set(ref(db,base()+"/settings/rules"),rules).then(function(){return sv===""?null:set(ref(db,base()+"/settings/start"),num(sv))}).then(function(){sT=false;$("sst").textContent="✓ Saved. Your checklist now uses these rules."}).catch(function(e){$("sst").textContent="Error: "+(e&&e.message?e.message:e)});
 };
 $("clr").onclick=reset;
 function leave(){reset();go(PV&&PV!=="new"?PV:"journal")}
@@ -502,17 +565,17 @@ $("save").onclick=function(){
   var old=edit?(S.trades.filter(function(x){return x.id===edit})[0]||{}):{};
   var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),pair:$("pair").value,date:$("date").value,res:D.res,rr:num($("rr").value),risk:num($("risk").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,rules:D.rules,rl:D.rl,note:$("note").value.trim(),before:D.before,after:D.after};
   if(!uid)return;
-  set(ref(db,"users/"+uid+"/trades/"+t.id),t).then(function(){msg("Trade saved to your account.")}).catch(err);
+  set(ref(db,base()+"/trades/"+t.id),t).then(function(){msg("Trade saved to your account.")}).catch(err);
   reset();go("journal");
 };
 $("journal").onclick=function(e){
   var fb=e.target.closest("[data-f]");if(fb){JF=fb.dataset.f;render();return}
   var ab=e.target.closest("[data-add]");if(ab){newForDay(ab.dataset.add);return}
   var el=e.target.closest("[data-id]");if(!el)return;var id=el.dataset.id;
-  if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,"users/"+uid+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).catch(err);inp.value="";return}
-  if(e.target.dataset.cdel){remove(ref(db,"users/"+uid+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).catch(err);return}
+  if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,base()+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).catch(err);inp.value="";return}
+  if(e.target.dataset.cdel){remove(ref(db,base()+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).catch(err);return}
   if(e.target.dataset.z){$("lb").querySelector("img").src=e.target.src;$("lb").style.display="flex";return}
-  if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)remove(ref(db,"users/"+uid+"/trades/"+id)).catch(err)});return}
+  if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)remove(ref(db,base()+"/trades/"+id)).catch(err)});return}
   if(e.target.dataset.e){
     var t=S.trades.filter(function(x){return x.id===id})[0];edit=id;D={res:t.res,rules:t.rules,rl:mergeRl(rlOf(t)||RULES.map(function(r){return{t:r,y:!!t.rules}})),before:t.before||null,after:t.after||null};
     $("date").value=t.date;$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("setup").value=t.setup||"";$("pair").value=t.pair||"XAUUSD";
@@ -605,7 +668,7 @@ function calcQuick(){
 function fillQuick(){var p=pairOf($("qpair").value);$("qpip").value=p.pip;$("qcs").value=p.cs;$("qnote").textContent=p.n+": "+p.nt+" Brokers differ, so check the pip size and contract size.";calcQuick()}
 function jStats(){var ds=lastC?lastC.days:[];return{n:ds.length,tot:ds.reduce(function(t,d){return t+d.pl},0),best:ds.reduce(function(m,d){return Math.max(m,d.pl)},0)}}
 function syncPre(){var m=["30","35","40","50"].indexOf(String($("kpct").value))>=0;$("kpre").value=m?String($("kpct").value):"x"}
-function kBump(){var k=S.cons,j=jStats();if(k&&uid&&j.best>(k.best||0)+1e-9){k.best=j.best;set(ref(db,"users/"+uid+"/settings/consistency/best"),j.best).catch(err)}}
+function kBump(){var k=S.cons,j=jStats();if(k&&uid&&j.best>(k.best||0)+1e-9){k.best=j.best;set(ref(db,base()+"/settings/consistency/best"),j.best).catch(err)}}
 function kFill(){
   var j=jStats(),k=S.cons;
   if(k){var b=Math.max(k.best||0,j.best);$("kpct").value=k.pct;syncPre();$("ktot").value=(j.tot+(k.offset||0)).toFixed(2);$("kbest").value=b>0?b.toFixed(2):""}
@@ -615,12 +678,12 @@ function kSave(){
   if(!uid)return;
   var pct=num($("kpct").value);if(!(pct>0&&pct<=100)){msg("Enter a rule percent between 1 and 100.");return}
   var j=jStats(),tot=$("ktot").value===""?j.tot:num($("ktot").value),cons={pct:pct,offset:+(tot-j.tot).toFixed(2),best:Math.max(0,num($("kbest").value))};
-  set(ref(db,"users/"+uid+"/settings/consistency"),cons).then(function(){msg("Consistency settings saved.")}).catch(err);
+  set(ref(db,base()+"/settings/consistency"),cons).then(function(){msg("Consistency settings saved.")}).catch(err);
   S.cons=cons;kT=false;kFill();calcCons();
 }
 function kClear(){
   ask({t:"Clear saved consistency settings?",m:"The rule, total profit and best day record go back to your journal data.",ok:"Clear",danger:true},function(v){
-    if(!v||!uid)return;remove(ref(db,"users/"+uid+"/settings/consistency")).catch(err);S.cons=null;kT=false;kFill();calcCons();
+    if(!v||!uid)return;remove(ref(db,base()+"/settings/consistency")).catch(err);S.cons=null;kT=false;kFill();calcCons();
   });
 }
 function calcCons(){
@@ -660,7 +723,7 @@ function calcInit(){
   fillPair();fillQuick();calcCons();
 }
 calcInit();
-reset();render();route();
+renderAcc();reset();render();route();
 $("mb").onclick=function(){drawer(true)};$("mx").onclick=$("bd").onclick=function(){drawer(false)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")drawer(false)});
 $("go-up").onclick=function(){authView("signup");location.hash="signup"};
@@ -681,13 +744,12 @@ else{
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
   $("so").onclick=function(){signOut(auth)};
   onAuthStateChanged(auth,function(u){
-    if(unT){unT();unS();unP();unC();unR()}
-    if(!u){uid=null;S={start:100,trades:[]};sT=false;applyRules(null);$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");drawer(false);render();return}
+    unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}
+    if(!u){uid=null;S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");drawer(false);render();return}
     uid=u.uid;EM=u.email||"";$("auth").style.display="none";showName();$("aerr").textContent="";msg("Saved to your account.");
-    unT=onValue(ref(db,"users/"+uid+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
-    unS=onValue(ref(db,"users/"+uid+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
-    unC=onValue(ref(db,"users/"+uid+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
-    unR=onValue(ref(db,"users/"+uid+"/settings/rules"),function(sn){applyRules(sn.val())},err);
+    try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
+    unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
+    renderAcc();sub();
     unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked){asked=true;askName()}},err);
   });
 }
