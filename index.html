@@ -190,6 +190,10 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .tr #who{max-width:46vw}
 #acc{width:auto;max-width:100%;min-height:0;height:32px;padding:0 8px;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid var(--gold);border-radius:8px;cursor:pointer}
 #acc option{color:#111;background:#fff}
+/* keep big numbers inside their cards */
+.c{min-width:0}
+.c b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cards .c.k{grid-column:span 2}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
