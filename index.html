@@ -194,6 +194,9 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .c{min-width:0}
 .c b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cards .c.k{grid-column:span 2}
+.jdb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--card);font-size:13px}
+.cd.sel{outline:2px solid var(--gold);outline-offset:-2px}
+#caljr{margin-top:12px}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 </style>
 </head>
@@ -241,7 +244,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  </div>
  <div style="margin-bottom:10px"><label>Notes</label><textarea id="note" placeholder="Why you took the trade, what you learned"></textarea></div>
  <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button> <button class="btn gh" id="cx">Cancel</button>
-</div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
+</div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p"><h2>Calendar</h2><div id="cal"></div></div><div id="caljr"></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
 <section id="v-settings" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
  <div class="p"><div style="margin-bottom:10px;max-width:260px"><label for="sstart">Starting balance ($)</label><input type="number" step="0.01" id="sstart"></div>
   <div style="margin-bottom:10px"><label for="srules">Trading rules (one per line)</label><textarea id="srules" rows="7"></textarea></div>
@@ -304,7 +307,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  </div>
 </section>
 </div>
-<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal</footer>
+<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v16</b> (emotions + day calendar)</footer>
 <div id="auth" class="in"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
@@ -315,7 +318,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v15</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v16</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"></div>
 <script type="module">
@@ -371,7 +374,7 @@ function sub(){
 }
 function switchAcc(id,quiet){
   ACC=id;try{localStorage.setItem("xj_acc_"+uid,id)}catch(e){}
-  edit=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
+  edit=null;JD=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
   applyRules(null);reset();renderAcc();$("aname").value=accName(ACC);sub();render();
   if(!quiet)msg("Switched to "+accName(id)+".");
 }
@@ -499,8 +502,8 @@ function render(){
   var C=2*Math.PI*40,wl=n?C*w/n:0;
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(n?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(n?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(n?Math.round(w/n*100):0)+'%</text></svg>';
   lastC=c;drawEq(c);
-  var vis=S.trades.filter(function(t){return JF==="all"||t.res===JF});
-  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>';
+  var vis=S.trades.filter(function(t){return (JF==="all"||t.res===JF)&&(!JD||t.date===JD)});
+  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
   ds.forEach(function(d){
     var di=c.map[d],ts=dayList(d).filter(function(t){return JF==="all"||t.res===JF}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
@@ -576,9 +579,12 @@ $("save").onclick=function(){
   set(ref(db,base()+"/trades/"+t.id),t).then(function(){msg("Trade saved to your account.")}).catch(err);
   reset();go("journal");
 };
-$("journal").onclick=function(e){
+function jclick(e){
   var fb=e.target.closest("[data-f]");if(fb){JF=fb.dataset.f;render();return}
   var ab=e.target.closest("[data-add]");if(ab){newForDay(ab.dataset.add);return}
+  var cx=e.target.closest("[data-cx]");if(cx){CD=null;render();return}
+  var oj=e.target.closest("[data-oj]");if(oj){JF="all";JD=oj.dataset.oj;render();go("journal");return}
+  var ja=e.target.closest("[data-jall]");if(ja){JD=null;render();return}
   var el=e.target.closest("[data-id]");if(!el)return;var id=el.dataset.id;
   if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,base()+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).catch(err);inp.value="";return}
   if(e.target.dataset.cdel){remove(ref(db,base()+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).catch(err);return}
@@ -591,11 +597,14 @@ $("journal").onclick=function(e){
     $("ft").textContent="Edit trade (add the after screenshot and result)";$("save").textContent="Update trade";
     seg("res",D.res);renderChk();slot("before");slot("after");preview();tno();go("new");
   }
-};
-$("journal").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList.contains("cin")){var b=e.target.parentNode.querySelector("[data-cadd]");if(b)b.click()}});
+}
+$("journal").onclick=jclick;$("caljr").onclick=jclick;
+$("nav").addEventListener("click",function(e){if(JD&&e.target.closest("a")){JD=null;render()}});
+function jkey(e){if(e.key==="Enter"&&e.target.classList.contains("cin")){var b=e.target.parentNode.querySelector("[data-cadd]");if(b)b.click()}}
+$("journal").addEventListener("keydown",jkey);$("caljr").addEventListener("keydown",jkey);
 $("di").onkeydown=function(e){if(e.key==="Enter")$("dy").click()};
 $("lb").onclick=function(){this.style.display="none"};
-var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settings"],CM=new Date(),DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
+var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settings"],CM=new Date(),CD=null,JD=null,DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
 function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";if(v==="new"&&CV&&CV!=="new")PV=CV;CV=v;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC)drawEq(lastC)}
 window.addEventListener("hashchange",route);
@@ -607,13 +616,29 @@ function renderCal(c){
   for(var i=0;i<first;i++)h+="<div></div>";
   for(var d=1;d<=dim;d++){
     var k=pre+"-"+p2(d),di=c.map[k],n=S.trades.filter(function(t){return t.date===k}).length;
-    h+='<div class="cd '+(di?(di.pl>0?"w":di.pl<0?"l":""):"")+'" data-d="'+k+'"><span>'+d+'</span>'+(di?'<b>'+sg(di.pl)+'</b>':'')+(n?'<small>'+n+' trade'+(n>1?'s':'')+'</small>':'')+'</div>';
+    h+='<div class="cd '+(di?(di.pl>0?"w":di.pl<0?"l":""):"")+(k===CD?" sel":"")+'" data-d="'+k+'"><span>'+d+'</span>'+(di?'<b>'+sg(di.pl)+'</b>':'')+(n?'<small>'+n+' trade'+(n>1?'s':'')+'</small>':'')+'</div>';
   }
   $("cal").innerHTML=h+"</div>";
+  var keep={};[].forEach.call(document.querySelectorAll("#caljr .cmf input"),function(i){if(i.value)keep[i.dataset.ci]=i.value});
+  $("caljr").innerHTML=dayPanel(c);
+  [].forEach.call(document.querySelectorAll("#caljr .cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
+}
+function jdBar(){
+  if(!JD)return"";
+  var wk=new Date(JD+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+  return '<div class="jdb">Showing only <b>'+esc(wk)+'</b><button class="btn gh sm" data-jall="1">Show all days</button></div>';
+}
+function dayPanel(c){
+  if(!CD)return '<p class="hint" style="text-align:center">Tap a date to see that day\u2019s journal here.</p>';
+  var d=CD,ts=dayList(d),di=c.map[d],wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+  var h='<div class="day"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">'+ts.length+' trade'+(ts.length===1?"":"s")+'</span>'+(di?'<span class="dm">Initial <b>'+money(di.init)+'</b></span><span class="dm">Day <b class="'+(di.pl>0?"gp":di.pl<0?"gl":"")+'">'+sg(di.pl)+'</b></span><span class="dm">Closing <b>'+money(di.close)+'</b></span>':'')+'<button class="btn gh sm" data-cx="1" style="margin-left:auto">\u2715 Close</button></div>';
+  if(!ts.length)h+='<div class="empty">No trades on this day.</div>';
+  ts.forEach(function(t,i){h+=tradeCard(t,i+1)});
+  return h+'<div class="df2"><button class="btn gh sm" data-add="'+d+'">\uFF0B Add trade for this day</button> '+(ts.length?'<button class="btn gh sm" data-oj="'+d+'">Open in Journal \u203A</button>':'')+'</div></div>';
 }
 $("cal").onclick=function(e){
   var b=e.target.closest("[data-m]");if(b){CM.setMonth(CM.getMonth()+num(b.dataset.m));render();return}
-  var d=e.target.closest("[data-d]");if(d&&S.trades.some(function(t){return t.date===d.dataset.d})){go("journal");setTimeout(function(){var el=$("d-"+d.dataset.d);if(el)el.scrollIntoView()},150)}
+  var d=e.target.closest("[data-d]");if(d){CD=d.dataset.d;render();setTimeout(function(){var el=$("caljr");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
 };
 function renderMet(c){
   var cs=c.cs.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),W=cs.filter(function(t){return t.res==="P"}),L=cs.filter(function(t){return t.res==="L"});
