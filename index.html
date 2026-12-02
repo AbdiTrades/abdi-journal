@@ -194,6 +194,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .c{min-width:0}
 .c b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cards .c.k{grid-column:span 2}
+.jdb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--card);font-size:13px}
 .cd.sel{outline:2px solid var(--gold);outline-offset:-2px}
 #caljr{margin-top:12px}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
@@ -373,7 +374,7 @@ function sub(){
 }
 function switchAcc(id,quiet){
   ACC=id;try{localStorage.setItem("xj_acc_"+uid,id)}catch(e){}
-  edit=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
+  edit=null;JD=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
   applyRules(null);reset();renderAcc();$("aname").value=accName(ACC);sub();render();
   if(!quiet)msg("Switched to "+accName(id)+".");
 }
@@ -501,8 +502,8 @@ function render(){
   var C=2*Math.PI*40,wl=n?C*w/n:0;
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(n?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(n?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(n?Math.round(w/n*100):0)+'%</text></svg>';
   lastC=c;drawEq(c);
-  var vis=S.trades.filter(function(t){return JF==="all"||t.res===JF});
-  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>';
+  var vis=S.trades.filter(function(t){return (JF==="all"||t.res===JF)&&(!JD||t.date===JD)});
+  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
   ds.forEach(function(d){
     var di=c.map[d],ts=dayList(d).filter(function(t){return JF==="all"||t.res===JF}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
@@ -582,7 +583,8 @@ function jclick(e){
   var fb=e.target.closest("[data-f]");if(fb){JF=fb.dataset.f;render();return}
   var ab=e.target.closest("[data-add]");if(ab){newForDay(ab.dataset.add);return}
   var cx=e.target.closest("[data-cx]");if(cx){CD=null;render();return}
-  var oj=e.target.closest("[data-oj]");if(oj){var dd=oj.dataset.oj;JF="all";render();go("journal");setTimeout(function(){var el2=$("d-"+dd);if(el2)el2.scrollIntoView()},150);return}
+  var oj=e.target.closest("[data-oj]");if(oj){JF="all";JD=oj.dataset.oj;render();go("journal");return}
+  var ja=e.target.closest("[data-jall]");if(ja){JD=null;render();return}
   var el=e.target.closest("[data-id]");if(!el)return;var id=el.dataset.id;
   if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,base()+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).catch(err);inp.value="";return}
   if(e.target.dataset.cdel){remove(ref(db,base()+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).catch(err);return}
@@ -597,11 +599,12 @@ function jclick(e){
   }
 }
 $("journal").onclick=jclick;$("caljr").onclick=jclick;
+$("nav").addEventListener("click",function(e){if(JD&&e.target.closest("a")){JD=null;render()}});
 function jkey(e){if(e.key==="Enter"&&e.target.classList.contains("cin")){var b=e.target.parentNode.querySelector("[data-cadd]");if(b)b.click()}}
 $("journal").addEventListener("keydown",jkey);$("caljr").addEventListener("keydown",jkey);
 $("di").onkeydown=function(e){if(e.key==="Enter")$("dy").click()};
 $("lb").onclick=function(){this.style.display="none"};
-var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settings"],CM=new Date(),CD=null,DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
+var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settings"],CM=new Date(),CD=null,JD=null,DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
 function route(){var v=location.hash.slice(1);if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";if(v==="new"&&CV&&CV!=="new")PV=CV;CV=v;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC)drawEq(lastC)}
 window.addEventListener("hashchange",route);
@@ -619,6 +622,11 @@ function renderCal(c){
   var keep={};[].forEach.call(document.querySelectorAll("#caljr .cmf input"),function(i){if(i.value)keep[i.dataset.ci]=i.value});
   $("caljr").innerHTML=dayPanel(c);
   [].forEach.call(document.querySelectorAll("#caljr .cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
+}
+function jdBar(){
+  if(!JD)return"";
+  var wk=new Date(JD+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+  return '<div class="jdb">Showing only <b>'+esc(wk)+'</b><button class="btn gh sm" data-jall="1">Show all days</button></div>';
 }
 function dayPanel(c){
   if(!CD)return '<p class="hint" style="text-align:center">Tap a date to see that day\u2019s journal here.</p>';
