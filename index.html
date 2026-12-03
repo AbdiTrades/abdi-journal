@@ -318,7 +318,7 @@ body.expired .view{display:none!important}
  </div>
 </section>
 </div>
-<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v19</b></footer>
+<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v20</b></footer>
 <div id="auth" class="in"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
@@ -329,7 +329,7 @@ body.expired .view{display:none!important}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v19</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v20</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div></div>
 <script type="module">
@@ -598,7 +598,7 @@ function drawEq(c){
 function render(){
   var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.length-w,n=c.cs.length;
   var net=c.bal-num(S.start),open=S.trades.length-n;
-  var avg=n?c.cs.reduce(function(s,t){return s+num(t.rr)},0)/n:0,rl=n?c.cs.filter(function(t){return t.rules}).length/n:0;
+  var avg=n?c.cs.reduce(function(s,t){return s+num(t.rr)},0)/n:0,rl=n?c.cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/n:0;
   var cd=[["Account balance",money(c.bal),"k",""],["Net profit / loss",sg(net),"",cl(net)],["Total trades",n,"",""],["Win trades",w,"","pos"],["Loss trades",l,"","neg"],["Win rate",(n?Math.round(w/n*100):0)+"%","",""],["Average RR",avg.toFixed(2),"",""],["Rules followed",Math.round(rl*100)+"%","",""],["Open trades",open,"",""]];
   $("cards").innerHTML=cd.map(function(x){return '<div class="c '+x[2]+'"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b></div>'}).join("");
   var C=2*Math.PI*40,wl=n?C*w/n:0;
@@ -825,7 +825,7 @@ function renderMet(c){
     var ks=Object.keys(o);if(!ks.length)return"";
     return '<div class="p sc" style="margin-bottom:12px"><h2>'+title+'</h2><table class="m"><tr><th>Group</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net P/L</th></tr>'+ks.map(function(k){var a=o[k],w=a.filter(function(t){return t.res==="P"}).length,n=a.reduce(function(s,t){return s+amt(t)},0);return '<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+w+'</td><td>'+(a.length-w)+'</td><td>'+Math.round(w/a.length*100)+'%</td><td class="'+cl(n)+'">'+sg(n)+'</td></tr>'}).join("")+'</table></div>';
   }
-  h+=grp("By pair",function(t){return t.pair||"XAUUSD"})+grp("By entry type",function(t){return t.entry})+grp("By trend",function(t){return t.trend})+grp("By session traded",function(t){return t.sess})+grp("By exit session",function(t){return t.exit})+grp("By news",function(t){return t.news})+grp("By emotional state",function(t){return t.emo||"Not set"})+grp("By rules followed",function(t){return t.rules?"✓ Rules followed":"✗ Rules broken"})+grp("By day of week",function(t){return DN[new Date(t.date+"T00:00:00").getDay()]});
+  h+=grp("By pair",function(t){return t.pair||"XAUUSD"})+grp("By entry type",function(t){return t.entry})+grp("By trend",function(t){return t.trend})+grp("By session traded",function(t){return t.sess})+grp("By exit session",function(t){return t.exit})+grp("By news",function(t){return t.news})+grp("By emotional state",function(t){return t.emo||"Not set"})+grp("By rules followed",function(t){return t.rules?"✓ All rules followed":"✗ Some rules missed"})+grp("By day of week",function(t){return DN[new Date(t.date+"T00:00:00").getDay()]});
   $("met").innerHTML=cs.length?h:h+'<div class="empty">Close a few trades to see your breakdowns.</div>';
 }
 var PAIRS=[
