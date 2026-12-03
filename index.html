@@ -310,7 +310,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
  </div>
 </section>
 </div>
-<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v18</b> (emotions + HD screenshots)</footer>
+<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v19</b> (emotions + HD screenshots)</footer>
 <div id="auth" class="in"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
@@ -321,7 +321,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v18</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v19</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div></div>
 <script type="module">
@@ -632,10 +632,28 @@ function openShot(id,n,thumb){
     }).catch(function(){if(tok===LBT)$("lbs").textContent="Could not load HD \u00B7 showing standard quality"});
   }else $("lbs").textContent="Standard quality (added before HD)";
 }
-function downloadImg(url,name){
-  if(!url)return;
-  if(window.AndroidApp&&window.AndroidApp.saveImage){window.AndroidApp.saveImage(url,name);return}
+async function downloadImg(url,name){
+  var st=$("lbs");
+  if(!url){st.textContent="Nothing to download yet.";return}
+  // Android app (v2+): save straight to Pictures
+  if(window.AndroidApp&&typeof window.AndroidApp.saveImage==="function"){
+    st.textContent="Saving to Pictures…";
+    try{window.AndroidApp.saveImage(url,name)}catch(e){st.textContent="Could not save: "+(e&&e.message?e.message:e)}
+    return;
+  }
+  // Older Android app / in-app browser: normal downloads are blocked, so try the share sheet
+  var ua=navigator.userAgent||"",wv=/Android/.test(ua)&&/; wv\)|Version\/\d/.test(ua);
+  if(wv){
+    try{
+      var blob=await (await fetch(url)).blob(),file=new File([blob],name,{type:"image/jpeg"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}
+    }catch(e){if(e&&e.name==="AbortError")return}
+    st.textContent="This version of the app can’t save images. Install the updated app, or open the site in Chrome to download.";
+    return;
+  }
+  // Browser (laptop, Chrome on phone)
   var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  st.textContent="Downloading "+name+"…";
 }
 $("lbd").onclick=function(e){e.stopPropagation();downloadImg(this.dataset.src,this.dataset.name)};
 $("lbx").onclick=function(e){e.stopPropagation();LBT++;$("lb").style.display="none"};
