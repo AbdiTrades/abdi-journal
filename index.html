@@ -429,7 +429,7 @@ body.expired .view{display:none!important}
 <p><a href="#" id="fp">Forgot password?</a></p><button class="btn gh" id="go-up" style="width:100%;margin:10px 0 0">New here? Create an account</button></div>
 <div id="f-up" style="display:none"><label for="un">Username (3-20 letters, numbers or _)</label><input id="un" maxlength="21" autocomplete="username" placeholder="e.g. abdi_trades">
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><div class="pwr"><input id="p1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
-<label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div><button class="btn" id="su">Create account</button>
+<label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
@@ -1153,6 +1153,13 @@ else{
   /* App Check: paste your Fraud Defense (reCAPTCHA Enterprise) Key ID below */
   var RECAPTCHA_KEY="6LeRlD4uAAAAABa95L77qXp0CQrN_bRicHxUzWD6";
   if(RECAPTCHA_KEY.indexOf("PASTE")!==0){try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn("App Check not started",e)}}
+  /* Sign-up checkbox: paste the CHECKBOX-type reCAPTCHA Key ID below */
+  var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null;
+  function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}}
+  if(CHECK_KEY.indexOf("PASTE")!==0){var rcT=0;(function rcW(){
+    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY})}catch(e){console.warn("Checkbox not shown",e)}})}
+    else{if(rcT===8&&!document.querySelector('script[src*="recaptcha/enterprise.js"]')){var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/enterprise.js?render=explicit";sc.async=true;document.head.appendChild(sc)}
+      if(rcT++<60)setTimeout(rcW,250)}})()}
   auth=getAuth(app);db=getDatabase(app);
   onValue(ref(db,".info/serverTimeOffset"),function(sn){SO=sn.val()||0;SOK=true;if(uid){renderShare();cleanShares()}});
   $("si").onclick=function(){signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(aerr)};
@@ -1160,7 +1167,8 @@ else{
     var n=$("un").value.trim().replace(/^@/,"");
     if(!validName(n)){$("aerr").textContent="Choose a username: 3-20 letters, numbers or underscores.";return}
     if($("p1").value!==$("p2").value){$("aerr").textContent="Passwords do not match.";return}
-    createUserWithEmailAndPassword(auth,$("ue").value.trim(),$("p1").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(aerr)};
+    if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok="";try{rcTok=grecaptcha.enterprise.getResponse(rcId)}catch(e){}if(!rcTok){$("aerr").textContent="Please tick “I’m not a robot” first.";return}}
+    createUserWithEmailAndPassword(auth,$("ue").value.trim(),$("p1").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(function(e){aerr(e);rcReset()})};
   [["em","si"],["pw","si"],["un","su"],["ue","su"],["p1","su"],["p2","su"]].forEach(function(x){$(x[0]).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$(x[1]).click()}})});
   $("who").onclick=askName;$("who").title="Click to change your username";
   $("gg").onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(aerr)};
