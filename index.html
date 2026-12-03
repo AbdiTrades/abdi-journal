@@ -538,10 +538,17 @@ function shrink(f,max,cap,q0,qmin){return new Promise(function(ok,no){var im=new
   while(d.length>cap&&q>qmin){q-=.07;d=c.toDataURL("image/jpeg",q)}
   while(d.length>cap&&w>900){w=Math.round(w*.85);h=Math.round(h*.85);c=draw();d=c.toDataURL("image/jpeg",qmin)}
   URL.revokeObjectURL(u);ok(d)};im.onerror=no;im.src=u})}
+function readOrig(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsDataURL(f)})}
+var OKTYPES=["image/jpeg","image/png","image/webp","image/gif"],HDCAP=9400000;
+// Original file, byte for byte (same quality and size as uploaded). Only if it is too big for the database, or not a web image type, it is re-saved at full size with the highest quality that fits.
+async function hdCopy(f){
+  if(OKTYPES.indexOf(f.type)>=0){var d=await readOrig(f);if(d.length<=HDCAP)return d}
+  return shrink(f,100000,HDCAP,.95,.75)
+}
 async function take(n,f){
   if(!f||f.type.indexOf("image/")!==0)return;
-  msg("Adding screenshot (saving in HD)…");
-  try{var th=await shrink(f,800,150000,.72,.3),hd=await shrink(f,1920,1400000,.92,.6);D[n]={url:th,hd:true,hdData:hd};msg("");slot(n)}
+  msg("Adding screenshot (keeping original quality)…");
+  try{var th=await shrink(f,800,150000,.72,.3),hd=await hdCopy(f);D[n]={url:th,hd:true,hdData:hd};msg("");slot(n)}
   catch(e){msg("Could not add that image.")}
 }
 function reset(){
@@ -627,14 +634,19 @@ function openShot(id,n,thumb){
     $("lbs").textContent="Loading HD\u2026";
     get(ref(db,base()+"/shots/"+id+"/"+n)).then(function(sn){
       var v=sn.val();if(tok!==LBT)return;
-      if(v){img.src=v;$("lbd").dataset.src=v;$("lbs").textContent="HD \u00B7 "+Math.round(v.length*.75/1024)+" KB"}
+      if(v){img.src=v;$("lbd").dataset.src=v;var kb=v.length*.75/1024;$("lbs").textContent="HD \u00B7 "+(kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB")}
       else $("lbs").textContent="HD copy not found \u00B7 showing standard quality";
     }).catch(function(){if(tok===LBT)$("lbs").textContent="Could not load HD \u00B7 showing standard quality"});
   }else $("lbs").textContent="Standard quality (added before HD)";
 }
+function dUrlBlob(u){var i=u.indexOf(","),m=(u.slice(5,i).split(";")[0])||"image/jpeg",b=atob(u.slice(i+1)),n=b.length,a=new Uint8Array(n);for(var k=0;k<n;k++)a[k]=b.charCodeAt(k);return new Blob([a],{type:m})}
+function extOf(u){var m=(String(u).slice(0,40).match(/^data:image\/(\w+)/)||[])[1]||"jpeg";return m==="jpeg"?"jpg":m}
+async function getBlob(u){return u.indexOf("data:")===0?dUrlBlob(u):await (await fetch(u)).blob()}
+window.atjSaved=function(ok,msg){var s=$("lbs");if(s)s.textContent=msg};
 async function downloadImg(url,name){
   var st=$("lbs");
   if(!url){st.textContent="Nothing to download yet.";return}
+  name=String(name).replace(/\.[a-z0-9]+$/i,"")+"."+extOf(url);
   // Android app (v2+): save straight to Pictures
   if(window.AndroidApp&&typeof window.AndroidApp.saveImage==="function"){
     st.textContent="Saving to Pictures…";
@@ -645,15 +657,19 @@ async function downloadImg(url,name){
   var ua=navigator.userAgent||"",wv=/Android/.test(ua)&&/; wv\)|Version\/\d/.test(ua);
   if(wv){
     try{
-      var blob=await (await fetch(url)).blob(),file=new File([blob],name,{type:"image/jpeg"});
+      var blob=await getBlob(url),file=new File([blob],name,{type:blob.type||"image/jpeg"});
       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}
     }catch(e){if(e&&e.name==="AbortError")return}
     st.textContent="This version of the app can’t save images. Install the updated app, or open the site in Chrome to download.";
     return;
   }
   // Browser (laptop, Chrome on phone)
-  var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  st.textContent="Downloading "+name+"…";
+  try{
+    var bl=await getBlob(url),h=URL.createObjectURL(bl),a=document.createElement("a");
+    a.href=h;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(h)},15000);
+    st.textContent="Downloaded "+name;
+  }catch(e){st.textContent="Could not download this image."}
 }
 $("lbd").onclick=function(e){e.stopPropagation();downloadImg(this.dataset.src,this.dataset.name)};
 $("lbx").onclick=function(e){e.stopPropagation();LBT++;$("lb").style.display="none"};
