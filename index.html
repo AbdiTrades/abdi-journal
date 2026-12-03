@@ -260,10 +260,10 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .thr{display:flex;justify-content:flex-end;margin:0 0 6px}
 #auth .ab{position:relative}
 .dfoot .throw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:13px;color:var(--mute)}
-.pwr{position:relative}.pwr input{padding-right:46px}
-.eye{position:absolute;right:4px;bottom:4px;width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.eye:hover,.eye:focus-visible{color:var(--ink);background:rgba(128,128,128,.15)}
-.eye svg{width:20px;height:20px;pointer-events:none}.eye .off{display:none}.eye.on .off{display:block}.eye.on .no{display:none}
+.pwr{position:relative;margin-bottom:8px}.ab .pwr input{margin-bottom:0;padding-right:44px}
+.eye{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin:0;min-height:0;transition:color .15s,background .15s}
+.eye:hover{color:var(--ink);background:rgba(128,128,128,.14)}.eye:focus-visible{outline:2px solid var(--gold);outline-offset:0}.eye.on{color:var(--gold)}
+.eye svg{width:18px;height:18px;pointer-events:none}.eye .off{display:none}.eye.on .off{display:block}.eye.on .no{display:none}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
@@ -382,7 +382,7 @@ body.expired .view{display:none!important}
  </div>
 </section>
 </div>
-<footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · <b>v31</b></footer>
+<footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b></footer>
 <div id="land" aria-label="Welcome to PipsMind">
 <div class="nav"><div class="w"><div class="lg">Pips<i>Mind</i></div><div class="nb"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><button class="b ol" data-lgo="in">Log in</button><button class="b gd" data-lgo="up">Sign up</button></div></div></div>
 <div class="hero"><div class="w"><div>
@@ -431,7 +431,7 @@ body.expired .view{display:none!important}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><div class="pwr"><input id="p1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
 <label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · v31</p></div></div>
+<p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
