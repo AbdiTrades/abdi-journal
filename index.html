@@ -425,7 +425,7 @@ body.expired .view{display:none!important}
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
 <div id="f-in"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><div class="pwr"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pw" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
-<button class="btn" id="si">Sign in</button><button class="btn gh" id="gg">Continue with Google</button>
+<div id="rcbox2" style="margin:12px 0;min-height:0"></div><button class="btn" id="si">Sign in</button><button class="btn gh" id="gg">Continue with Google</button>
 <p><a href="#" id="fp">Forgot password?</a></p><button class="btn gh" id="go-up" style="width:100%;margin:10px 0 0">New here? Create an account</button></div>
 <div id="f-up" style="display:none"><label for="un">Username (3-20 letters, numbers or _)</label><input id="un" maxlength="21" autocomplete="username" placeholder="e.g. abdi_trades">
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><div class="pwr"><input id="p1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
@@ -1154,15 +1154,17 @@ else{
   var RECAPTCHA_KEY="6LeRlD4uAAAAABa95L77qXp0CQrN_bRicHxUzWD6";
   if(RECAPTCHA_KEY.indexOf("PASTE")!==0){try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn("App Check not started",e)}}
   /* Sign-up checkbox: paste the CHECKBOX-type reCAPTCHA Key ID below */
-  var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null;
-  function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}}
+  var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null,rcId2=null;
+  function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}try{if(rcId2!==null)grecaptcha.enterprise.reset(rcId2)}catch(e){}}
   if(CHECK_KEY.indexOf("PASTE")!==0){var rcT=0;(function rcW(){
-    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY})}catch(e){console.warn("Checkbox not shown",e)}})}
+    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY})}catch(e){console.warn("Checkbox not shown",e)}})}
     else{if(rcT===8&&!document.querySelector('script[src*="recaptcha/enterprise.js"]')){var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/enterprise.js?render=explicit";sc.async=true;document.head.appendChild(sc)}
       if(rcT++<60)setTimeout(rcW,250)}})()}
   auth=getAuth(app);db=getDatabase(app);
   onValue(ref(db,".info/serverTimeOffset"),function(sn){SO=sn.val()||0;SOK=true;if(uid){renderShare();cleanShares()}});
-  $("si").onclick=function(){signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(aerr)};
+  $("si").onclick=function(){
+    if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok2="";try{rcTok2=grecaptcha.enterprise.getResponse(rcId2)}catch(e){}if(!rcTok2){$("aerr").textContent="Please tick “I’m not a robot” first.";return}}
+    signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(function(e){aerr(e);rcReset()})};
   $("su").onclick=function(){
     var n=$("un").value.trim().replace(/^@/,"");
     if(!validName(n)){$("aerr").textContent="Choose a username: 3-20 letters, numbers or underscores.";return}
