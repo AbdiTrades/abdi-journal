@@ -322,7 +322,7 @@ body.expired .view{display:none!important}
  </div>
 </section>
 </div>
-<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v21</b></footer>
+<footer class="sig">Journal by <b>@abdi_trades</b> · Abdi Trades Trading Journal · <b>v22</b></footer>
 <div id="auth" class="in"><div class="p ab"><h2>Abdi Trades Trading Journal</h2>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
@@ -333,7 +333,7 @@ body.expired .view{display:none!important}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v21</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>@abdi_trades</b> · v22</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
@@ -462,15 +462,34 @@ function createLink(){
   if(!TLOAD){$("shst").textContent="Please wait for your trades to load, then try again.";return}
   ask({t:"Who is this link for?",m:"Optional. A name helps you remember who has a link (only you can see it). The link stops working after 2 hours.",input:1,ok:"Create link"},function(n){
     if(n===null)return;
-    var tok=newToken(),acc=ACC,st=$("shst"),exp=srv()+LINK_MS,label=String(n||"").trim().slice(0,30),pb="public/"+tok,trs=S.trades.slice(),start=num(S.start),nm=accName(acc);
+    var tok=newToken(),acc=ACC,st=$("shst"),exp=srv()+LINK_MS,label=String(n||"").trim().slice(0,30),pb="public/"+tok,trs=S.trades.slice(),start=num(S.start),nm=accName(acc),bs=base(),res=null;
     st.textContent="Creating link…";
     set(ref(db,pb),{owner:uid,accName:nm,at:srv(),start:start,expires:0})
      .then(function(){return Promise.all(trs.map(function(t){return set(ref(db,pb+"/trades/"+t.id),pubTrade(t))}))})
-     .then(function(){return set(ref(db,pb+"/expires"),exp)})
+     .then(function(){return copyShots(bs,pb,trs,st)})
+     .then(function(r){res=r;return set(ref(db,pb+"/expires"),exp)})
      .then(function(){return set(ref(db,"users/"+uid+"/shares/"+acc+"/"+tok),{at:srv(),expires:exp,label:label})})
-     .then(function(){st.textContent="✓ New link created. It works for 2 hours."})
+     .then(function(){
+       if(!res||!res.total)st.textContent="✓ New link created. It works for 2 hours.";
+       else if(!res.fail)st.textContent="✓ New link created. All "+res.total+" screenshot"+(res.total===1?"":"s")+" are shared in HD. It works for 2 hours.";
+       else st.textContent="✓ Link created, but "+res.fail+" of "+res.total+" screenshots could not be copied in HD and will show in standard quality."+(res.perm?" Firebase blocked the copy: allow writing public/$token/shots in your database rules.":"")+" It works for 2 hours."})
      .catch(function(e){st.textContent="Could not create the link"+(e&&e.code?" ("+e.code+")":"")+". Check the sharing rule in Firebase.";remove(ref(db,pb)).catch(function(){})});
   });
+}
+// copies each screenshot's HD file into the shared link, 3 at a time, so viewers see the same quality as the owner
+async function copyShots(bs,pb,trs,st){
+  var jobs=[],i=0,done=0,fail=0,perm=false;
+  trs.forEach(function(t){["before","after"].forEach(function(n){if(t[n]&&t[n].hd)jobs.push({id:t.id,n:n})})});
+  async function worker(){
+    while(i<jobs.length){
+      var j=jobs[i++];
+      try{var v=(await get(ref(db,bs+"/shots/"+j.id+"/"+j.n))).val();if(!v)throw new Error("missing");await set(ref(db,pb+"/shots/"+j.id+"/"+j.n),v)}
+      catch(e){fail++;if(e&&e.code==="PERMISSION_DENIED")perm=true;set(ref(db,pb+"/trades/"+j.id+"/"+j.n+"/hd"),false).catch(function(){})}
+      done++;st.textContent="Copying screenshots in HD\u2026 "+done+" of "+jobs.length;
+    }
+  }
+  await Promise.all([worker(),worker(),worker()]);
+  return{total:jobs.length,fail:fail,perm:perm};
 }
 function stopLink(tok){
   remove(ref(db,"public/"+tok)).then(function(){return remove(ref(db,"users/"+uid+"/shares/"+ACC+"/"+tok))}).then(function(){$("shst").textContent="Link turned off. It no longer works."}).catch(err);
@@ -499,21 +518,22 @@ function startViewer(){
   document.body.classList.add("viewer");
   $("auth").style.display="none";
   var p=document.querySelector(".tt p");if(p)p.innerHTML='Read-only view · Created by <b>@abdi_trades</b>';
-  var unV=null,tmr=null,exp=0,nm="Journal";
+  var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades"];
   function expire(){
-    if(unV){unV();unV=null}clearInterval(tmr);
+    unVs.forEach(function(f){try{f()}catch(e){}});unVs=[];clearInterval(tmr);
     S={start:100,trades:[]};document.body.classList.add("expired");render();
     msg("This link has expired or is no longer available. Ask the owner for a new link.");
   }
-  function tick(){var l=exp-srv();if(SOK&&l<=0){expire();return}msg("Read-only view of “"+nm+"”. This link expires in "+leftTxt(l)+".")}
-  unV=onValue(ref(db,"public/"+VIEWER),function(sn){
-    var v=sn.val();
-    if(!v||!v.owner||!(v.expires>0)||isExp(v.expires)){expire();return}
-    exp=v.expires;nm=v.accName||"Journal";
-    var tr=v.trades||{};S.start=v.start==null?100:v.start;
+  function tick(){var l=exp-srv();if(SOK&&l<=0){expire();return}msg("Read-only view of \u201C"+nm+"\u201D. This link expires in "+leftTxt(l)+".")}
+  function applyV(){
+    if(KEYS.some(function(k){return !got[k]}))return;
+    if(!V.owner||!(V.expires>0)||isExp(V.expires)){expire();return}
+    exp=V.expires;nm=V.accName||"Journal";
+    var tr=V.trades||{};S.start=V.start==null?100:V.start;
     S.trades=Object.keys(tr).map(function(k){return Object.assign({id:k},tr[k])});
     render();tick();clearInterval(tmr);tmr=setInterval(tick,30000);
-  },function(){expire()});
+  }
+  KEYS.forEach(function(k){unVs.push(onValue(ref(db,"public/"+VIEWER+"/"+k),function(sn){V[k]=sn.val();got[k]=true;applyV()},function(){expire()}))});
 }
 function calc(){
   var cs=S.trades.filter(function(t){return t.res!=="O"}),m={};
@@ -734,7 +754,17 @@ function openShot(id,n,thumb){
   var t=S.trades.filter(function(x){return x.id===id})[0]||{},im=t[n],img=$("lb").querySelector("img"),tok=++LBT;
   var name=String(t.pair||"XAUUSD").replace(/\s+/g,"")+"-"+(t.date||"trade")+"-"+n+".jpg";
   lbReset();img.src=thumb;$("lbd").dataset.src=thumb;$("lbd").dataset.name=name;$("lb").style.display="flex";
-  if(VIEWER){$("lbd").style.display="none";$("lbs").textContent="Shared view";return}
+  if(VIEWER){
+    $("lbd").style.display="none";
+    if(im&&im.hd){
+      $("lbs").textContent="Loading HD\u2026";
+      get(ref(db,"public/"+VIEWER+"/shots/"+id+"/"+n)).then(function(sn){
+        var v=sn.val();if(tok!==LBT)return;
+        if(v){img.src=v;var kb=v.length*.75/1024;$("lbs").textContent="HD \u00B7 "+(kb>=1024?(kb/1024).toFixed(1)+" MB":Math.round(kb)+" KB")}
+        else $("lbs").textContent="Shared view \u00B7 standard quality";
+      }).catch(function(){if(tok===LBT)$("lbs").textContent="Shared view \u00B7 standard quality"});
+    }else $("lbs").textContent="Shared view";
+    return}
   $("lbd").style.display="";
   if(im&&im.hd){
     $("lbs").textContent="Loading HD\u2026";
