@@ -258,6 +258,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 #land .nav .thbtn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);width:40px;height:40px}
 #land .nav .thbtn.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 .thr{display:flex;justify-content:flex-end;margin:0 0 6px}
+.trr{display:flex;align-items:center;gap:6px;max-width:100%}.top .thbtn{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;border-color:var(--gold)}.top .thbtn svg{width:18px;height:18px}.top .thbtn.on{background:var(--gold);color:#1a1405}
 #auth .ab{position:relative}
 .dfoot .throw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:13px;color:var(--mute)}
 .pwr{position:relative;margin-bottom:8px}.ab .pwr input{margin-bottom:0;padding-right:44px}
@@ -271,7 +272,7 @@ body.expired .view{display:none!important}
 </style>
 </head>
 <body>
-<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><select id="acc" aria-label="Trading account"></select><span id="who"></span></div></div>
+<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
 <nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a></nav>
