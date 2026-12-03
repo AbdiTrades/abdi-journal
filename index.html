@@ -181,13 +181,12 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .adv summary{cursor:pointer;color:var(--mute);margin:2px 0 10px;font-size:13px}
 /* rules checklist */
 .chk{margin-bottom:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.chk .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:13px;color:var(--ink)}
+.chk .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;font-size:13px;color:var(--ink)}
 .chk .ch span{font-size:12px;padding:1px 10px;border-radius:999px;background:var(--lossbg);color:var(--loss)}
 .chk .ch span.part{background:var(--open);color:#b45309}.chk .ch span.all{background:var(--winbg);color:var(--win)}
-#chkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
-.chk label.ck{display:flex;align-items:center;gap:8px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.2;color:var(--ink);cursor:pointer;background:var(--card,transparent)}
-.chk .ck input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--win);cursor:pointer}
-.chk .ck.on{border-color:var(--win)}
+.chk label.ck{display:flex;align-items:center;gap:10px;margin:0;padding:9px 6px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);cursor:pointer}
+.chk label.ck:first-of-type{border-top:0}
+.chk .ck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--win);cursor:pointer}
 .chk .ck.on{color:var(--win);font-weight:700}
 .c-am{color:#b45309;background:rgba(217,119,6,.16)}.it small.c-am{color:#b45309}
 .cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -323,7 +322,7 @@ body.expired .view{display:none!important}
  </div>
 </section>
 </div>
-<footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · <b>v24</b></footer>
+<footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · <b>v27</b></footer>
 <div id="auth" class="in"><div class="p ab"><h2>PipsMind</h2><p style="font:700 11px/1.2 'Trebuchet MS',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b8902a;margin:-4px 0 10px">Trade Smart. Think Precisely.</p>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
@@ -334,7 +333,7 @@ body.expired .view{display:none!important}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · v24</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · v27</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
@@ -1025,7 +1024,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")drawer(false
 $("go-up").onclick=function(){authView("signup");location.hash="signup"};
 $("go-in").onclick=function(){authView("signin");location.hash="signin"};
 var cfgOk=firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.apiKey.indexOf("PASTE")!==0&&firebaseConfig.databaseURL&&firebaseConfig.databaseURL.indexOf("PASTE")!==0;
-function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").replace(/-/g," "):"Something went wrong")}
+function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").replace(/-/g," "):"Something went wrong")+(e&&e.code==="auth/unauthorized-domain"?" — this page runs on \""+location.hostname+"\". Add exactly that to Firebase → Authentication → Settings → Authorized domains (project: "+(firebaseConfig.projectId||"?")+")":"")}
 if(!cfgOk){$("aerr").textContent="Setup needed: paste your Firebase details, including databaseURL, into firebase-config.js."}
 else{
   var app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
