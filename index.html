@@ -437,6 +437,7 @@ body.expired .view{display:none!important}
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
@@ -1148,7 +1149,11 @@ document.addEventListener("click",function(e){
 function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").replace(/-/g," "):"Something went wrong")+(e&&e.code==="auth/unauthorized-domain"?" — this page runs on \""+location.hostname+"\". Add exactly that to Firebase → Authentication → Settings → Authorized domains (project: "+(firebaseConfig.projectId||"?")+")":"")}
 if(!cfgOk){$("aerr").textContent="Setup needed: paste your Firebase details, including databaseURL, into firebase-config.js."}
 else{
-  var app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
+  var app=initializeApp(firebaseConfig);
+  /* App Check: paste your Fraud Defense (reCAPTCHA Enterprise) Key ID below */
+  var RECAPTCHA_KEY="6LeRlD4uAAAAABa95L77qXp0CQrN_bRicHxUzWD6";
+  if(RECAPTCHA_KEY.indexOf("PASTE")!==0){try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn("App Check not started",e)}}
+  auth=getAuth(app);db=getDatabase(app);
   onValue(ref(db,".info/serverTimeOffset"),function(sn){SO=sn.val()||0;SOK=true;if(uid){renderShare();cleanShares()}});
   $("si").onclick=function(){signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(aerr)};
   $("su").onclick=function(){
