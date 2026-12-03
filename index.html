@@ -322,7 +322,7 @@ body.expired .view{display:none!important}
  </div>
 </section>
 </div>
-<footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · <b>v27</b></footer>
+<footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · <b>v28</b></footer>
 <div id="auth" class="in"><div class="p ab"><h2>PipsMind</h2><p style="font:700 11px/1.2 'Trebuchet MS',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b8902a;margin:-4px 0 10px">Trade Smart. Think Precisely.</p>
 <p id="asub" style="color:var(--mute);margin-top:0">Sign in to see your trades on any device.</p>
 <div id="aerr"></div>
@@ -333,7 +333,7 @@ body.expired .view{display:none!important}
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><input id="p1" type="password" autocomplete="new-password">
 <label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"><button class="btn" id="su">Create account</button>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
-<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · v27</p></div></div>
+<p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · v28</p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
@@ -1035,6 +1035,7 @@ else{
     if(!validName(n)){$("aerr").textContent="Choose a username: 3-20 letters, numbers or underscores.";return}
     if($("p1").value!==$("p2").value){$("aerr").textContent="Passwords do not match.";return}
     createUserWithEmailAndPassword(auth,$("ue").value.trim(),$("p1").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(aerr)};
+  [["em","si"],["pw","si"],["un","su"],["ue","su"],["p1","su"],["p2","su"]].forEach(function(x){$(x[0]).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$(x[1]).click()}})});
   $("who").onclick=askName;$("who").title="Click to change your username";
   $("gg").onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(aerr)};
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
