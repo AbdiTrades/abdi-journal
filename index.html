@@ -201,6 +201,9 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .cd.sel{outline:2px solid var(--gold);outline-offset:-2px}
 #caljr{margin-top:0}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
+body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer .dfoot .btn{display:none!important}
+body.viewer .th img{cursor:zoom-in}
+body.expired .view{display:none!important}
 </style>
 </head>
 <body>
@@ -259,7 +262,12 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
   <div style="margin-bottom:10px;max-width:300px"><label for="aname">Current account name</label><input id="aname" maxlength="21"></div>
   <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
   <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
-</section>
+ <div class="p" id="shbox" style="margin-top:14px"><h2>Share my journal (view only)</h2>
+  <p class="hint">Create a link for <b id="shacc"></b> that shows only the Dashboard and the Journal, as they are when you create the link. People with the link can look, but cannot add, edit, delete or comment, and they do not see your comments. <b>Each link stops working after 2 hours</b>, so create a new link each time you want to share with someone. Your screenshots are visible to anyone who has the link, so only send it to people you trust.</p>
+  <button class="btn" id="shon1">Create new link (valid 2 hours)</button>
+  <div id="shlist" style="margin-top:12px"></div>
+  <div class="nc" id="shst" style="margin-top:8px;min-height:16px"></div></div>
+ </section>
 <section id="v-calculator" class="view">
  <div class="p" style="margin-bottom:14px"><h2>Quick pips &amp; profit / loss calculator</h2>
   <p class="hint">Type your entry price, stop loss, target and lot size. Buy or sell is worked out for you.</p>
@@ -330,6 +338,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
+var VIEWER=(function(){var m=location.search.match(/[?&]view=([A-Za-z0-9]{16,64})/);return m?m[1]:null})(),SHARES={},unSh=null,TLOAD=false,SO=0,SOK=false;
 function $(i){return document.getElementById(i)}
 function num(v){v=parseFloat(v);return isNaN(v)?0:v}
 function money(v){return (v<0?"-":"")+"$"+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -369,8 +378,8 @@ function renderAcc(){
 }
 function unsub(){[unT,unS,unC,unR].forEach(function(f){if(f)f()});unT=unS=unC=unR=null}
 function sub(){
-  unsub();
-  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render()},err);
+  unsub();TLOAD=false;
+  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render()},err);
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
@@ -378,7 +387,7 @@ function sub(){
 function switchAcc(id,quiet){
   ACC=id;try{localStorage.setItem("xj_acc_"+uid,id)}catch(e){}
   edit=null;JD=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
-  applyRules(null);reset();renderAcc();$("aname").value=accName(ACC);sub();render();
+  applyRules(null);reset();renderAcc();$("aname").value=accName(ACC);sub();render();renderShare();
   if(!quiet)msg("Switched to "+accName(id)+".");
 }
 function onAccList(v){
@@ -386,7 +395,7 @@ function onAccList(v){
   var ex=Object.keys(v).filter(function(k){return k!=="main"&&v[k]&&v[k].name}).sort(function(a,b){return (v[a].at||0)-(v[b].at||0)}).map(function(k){return{id:k,name:v[k].name}});
   ACCS=[{id:"main",name:(v.main&&v.main.name)||"Main account"}].concat(ex);
   if(!ACCS.some(function(a){return a.id===ACC})){switchAcc("main",true);return}
-  renderAcc();
+  renderAcc();renderShare();
 }
 function addAcc(){
   ask({t:"New trading account",m:"Give it a name, for example Prop firm 50K.",input:1,ok:"Create"},function(n){
@@ -412,6 +421,96 @@ $("arn").onclick=function(){
   if(!uid){$("ast").textContent="Sign in first.";return}
   set(ref(db,"users/"+uid+"/accountList/"+ACC+"/name"),n).then(function(){$("ast").textContent="✓ Renamed."}).catch(err);
 };
+var LINK_MS=2*60*60*1000,CLN={};
+function srv(){return Date.now()+SO}
+function isExp(e){return SOK&&!(e>srv())}
+function newToken(){var a=new Uint8Array(24),o="",c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";crypto.getRandomValues(a);for(var i=0;i<24;i++)o+=c[a[i]%62];return o}
+function shareUrl(tok){return location.origin+location.pathname+"?view="+tok}
+function pubTrade(t){var o=Object.assign({},t);delete o.comments;delete o.id;return o}
+function leftTxt(ms){var m=Math.max(0,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+"m"}
+function shareMap(){var m=SHARES[ACC];return m&&typeof m==="object"?m:{}}
+function dropLink(tok,ptr){
+  if(!uid||CLN[tok])return;CLN[tok]=1;
+  remove(ref(db,"public/"+tok)).catch(function(){}).then(function(){return remove(ref(db,ptr))}).catch(function(){});
+}
+// removes links that have expired (and links from the older version of this feature)
+function cleanShares(){
+  if(!uid||!SOK)return;
+  Object.keys(SHARES).forEach(function(acc){
+    var v=SHARES[acc];
+    if(typeof v==="string"){dropLink(v,"users/"+uid+"/shares/"+acc);return}
+    if(v&&typeof v==="object")Object.keys(v).forEach(function(t){var x=v[t];if(!x||!x.expires||isExp(x.expires))dropLink(t,"users/"+uid+"/shares/"+acc+"/"+t)});
+  });
+}
+function renderShare(){
+  if(!$("shbox"))return;
+  $("shacc").textContent=accName(ACC);
+  var m=shareMap(),ks=Object.keys(m).filter(function(k){return m[k]&&m[k].expires&&!isExp(m[k].expires)}).sort(function(a,b){return (m[b].at||0)-(m[a].at||0)});
+  if(document.activeElement&&document.activeElement.className==="shu")return;
+  $("shlist").innerHTML=ks.length?ks.map(function(k){var x=m[k],u=shareUrl(k);
+    return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px"><div style="margin-bottom:6px"><b>'+(x.label?"For "+esc(x.label):"Share link")+'</b> · <span class="hint">expires in '+leftTxt(x.expires-srv())+'</span></div>'+
+    '<input class="shu" readonly data-shu="'+k+'" value="'+esc(u)+'" style="width:100%;margin-bottom:8px">'+
+    '<button class="btn sm" data-shc="'+k+'">Copy link</button> <button class="btn gh sm" data-shs="'+k+'">Share…</button> <button class="btn gh sm" data-shx="'+k+'" style="color:var(--loss)">Turn off now</button></div>'}).join(""):
+    '<div class="hint">No active links. Each link works for 2 hours.</div>';
+}
+function createLink(){
+  if(!uid)return;
+  if(!TLOAD){$("shst").textContent="Please wait for your trades to load, then try again.";return}
+  ask({t:"Who is this link for?",m:"Optional. A name helps you remember who has a link (only you can see it). The link stops working after 2 hours.",input:1,ok:"Create link"},function(n){
+    if(n===null)return;
+    var tok=newToken(),acc=ACC,st=$("shst"),exp=srv()+LINK_MS,label=String(n||"").trim().slice(0,30),pb="public/"+tok,trs=S.trades.slice(),start=num(S.start),nm=accName(acc);
+    st.textContent="Creating link…";
+    set(ref(db,pb),{owner:uid,accName:nm,at:srv(),start:start,expires:0})
+     .then(function(){return Promise.all(trs.map(function(t){return set(ref(db,pb+"/trades/"+t.id),pubTrade(t))}))})
+     .then(function(){return set(ref(db,pb+"/expires"),exp)})
+     .then(function(){return set(ref(db,"users/"+uid+"/shares/"+acc+"/"+tok),{at:srv(),expires:exp,label:label})})
+     .then(function(){st.textContent="✓ New link created. It works for 2 hours."})
+     .catch(function(e){st.textContent="Could not create the link"+(e&&e.code?" ("+e.code+")":"")+". Check the sharing rule in Firebase.";remove(ref(db,pb)).catch(function(){})});
+  });
+}
+function stopLink(tok){
+  remove(ref(db,"public/"+tok)).then(function(){return remove(ref(db,"users/"+uid+"/shares/"+ACC+"/"+tok))}).then(function(){$("shst").textContent="Link turned off. It no longer works."}).catch(err);
+}
+function copyLink(tok){
+  var u=shareUrl(tok);
+  function ok(){$("shst").textContent="✓ Link copied."}
+  function fb(){var i=document.querySelector('[data-shu="'+tok+'"]');if(i){i.focus();i.select()}try{document.execCommand("copy");ok()}catch(e){$("shst").textContent="Press and hold the link to copy it."}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok).catch(fb);else fb();
+}
+function shareLink(tok){
+  var u=shareUrl(tok),m=shareMap()[tok],msgTxt="View my trading journal (read only, link works for 2 hours): "+u;
+  if(window.AndroidApp&&typeof window.AndroidApp.shareText==="function"){window.AndroidApp.shareText(msgTxt);return}
+  if(navigator.share){navigator.share({title:"My trading journal",text:"Read-only, link works for 2 hours",url:u}).catch(function(){});return}
+  copyLink(tok);
+}
+$("shon1").onclick=createLink;
+$("shlist").onclick=function(e){
+  var c=e.target.closest("[data-shc]"),h=e.target.closest("[data-shs]"),x=e.target.closest("[data-shx]");
+  if(c)copyLink(c.dataset.shc);
+  else if(h)shareLink(h.dataset.shs);
+  else if(x){var t=x.dataset.shx;ask({t:"Turn off this link?",m:"It will stop working immediately.",ok:"Turn off",danger:true},function(v){if(v)stopLink(t)})}
+};
+setInterval(function(){if(uid&&!VIEWER){renderShare();cleanShares()}},30000);
+function startViewer(){
+  document.body.classList.add("viewer");
+  $("auth").style.display="none";
+  var p=document.querySelector(".tt p");if(p)p.innerHTML='Read-only view · Created by <b>@abdi_trades</b>';
+  var unV=null,tmr=null,exp=0,nm="Journal";
+  function expire(){
+    if(unV){unV();unV=null}clearInterval(tmr);
+    S={start:100,trades:[]};document.body.classList.add("expired");render();
+    msg("This link has expired or is no longer available. Ask the owner for a new link.");
+  }
+  function tick(){var l=exp-srv();if(SOK&&l<=0){expire();return}msg("Read-only view of “"+nm+"”. This link expires in "+leftTxt(l)+".")}
+  unV=onValue(ref(db,"public/"+VIEWER),function(sn){
+    var v=sn.val();
+    if(!v||!v.owner||!(v.expires>0)||isExp(v.expires)){expire();return}
+    exp=v.expires;nm=v.accName||"Journal";
+    var tr=v.trades||{};S.start=v.start==null?100:v.start;
+    S.trades=Object.keys(tr).map(function(k){return Object.assign({id:k},tr[k])});
+    render();tick();clearInterval(tmr);tmr=setInterval(tick,30000);
+  },function(){expire()});
+}
 function calc(){
   var cs=S.trades.filter(function(t){return t.res!=="O"}),m={};
   cs.forEach(function(t){m[t.date]=(m[t.date]||0)+amt(t)});
@@ -602,6 +701,7 @@ $("save").onclick=function(){
   reset();go("journal");
 };
 function jclick(e){
+  if(VIEWER&&!e.target.closest("[data-f],[data-oj],[data-jall],[data-z]"))return;
   var fb=e.target.closest("[data-f]");if(fb){JF=fb.dataset.f;render();return}
   var ab=e.target.closest("[data-add]");if(ab){newForDay(ab.dataset.add);return}
   var cx=e.target.closest("[data-cx]");if(cx){go("calendar");return}
@@ -630,6 +730,8 @@ function openShot(id,n,thumb){
   var t=S.trades.filter(function(x){return x.id===id})[0]||{},im=t[n],img=$("lb").querySelector("img"),tok=++LBT;
   var name=String(t.pair||"XAUUSD").replace(/\s+/g,"")+"-"+(t.date||"trade")+"-"+n+".jpg";
   img.src=thumb;$("lbd").dataset.src=thumb;$("lbd").dataset.name=name;$("lb").style.display="flex";
+  if(VIEWER){$("lbd").style.display="none";$("lbs").textContent="Shared view";return}
+  $("lbd").style.display="";
   if(im&&im.hd){
     $("lbs").textContent="Loading HD\u2026";
     get(ref(db,base()+"/shots/"+id+"/"+n)).then(function(sn){
@@ -676,7 +778,7 @@ $("lbx").onclick=function(e){e.stopPropagation();LBT++;$("lb").style.display="no
 $("lb").onclick=function(e){if(e.target.closest("#lbt"))return;LBT++;this.style.display="none"};
 var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settings"],CM=new Date(),CDAY=null,JD=null,CVR="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0)v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
+function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
 window.addEventListener("hashchange",route);
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
@@ -837,6 +939,7 @@ function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").rep
 if(!cfgOk){$("aerr").textContent="Setup needed: paste your Firebase details, including databaseURL, into firebase-config.js."}
 else{
   var app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
+  onValue(ref(db,".info/serverTimeOffset"),function(sn){SO=sn.val()||0;SOK=true;if(uid){renderShare();cleanShares()}});
   $("si").onclick=function(){signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(aerr)};
   $("su").onclick=function(){
     var n=$("un").value.trim().replace(/^@/,"");
@@ -847,12 +950,14 @@ else{
   $("gg").onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(aerr)};
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
   $("so").onclick=function(){signOut(auth)};
-  onAuthStateChanged(auth,function(u){
-    unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}
-    if(!u){uid=null;S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");drawer(false);render();return}
+  if(VIEWER)startViewer();
+  else onAuthStateChanged(auth,function(u){
+    unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
+    if(!u){uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");drawer(false);render();return}
     uid=u.uid;EM=u.email||"";$("auth").style.display="none";showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
+    unSh=onValue(ref(db,"users/"+uid+"/shares"),function(sn){SHARES=sn.val()||{};renderShare();cleanShares()},err);
     renderAcc();sub();
     unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked){asked=true;askName()}},err);
   });
