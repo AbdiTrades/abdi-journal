@@ -281,9 +281,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 /* shared-link protection */
 body.viewer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.viewer img{-webkit-user-drag:none;-webkit-touch-callout:none}
-#wm{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;opacity:.9}
-body.viewer #wm{display:block}
-body.locked>*:not(#shield){display:none!important}
+body.viewer body.locked>*:not(#shield){display:none!important}
 #shield{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#0b1f3a;color:#fff;text-align:center;padding:20px;font:700 18px Georgia,serif}
 #shield small{font:400 13px system-ui,sans-serif;color:#b6c3d6}
 @media print{body.viewer *{display:none!important}body.viewer:before{content:"Printing is disabled for shared journals.";display:block!important;font:16px sans-serif;padding:40px}}
@@ -470,7 +468,7 @@ body.expired .view{display:none!important}
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
-<div id="wm" aria-hidden="true"></div><div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
+<div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -656,13 +654,6 @@ setInterval(function(){if(uid&&!VIEWER){renderShare();cleanShares()}},30000);
 var VLOCK=false;
 function protectViewer(){
   try{if(window.AndroidApp&&AndroidApp.setSecure)AndroidApp.setSecure(true)}catch(e){}
-  var tok=String(VIEWER).slice(0,6).toUpperCase();
-  function wm(){
-    var d=new Date(),t="PipsMind · Shared view · "+tok+" · "+d.toISOString().slice(0,16).replace("T"," ");
-    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200"><text x="20" y="110" transform="rotate(-24 180 100)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="rgba(128,128,128,.28)" stroke="rgba(255,255,255,.12)" stroke-width=".5">'+t.replace(/&/g,"&amp;")+'</text></svg>';
-    $("wm").style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';
-  }
-  wm();setInterval(wm,60000);
   var sh=$("shield"),hold=null;
   var LK="pm_lock_"+VIEWER,strikes=0;
   function lockNow(why){
@@ -681,6 +672,7 @@ function protectViewer(){
     if(strikes>=3){lockNow("You left the page several times while viewing.");return}
     sh.firstChild.textContent="Hidden for privacy";
   }
+  window.pmCaptured=function(){strike(true,"A screenshot was detected.")};
   try{if(localStorage.getItem(LK)==="1"){lockNow("This link was closed because of a screenshot or recording attempt.");return}}catch(e){}
   function hide(ms){if(VLOCK)return;sh.style.display="flex";clearTimeout(hold);if(ms)hold=setTimeout(function(){if(!document.hidden&&document.hasFocus())sh.style.display="none"},ms)}
   function show(){if(VLOCK||document.hidden||!document.hasFocus())return;sh.style.display="none"}
