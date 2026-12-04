@@ -283,6 +283,7 @@ body.viewer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 body.viewer img{-webkit-user-drag:none;-webkit-touch-callout:none}
 #wm{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;opacity:.9}
 body.viewer #wm{display:block}
+body.locked>*:not(#shield){display:none!important}
 #shield{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#0b1f3a;color:#fff;text-align:center;padding:20px;font:700 18px Georgia,serif}
 #shield small{font:400 13px system-ui,sans-serif;color:#b6c3d6}
 @media print{body.viewer *{display:none!important}body.viewer:before{content:"Printing is disabled for shared journals.";display:block!important;font:16px sans-serif;padding:40px}}
@@ -652,6 +653,7 @@ $("shlist").onclick=function(e){
   else if(x){var t=x.dataset.shx;ask({t:"Turn off this link?",m:"It will stop working immediately.",ok:"Turn off",danger:true},function(v){if(v)stopLink(t)})}
 };
 setInterval(function(){if(uid&&!VIEWER){renderShare();cleanShares()}},30000);
+var VLOCK=false;
 function protectViewer(){
   try{if(window.AndroidApp&&AndroidApp.setSecure)AndroidApp.setSecure(true)}catch(e){}
   var tok=String(VIEWER).slice(0,6).toUpperCase();
@@ -662,27 +664,47 @@ function protectViewer(){
   }
   wm();setInterval(wm,60000);
   var sh=$("shield"),hold=null;
-  function hide(ms){sh.style.display="flex";clearTimeout(hold);if(ms)hold=setTimeout(function(){if(!document.hidden&&document.hasFocus())sh.style.display="none"},ms)}
-  function show(){if(document.hidden||!document.hasFocus())return;sh.style.display="none"}
-  document.addEventListener("visibilitychange",function(){document.hidden?hide():show()});
-  window.addEventListener("blur",function(){hide()});
+  var LK="pm_lock_"+VIEWER,strikes=0;
+  function lockNow(why){
+    VLOCK=true;try{localStorage.setItem(LK,"1")}catch(e){}
+    clearTimeout(hold);
+    [].forEach.call(document.querySelectorAll("img"),function(i){i.removeAttribute("src")});
+    var lb=$("lb");if(lb)lb.style.display="none";
+    document.body.classList.add("locked");
+    sh.innerHTML='<div>🔒 Access blocked</div><small>'+(why||"A screenshot or recording attempt was detected.")+' This shared link is now closed on this device. Ask the owner for a new link.</small>';
+    sh.style.display="flex";
+  }
+  function strike(hard,why){
+    if(VLOCK)return;
+    if(hard){lockNow(why);return}
+    strikes++;
+    if(strikes>=3){lockNow("You left the page several times while viewing.");return}
+    sh.firstChild.textContent="Hidden for privacy";
+  }
+  try{if(localStorage.getItem(LK)==="1"){lockNow("This link was closed because of a screenshot or recording attempt.");return}}catch(e){}
+  function hide(ms){if(VLOCK)return;sh.style.display="flex";clearTimeout(hold);if(ms)hold=setTimeout(function(){if(!document.hidden&&document.hasFocus())sh.style.display="none"},ms)}
+  function show(){if(VLOCK||document.hidden||!document.hasFocus())return;sh.style.display="none"}
+  document.addEventListener("visibilitychange",function(){if(document.hidden){strike(false);hide()}else show()});
+  window.addEventListener("blur",function(){if(!document.hidden)strike(false);hide()});
   window.addEventListener("focus",function(){setTimeout(show,150)});
   ["contextmenu","dragstart","copy","cut","selectstart"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault()})});
   document.addEventListener("keydown",function(e){
     var k=(e.key||"").toLowerCase(),mod=e.ctrlKey||e.metaKey;
-    if(k==="printscreen"||k==="snapshot"){hide(2500);try{navigator.clipboard&&navigator.clipboard.writeText("Screenshots are disabled for shared journals.")}catch(x){}e.preventDefault();return}
-    if(e.metaKey&&e.shiftKey&&(k==="3"||k==="4"||k==="5"||k==="s")){hide(2500);e.preventDefault();return}
+    if(k==="printscreen"||k==="snapshot"){strike(true,"A screenshot attempt was detected.");hide(2500);try{navigator.clipboard&&navigator.clipboard.writeText("Screenshots are disabled for shared journals.")}catch(x){}e.preventDefault();return}
+    if(e.metaKey&&e.shiftKey&&(k==="3"||k==="4"||k==="5"||k==="s")){strike(true,"A screenshot attempt was detected.");hide(2500);e.preventDefault();return}
     if(e.shiftKey&&e.key==="S"&&e.metaKey){hide(2500);return}
-    if(mod&&(k==="p"||k==="s"||k==="u"||k==="c"||k==="a")){e.preventDefault();return}
+    if(mod&&(k==="p"||k==="s")){strike(true,"Printing or saving is not allowed.");e.preventDefault();return}
+    if(mod&&(k==="u"||k==="c"||k==="a")){e.preventDefault();return}
     if(k==="f12"||(mod&&e.shiftKey&&(k==="i"||k==="j"||k==="c"))){e.preventDefault()}
   },true);
-  document.addEventListener("keyup",function(e){if((e.key||"").toLowerCase()==="printscreen"){hide(2500);try{navigator.clipboard&&navigator.clipboard.writeText(" ")}catch(x){}}});
-  window.addEventListener("beforeprint",function(){hide()});window.addEventListener("afterprint",function(){setTimeout(show,300)});
+  document.addEventListener("keyup",function(e){if((e.key||"").toLowerCase()==="printscreen"){strike(true,"A screenshot attempt was detected.");hide(2500);try{navigator.clipboard&&navigator.clipboard.writeText(" ")}catch(x){}}});
+  window.addEventListener("beforeprint",function(){strike(true,"Printing is not allowed.");hide()});window.addEventListener("afterprint",function(){setTimeout(show,300)});
 }
 function startViewer(){
   protectViewer();
   document.body.classList.add("viewer");
   $("auth").style.display="none";
+  if(VLOCK)return;
   var p=document.querySelector(".tt p");if(p)p.innerHTML='Read-only view · Created by <b>Abdi Trades</b>';
   var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades"];
   function expire(){
