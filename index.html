@@ -285,6 +285,8 @@ body.viewer body.locked>*:not(#shield){display:none!important}
 #shield{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#0b1f3a;color:#fff;text-align:center;padding:20px;font:700 18px Georgia,serif}
 #shield small{font:400 13px system-ui,sans-serif;color:#b6c3d6}
 @media print{body.viewer *{display:none!important}body.viewer:before{content:"Printing is disabled for shared journals.";display:block!important;font:16px sans-serif;padding:40px}}
+#wm{position:fixed;inset:0;z-index:60;pointer-events:none;display:none}
+body.viewer.hasw #wm{display:block}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
@@ -348,8 +350,11 @@ body.expired .view{display:none!important}
   <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
   <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
  <div class="p" id="shbox" style="margin-top:14px"><h2>Share my journal (view only)</h2>
-  <p class="hint">Create a link for <b id="shacc"></b> that shows only the Dashboard and the Journal, as they are when you create the link. People with the link can look, but cannot add, edit, delete or comment, and they do not see your comments. <b>Each link stops working after 2 hours</b>, so create a new link each time you want to share with someone. Your screenshots are visible to anyone who has the link, so only send it to people you trust.</p>
-  <button class="btn" id="shon1">Create new link (valid 2 hours)</button>
+  <p class="hint">Create a link for <b id="shacc"></b> that shows only the Dashboard and the Journal, as they are when you create the link. People with the link can look, but cannot add, edit, delete or comment, and they do not see your comments. <b>Each link stops working after the time you choose (15 minutes to 2 hours)</b>, so create a new link each time you want to share. Untick <b>Include screenshots</b> to share only the trade details, so there is nothing to capture. Screenshots are visible to anyone who has the link, so only send it to people you trust.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 12px">
+   <label style="display:flex;align-items:center;gap:8px;margin:0">Link lasts <select id="shdur" style="width:auto"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120" selected>2 hours</option></select></label>
+   <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input type="checkbox" id="shshots" checked style="width:20px;height:20px;margin:0;accent-color:var(--gold)"> Include screenshots</label></div>
+  <button class="btn" id="shon1">Create new link</button>
   <div id="shlist" style="margin-top:12px"></div>
   <div class="nc" id="shst" style="margin-top:8px;min-height:16px"></div></div>
  </section>
@@ -468,7 +473,7 @@ body.expired .view{display:none!important}
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
-<div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
+<div id="wm" aria-hidden="true"></div><div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -567,7 +572,7 @@ function srv(){return Date.now()+SO}
 function isExp(e){return SOK&&!(e>srv())}
 function newToken(){var a=new Uint8Array(24),o="",c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";crypto.getRandomValues(a);for(var i=0;i<24;i++)o+=c[a[i]%62];return o}
 function shareUrl(tok){return location.origin+location.pathname+"?view="+tok}
-function pubTrade(t){var o=Object.assign({},t);delete o.comments;delete o.id;return o}
+function pubTrade(t,withShots){var o=Object.assign({},t);delete o.comments;delete o.id;if(withShots===false){delete o.before;delete o.after}return o}
 function leftTxt(ms){var m=Math.max(0,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+"m"}
 function shareMap(){var m=SHARES[ACC];return m&&typeof m==="object"?m:{}}
 function dropLink(tok,ptr){
@@ -592,24 +597,25 @@ function renderShare(){
     return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px"><div style="margin-bottom:6px"><b>'+(x.label?"For "+esc(x.label):"Share link")+'</b> · <span class="hint">expires in '+leftTxt(x.expires-srv())+'</span></div>'+
     '<input class="shu" readonly data-shu="'+k+'" value="'+esc(u)+'" style="width:100%;margin-bottom:8px">'+
     '<button class="btn sm" data-shc="'+k+'">Copy link</button> <button class="btn gh sm" data-shs="'+k+'">Share…</button> <button class="btn gh sm" data-shx="'+k+'" style="color:var(--loss)">Turn off now</button></div>'}).join(""):
-    '<div class="hint">No active links. Each link works for 2 hours.</div>';
+    '<div class="hint">No active links.</div>';
 }
 function createLink(){
   if(!uid)return;
   if(!TLOAD){$("shst").textContent="Please wait for your trades to load, then try again.";return}
-  ask({t:"Who is this link for?",m:"Optional. A name helps you remember who has a link (only you can see it). The link stops working after 2 hours.",input:1,ok:"Create link"},function(n){
+  var dm=+($("shdur").value)||120,wantShots=$("shshots").checked,durTxt=dm<60?dm+" minutes":dm===60?"1 hour":dm/60+" hours";
+  ask({t:"Who is this link for?",m:"Optional. Their name is printed faintly across the page on their screen, so a leaked screenshot can be traced to them. Only you can see the list of links.",input:1,ok:"Create link"},function(n){
     if(n===null)return;
-    var tok=newToken(),acc=ACC,st=$("shst"),exp=srv()+LINK_MS,label=String(n||"").trim().slice(0,30),pb="public/"+tok,trs=S.trades.slice(),start=num(S.start),nm=accName(acc),bs=base(),res=null;
+    var tok=newToken(),acc=ACC,st=$("shst"),exp=srv()+dm*60000,label=String(n||"").trim().slice(0,30),pb="public/"+tok,trs=S.trades.slice(),start=num(S.start),nm=accName(acc),bs=base(),res=null;
     st.textContent="Creating link…";
-    set(ref(db,pb),{owner:uid,accName:nm,at:srv(),start:start,expires:0})
-     .then(function(){return Promise.all(trs.map(function(t){return set(ref(db,pb+"/trades/"+t.id),pubTrade(t))}))})
-     .then(function(){return copyShots(bs,pb,trs,st)})
+    set(ref(db,pb),{owner:uid,accName:nm,at:srv(),start:start,expires:0,wm:label||null})
+     .then(function(){return Promise.all(trs.map(function(t){return set(ref(db,pb+"/trades/"+t.id),pubTrade(t,wantShots))}))})
+     .then(function(){return wantShots?copyShots(bs,pb,trs,st):{total:0,fail:0}})
      .then(function(r){res=r;return set(ref(db,pb+"/expires"),exp)})
      .then(function(){return set(ref(db,"users/"+uid+"/shares/"+acc+"/"+tok),{at:srv(),expires:exp,label:label})})
      .then(function(){
-       if(!res||!res.total)st.textContent="✓ New link created. It works for 2 hours.";
-       else if(!res.fail)st.textContent="✓ New link created. All "+res.total+" screenshot"+(res.total===1?"":"s")+" are shared in HD. It works for 2 hours.";
-       else st.textContent="✓ Link created, but "+res.fail+" of "+res.total+" screenshots could not be copied in HD and will show in standard quality."+(res.perm?" Firebase blocked the copy: allow writing public/$token/shots in your database rules.":"")+" It works for 2 hours."})
+       if(!res||!res.total)st.textContent=(wantShots?"✓ New link created. It works for "+durTxt+".":"✓ New link created without screenshots. It works for "+durTxt+".");
+       else if(!res.fail)st.textContent="✓ New link created. All "+res.total+" screenshot"+(res.total===1?"":"s")+" are shared in HD. It works for "+durTxt+".";
+       else st.textContent="✓ Link created, but "+res.fail+" of "+res.total+" screenshots could not be copied in HD and will show in standard quality."+(res.perm?" Firebase blocked the copy: allow writing public/$token/shots in your database rules.":"")+" It works for "+durTxt+"."})
      .catch(function(e){st.textContent="Could not create the link"+(e&&e.code?" ("+e.code+")":"")+". Check the sharing rule in Firebase.";remove(ref(db,pb)).catch(function(){})});
   });
 }
@@ -638,9 +644,9 @@ function copyLink(tok){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok).catch(fb);else fb();
 }
 function shareLink(tok){
-  var u=shareUrl(tok),m=shareMap()[tok],msgTxt="View my trading journal (read only, link works for 2 hours): "+u;
+  var u=shareUrl(tok),m=shareMap()[tok],msgTxt="View my trading journal (read only, link works for a limited time): "+u;
   if(window.AndroidApp&&typeof window.AndroidApp.shareText==="function"){window.AndroidApp.shareText(msgTxt);return}
-  if(navigator.share){navigator.share({title:"My trading journal",text:"Read-only, link works for 2 hours",url:u}).catch(function(){});return}
+  if(navigator.share){navigator.share({title:"My trading journal",text:"Read-only, link works for a limited time",url:u}).catch(function(){});return}
   copyLink(tok);
 }
 $("shon1").onclick=createLink;
@@ -698,7 +704,8 @@ function startViewer(){
   $("auth").style.display="none";
   if(VLOCK)return;
   var p=document.querySelector(".tt p");if(p)p.innerHTML='Read-only view · Created by <b>Abdi Trades</b>';
-  var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades"];
+  var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades","wm"];
+  function setWm(){var n=V.wm?String(V.wm).slice(0,30):"";if(!n){document.body.classList.remove("hasw");return}var d=new Date(),t=n+" · "+d.toISOString().slice(0,16).replace("T"," ");var svg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="190"><text x="16" y="105" transform="rotate(-24 170 95)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="rgba(128,128,128,.30)" stroke="rgba(255,255,255,.14)" stroke-width=".5">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text></svg>';$("wm").style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';document.body.classList.add("hasw")}
   function expire(){
     unVs.forEach(function(f){try{f()}catch(e){}});unVs=[];clearInterval(tmr);
     S={start:100,trades:[]};document.body.classList.add("expired");render();
@@ -711,7 +718,7 @@ function startViewer(){
     exp=V.expires;nm=V.accName||"Journal";
     var tr=V.trades||{};S.start=V.start==null?100:V.start;
     S.trades=Object.keys(tr).map(function(k){return Object.assign({id:k},tr[k])});
-    render();tick();clearInterval(tmr);tmr=setInterval(tick,30000);
+    setWm();render();tick();clearInterval(tmr);tmr=setInterval(function(){tick();setWm()},30000);
   }
   KEYS.forEach(function(k){unVs.push(onValue(ref(db,"public/"+VIEWER+"/"+k),function(sn){V[k]=sn.val();got[k]=true;applyV()},function(){expire()}))});
 }
