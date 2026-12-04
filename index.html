@@ -466,7 +466,9 @@ function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk
 function msg(t){$("msg").textContent=t}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
 function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
-function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"Create your account":rs?"Enter your email and we\u2019ll send you a reset link.":"Sign in to see your trades on any device.";$("aerr").textContent=""}
+function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.style.zoom="";if(innerWidth<900)return;var h=b.offsetHeight,mx=innerHeight-56;if(h>mx)b.style.zoom=Math.max(.7,mx/h).toFixed(3)}
+window.addEventListener("resize",fitAuth);window.addEventListener("load",function(){setTimeout(fitAuth,300);setTimeout(fitAuth,1500)});
+function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"Create your account":rs?"Enter your email and we\u2019ll send you a reset link.":"Sign in to see your trades on any device.";$("aerr").textContent="";fitAuth()}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function ask(o,cb){
@@ -1169,7 +1171,7 @@ else{
   var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null,rcId2=null;
   function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}try{if(rcId2!==null)grecaptcha.enterprise.reset(rcId2)}catch(e){}}
   if(CHECK_KEY.indexOf("PASTE")!==0){var rcT=0;(function rcW(){
-    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY})}catch(e){console.warn("Checkbox not shown",e)}})}
+    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY});setTimeout(fitAuth,400);setTimeout(fitAuth,1500)}catch(e){console.warn("Checkbox not shown",e)}})}
     else{if(rcT===8&&!document.querySelector('script[src*="recaptcha/enterprise.js"]')){var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/enterprise.js?render=explicit";sc.async=true;document.head.appendChild(sc)}
       if(rcT++<60)setTimeout(rcW,250)}})()}
   auth=getAuth(app);db=getDatabase(app);
