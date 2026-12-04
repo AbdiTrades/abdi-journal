@@ -123,10 +123,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #dr.on{transform:none;visibility:visible}
 .dh2{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;background:var(--navy);color:#fff;font-size:16px}
 #mx{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;width:44px;height:44px}
-#nav{position:static;display:flex;flex-direction:column;gap:2px;padding:10px 8px;border:0;background:transparent;overflow:visible}
+#nav{position:static;display:flex;flex-direction:column;gap:2px;padding:10px 8px;border:0;background:transparent;overflow-x:hidden;overflow-y:auto;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #nav a{padding:13px 14px;border-radius:10px;border-bottom:0;font-size:15px;color:var(--ink)}
 #nav a.on{background:var(--bg);box-shadow:inset 4px 0 0 var(--gold)}
-.dfoot{margin-top:auto;padding:14px;border-top:1px solid var(--line)}
+.dfoot{margin-top:auto;flex:none;padding:14px;border-top:1px solid var(--line);background:var(--card)}
 .dfoot .btn{width:100%;padding:12px;background:var(--loss)}.dfoot p{margin:10px 0 0;text-align:center;color:var(--mute);font-size:12px}
 input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 @media(max-width:600px){
@@ -316,7 +316,7 @@ body.expired .view{display:none!important}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="mailto:info@pipsmind.com?subject=PipsMind%20support">✉️&nbsp; Contact support</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
