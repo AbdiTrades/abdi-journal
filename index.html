@@ -285,8 +285,6 @@ body.viewer body.locked>*:not(#shield){display:none!important}
 #shield{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#0b1f3a;color:#fff;text-align:center;padding:20px;font:700 18px Georgia,serif}
 #shield small{font:400 13px system-ui,sans-serif;color:#b6c3d6}
 @media print{body.viewer *{display:none!important}body.viewer:before{content:"Printing is disabled for shared journals.";display:block!important;font:16px sans-serif;padding:40px}}
-#wm{position:fixed;inset:0;z-index:60;pointer-events:none;display:none}
-body.viewer.hasw #wm{display:block}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
@@ -473,7 +471,7 @@ body.expired .view{display:none!important}
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
-<div id="wm" aria-hidden="true"></div><div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
+<div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -603,11 +601,11 @@ function createLink(){
   if(!uid)return;
   if(!TLOAD){$("shst").textContent="Please wait for your trades to load, then try again.";return}
   var dm=+($("shdur").value)||120,wantShots=$("shshots").checked,durTxt=dm<60?dm+" minutes":dm===60?"1 hour":dm/60+" hours";
-  ask({t:"Who is this link for?",m:"Optional. Their name is printed faintly across the page on their screen, so a leaked screenshot can be traced to them. Only you can see the list of links.",input:1,ok:"Create link"},function(n){
+  ask({t:"Who is this link for?",m:"Optional. A name helps you remember who has a link (only you can see it).",input:1,ok:"Create link"},function(n){
     if(n===null)return;
     var tok=newToken(),acc=ACC,st=$("shst"),exp=srv()+dm*60000,label=String(n||"").trim().slice(0,30),pb="public/"+tok,trs=S.trades.slice(),start=num(S.start),nm=accName(acc),bs=base(),res=null;
     st.textContent="Creating link…";
-    set(ref(db,pb),{owner:uid,accName:nm,at:srv(),start:start,expires:0,wm:label||null})
+    set(ref(db,pb),{owner:uid,accName:nm,at:srv(),start:start,expires:0})
      .then(function(){return Promise.all(trs.map(function(t){return set(ref(db,pb+"/trades/"+t.id),pubTrade(t,wantShots))}))})
      .then(function(){return wantShots?copyShots(bs,pb,trs,st):{total:0,fail:0}})
      .then(function(r){res=r;return set(ref(db,pb+"/expires"),exp)})
@@ -704,8 +702,7 @@ function startViewer(){
   $("auth").style.display="none";
   if(VLOCK)return;
   var p=document.querySelector(".tt p");if(p)p.innerHTML='Read-only view · Created by <b>Abdi Trades</b>';
-  var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades","wm"];
-  function setWm(){var n=V.wm?String(V.wm).slice(0,30):"";if(!n){document.body.classList.remove("hasw");return}var d=new Date(),t=n+" · "+d.toISOString().slice(0,16).replace("T"," ");var svg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="190"><text x="16" y="105" transform="rotate(-24 170 95)" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="rgba(128,128,128,.30)" stroke="rgba(255,255,255,.14)" stroke-width=".5">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text></svg>';$("wm").style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';document.body.classList.add("hasw")}
+  var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades"];
   function expire(){
     unVs.forEach(function(f){try{f()}catch(e){}});unVs=[];clearInterval(tmr);
     S={start:100,trades:[]};document.body.classList.add("expired");render();
@@ -718,7 +715,7 @@ function startViewer(){
     exp=V.expires;nm=V.accName||"Journal";
     var tr=V.trades||{};S.start=V.start==null?100:V.start;
     S.trades=Object.keys(tr).map(function(k){return Object.assign({id:k},tr[k])});
-    setWm();render();tick();clearInterval(tmr);tmr=setInterval(function(){tick();setWm()},30000);
+    render();tick();clearInterval(tmr);tmr=setInterval(tick,30000);
   }
   KEYS.forEach(function(k){unVs.push(onValue(ref(db,"public/"+VIEWER+"/"+k),function(sn){V[k]=sn.val();got[k]=true;applyV()},function(){expire()}))});
 }
