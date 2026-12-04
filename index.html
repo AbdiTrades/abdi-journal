@@ -78,7 +78,7 @@ textarea{resize:vertical;min-height:50px}
 .calh{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
 .sc{overflow-x:auto}table.m{width:100%;border-collapse:collapse;min-width:420px}table.m th,table.m td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}table.m th:first-child,table.m td:first-child{text-align:left}table.m th{color:var(--mute);font-size:11px}
 #auth{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
-.ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}.ab a{font-size:12px;color:var(--mute)}
+.ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}#fpok{display:none;background:var(--winbg);color:var(--win);border:1px solid var(--win);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;margin:0 0 12px}#f-fp h3{margin:0 0 4px;font-size:20px}#f-fp .btn{width:100%;margin:8px 0 0}#f-fp .btn[disabled]{opacity:.6;cursor:default}.ab a{font-size:12px;color:var(--mute)}
 .top{position:relative}.ub{position:absolute;right:14px;top:14px;font-size:12px;color:#cbd5e1;display:flex;gap:8px;align-items:center}
 #who{font-weight:700;color:#fff;cursor:pointer}.sw{font-size:13px;color:var(--mute)}.sw a{color:var(--gold);font-weight:700}.sig{text-align:center;color:var(--mute);font-size:12px;padding:18px 10px}
 @media (hover:hover){
@@ -433,6 +433,7 @@ body.expired .view{display:none!important}
 <div id="f-in"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><div class="pwr"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pw" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
 <div id="rcbox2" style="margin:12px 0;min-height:0"></div><button class="btn" id="si">Sign in</button><button class="btn gh" id="gg">Continue with Google</button>
 <p><a href="#" id="fp">Forgot password?</a></p><button class="btn gh" id="go-up" style="width:100%;margin:10px 0 0">New here? Create an account</button></div>
+<div id="f-fp" style="display:none"><h3>Reset your password</h3><div id="fpok" role="status"></div><label for="fe">Email address</label><input id="fe" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn" id="fsend">Send reset link →</button><button class="btn gh" id="fback">← Back to sign in</button></div>
 <div id="f-up" style="display:none"><label for="un">Username (3-20 letters, numbers or _)</label><input id="un" maxlength="21" autocomplete="username" placeholder="e.g. abdi_trades">
 <label for="ue">Email</label><input id="ue" type="email" autocomplete="email"><label for="p1">Password (6+ characters)</label><div class="pwr"><input id="p1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
 <label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button>
@@ -460,7 +461,7 @@ function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk
 function msg(t){$("msg").textContent=t}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
 function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
-function authView(v){var up=v==="signup";$("auth").className=up?"up":"in";$("f-in").style.display=up?"none":"";$("f-up").style.display=up?"":"none";$("asub").textContent=up?"Create your account":"Sign in to see your trades on any device.";$("aerr").textContent=""}
+function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"Create your account":rs?"Enter your email and we\u2019ll send you a reset link.":"Sign in to see your trades on any device.";$("aerr").textContent=""}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function ask(o,cb){
@@ -1180,7 +1181,24 @@ else{
   [["em","si"],["pw","si"],["un","su"],["ue","su"],["p1","su"],["p2","su"]].forEach(function(x){$(x[0]).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$(x[1]).click()}})});
   $("who").onclick=askName;$("who").title="Click to change your username";
   $("gg").onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(aerr)};
-  $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();if(!m){$("aerr").textContent="Type your email first.";return}sendPasswordResetEmail(auth,m).then(function(){$("aerr").textContent="Reset email sent."}).catch(aerr)};
+  $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();authView("reset");$("fe").value=m;$("fe").focus()};
+  var fpT=null;
+  function fpBtn(t,dis){$("fsend").textContent=t;$("fsend").disabled=!!dis}
+  $("fsend").onclick=function(){
+    var m=$("fe").value.trim();$("aerr").textContent="";
+    if(!m||m.indexOf("@")<1||m.indexOf(".")<0){$("aerr").textContent="Enter a valid email address.";return}
+    fpBtn("Sending…",true);
+    sendPasswordResetEmail(auth,m).then(function(){
+      var ok=$("fpok");ok.textContent="Check your email for a password reset link. If you don\u2019t see it, look in spam.";ok.style.display="block";
+      var n=30;clearInterval(fpT);fpBtn("Resend in "+n+"s",true);
+      fpT=setInterval(function(){n--;if(n<=0){clearInterval(fpT);fpBtn("Send reset link \u2192",false)}else fpBtn("Resend in "+n+"s",true)},1000)
+    }).catch(function(e){
+      fpBtn("Send reset link \u2192",false);$("fpok").style.display="none";
+      if(e&&e.code==="auth/invalid-email")$("aerr").textContent="That email doesn\u2019t look right.";
+      else if(e&&e.code==="auth/too-many-requests")$("aerr").textContent="Too many attempts. Please try again later.";
+      else aerr(e)})};
+  $("fe").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("fsend").click()}});
+  $("fback").onclick=function(){clearInterval(fpT);fpBtn("Send reset link \u2192",false);authView("signin")};
   $("so").onclick=function(){signOut(auth)};
   if(VIEWER)startViewer();
   else onAuthStateChanged(auth,function(u){
