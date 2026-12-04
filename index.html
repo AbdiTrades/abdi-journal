@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://trading-journal-d2c59-default-rtdb.firebaseio.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
+<script>try{if(localStorage.getItem("pm_in")==="1"&&!/[?&]view=/.test(location.search)){document.documentElement.className+=" pmin";setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
@@ -306,6 +309,13 @@ body.lbopen #sup{display:none}
 #land .lmenu a:last-child{border:0}
 @media(max-width:760px){#land .lm{display:none}#land .lmb{display:inline-flex;align-items:center;justify-content:center}#land .nav .w{justify-content:flex-start}#land .nb{margin-left:auto}#land .nb [data-lgo=in]{display:none}}
 @media(min-width:761px){#land .lmenu{display:none!important}}
+/* quick start: keep the login/welcome screens hidden while a saved sign-in is being restored */
+#splash{display:none}
+html.pmin #splash{position:fixed;inset:0;z-index:200;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+html.pmin #splash .sl{font:700 30px Georgia,serif}html.pmin #splash .sl i{font-style:normal;color:#e0b84a}
+html.pmin #splash .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#e0b84a;animation:spl .8s linear infinite}
+html.pmin #auth,html.pmin #land{display:none!important}
+@keyframes spl{to{transform:rotate(360deg)}}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer #dlapp,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
@@ -507,13 +517,14 @@ body.expired .view{display:none!important}
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
+<div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div></div>
 <div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
 var VIEWER=(function(){var m=location.search.match(/[?&]view=([A-Za-z0-9]{16,64})/);return m?m[1]:null})(),SHARES={},unSh=null,TLOAD=false,SO=0,SOK=false;
@@ -1290,7 +1301,7 @@ else{
     if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY});setTimeout(fitAuth,400);setTimeout(fitAuth,1500)}catch(e){console.warn("Checkbox not shown",e)}})}
     else{if(rcT===8&&!document.querySelector('script[src*="recaptcha/enterprise.js"]')){var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/enterprise.js?render=explicit";sc.async=true;document.head.appendChild(sc)}
       if(rcT++<60)setTimeout(rcW,250)}})()}
-  auth=getAuth(app);db=getDatabase(app);
+  auth=getAuth(app);db=getDatabase(app);try{setPersistence(auth,browserLocalPersistence).catch(function(){})}catch(e){}
   onValue(ref(db,".info/serverTimeOffset"),function(sn){SO=sn.val()||0;SOK=true;if(uid){renderShare();cleanShares()}});
   $("si").onclick=function(){
     if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok2="";try{rcTok2=grecaptcha.enterprise.getResponse(rcId2)}catch(e){}if(!rcTok2){$("aerr").textContent="Please tick “I’m not a robot” first.";return}}
@@ -1335,6 +1346,8 @@ else{
   if(VIEWER)startViewer();
   else onAuthStateChanged(auth,function(u){
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
+    try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
+    document.documentElement.classList.remove("pmin");
     if(!u){uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
     uid=u.uid;EM=u.email||"";$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
