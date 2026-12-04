@@ -99,7 +99,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 }
 #auth{transition:background .3s}
 #auth{overflow-y:auto;align-items:flex-start}#auth .ab{margin:auto}#f-up #su{width:100%;margin:6px 0 0}
-@media (min-width:900px){#auth{padding:24px}#auth .ab{max-width:440px;padding:22px 28px}#auth .ab input{padding-top:8px;padding-bottom:8px;min-height:0}#auth .ab h2{margin-bottom:4px}#auth .ab label{margin-top:4px}}
+@media (min-width:900px){#auth{padding:24px}#auth .ab{max-width:440px;padding:22px 28px}#auth .ab input{padding-top:7px;padding-bottom:7px;min-height:0;margin-bottom:6px}#auth .ab .thr{position:absolute;top:14px;right:16px;margin:0}#auth .ab{padding-top:20px}#auth .ab label{margin-top:2px}#auth #aerr:empty{display:none}#auth #asub{margin-bottom:10px}#auth .ab h2{margin-bottom:4px}#auth .ab label{margin-top:4px}}
 @media (max-width:899px){#f-up .fgrid{display:block}}
 @media (max-width:380px){#rcbox,#rcbox2{transform:scale(.82);transform-origin:0 0;height:64px}}
 
@@ -466,7 +466,7 @@ function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk
 function msg(t){$("msg").textContent=t}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
 function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
-function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.style.zoom="";if(innerWidth<900)return;var h=b.offsetHeight,mx=innerHeight-56;if(h>mx)b.style.zoom=Math.max(.7,mx/h).toFixed(3)}
+function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.style.zoom="";if(innerWidth<900)return;var h=b.offsetHeight,mx=innerHeight-56,z=Math.min(1.2,Math.max(.75,mx/h));if(Math.abs(z-1)>.01)b.style.zoom=z.toFixed(3)}
 window.addEventListener("resize",fitAuth);window.addEventListener("load",function(){setTimeout(fitAuth,300);setTimeout(fitAuth,1500)});
 function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"Create your account":rs?"Enter your email and we\u2019ll send you a reset link.":"Sign in to see your trades on any device.";$("aerr").textContent="";fitAuth()}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
