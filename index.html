@@ -287,6 +287,25 @@ body.viewer body.locked>*:not(#shield){display:none!important}
 @media print{body.viewer *{display:none!important}body.viewer:before{content:"Printing is disabled for shared journals.";display:block!important;font:16px sans-serif;padding:40px}}
 .sig a,#land footer a,#shbox a{color:inherit;text-decoration:underline}
 #land footer a{color:#e0b84a}
+/* floating support button */
+#sup{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;flex-direction:row-reverse;gap:0;height:54px;min-width:54px;border-radius:999px;background:linear-gradient(135deg,#e6c25a,#c9a227);color:#1a1405;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 3px rgba(255,255,255,.18);overflow:hidden;transition:transform .2s,box-shadow .2s,padding .25s}
+#sup:hover,#sup:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.4),0 0 0 3px rgba(255,255,255,.28);padding-left:16px;outline:0}
+#sup svg{width:26px;height:26px;flex:none;margin:0 14px}
+#sup span{max-width:0;overflow:hidden;white-space:nowrap;font:700 14px system-ui,sans-serif;transition:max-width .25s,margin .25s}
+#sup:hover span,#sup:focus-visible span{max-width:150px;margin-right:2px}
+body.lbopen #sup{display:none}
+@media(max-width:520px){#sup{height:50px;min-width:50px}#sup svg{width:24px;height:24px;margin:0 13px}}
+@media print{#sup{display:none!important}}
+#land .lm{display:flex;gap:4px;margin:0 auto 0 18px}
+#land .lm a{color:#d6deea;text-decoration:none;font:600 14px system-ui,sans-serif;padding:8px 12px;border-radius:8px}
+#land .lm a:hover{background:rgba(255,255,255,.1);color:#fff}
+#land .lmb{display:none;width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;padding:0;flex:none}
+#land .lmenu{position:sticky;top:57px;z-index:2;background:#0b1f3a;border-bottom:2px solid var(--gold);padding:6px 12px 10px}
+#land .lmenu[hidden]{display:none}
+#land .lmenu a{display:block;color:#fff;text-decoration:none;font:600 15px system-ui,sans-serif;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+#land .lmenu a:last-child{border:0}
+@media(max-width:760px){#land .lm{display:none}#land .lmb{display:inline-flex;align-items:center;justify-content:center}#land .nav .w{justify-content:flex-start}#land .nb{margin-left:auto}#land .nb [data-lgo=in]{display:none}}
+@media(min-width:761px){#land .lmenu{display:none!important}}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
@@ -297,7 +316,7 @@ body.expired .view{display:none!important}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="mailto:info@pipsmind.com?subject=PipsMind%20support">✉️&nbsp; Contact support</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
@@ -410,7 +429,9 @@ body.expired .view{display:none!important}
 </div>
 <footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · Support: <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></footer>
 <div id="land" aria-label="Welcome to PipsMind">
-<div class="nav"><div class="w"><div class="lg">Pips<i>Mind</i></div><div class="nb"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><button class="b ol" data-lgo="in">Log in</button><button class="b gd" data-lgo="up">Sign up</button></div></div></div>
+<div class="nav"><div class="w"><button class="lmb" id="lmb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lmenu">☰</button><div class="lg">Pips<i>Mind</i></div>
+<div class="lm" role="navigation" aria-label="Main"><a href="#lf" data-scroll="lf">Features</a><a href="#lh" data-scroll="lh">How it works</a><a href="#lc" data-scroll="lc">Contact</a><a href="#" data-terms>Terms</a></div><div class="nb"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><button class="b ol" data-lgo="in">Log in</button><button class="b gd" data-lgo="up">Sign up</button></div></div></div>
+<div id="lmenu" class="lmenu" hidden><a href="#lf" data-scroll="lf">Features</a><a href="#lh" data-scroll="lh">How it works</a><a href="#lc" data-scroll="lc">Contact</a><a href="#" data-terms>Terms &amp; Conditions</a><a href="#" data-lgo="in">Log in</a></div>
 <div class="hero"><div class="w"><div>
  <span class="kick">Trade Smart. Think Precisely.</span>
  <h1>The trading journal that builds <em>discipline</em>, not just records.</h1>
@@ -437,7 +458,7 @@ body.expired .view{display:none!important}
   <div class="ft"><div class="ic">🧮</div><h3>Risk calculator</h3><p>Work out lot size and risk before you enter, with support for gold and major indices.</p></div>
   <div class="ft"><div class="ic">🔗</div><h3>Read-only sharing</h3><p>Share a temporary view-only link with a mentor or friend, with screenshots in full quality. You stay in control.</p></div>
  </div></div></section>
-<section class="s alt"><div class="w"><h2>How it works</h2><p class="sub">Three simple steps to a sharper trading routine.</p>
+<section class="s alt" id="lh"><div class="w"><h2>How it works</h2><p class="sub">Three simple steps to a sharper trading routine.</p>
  <div class="gr stp">
   <div class="ft"><h3>Create your account</h3><p>Sign up with your email or Google in seconds and set your starting balance and rules.</p></div>
   <div class="ft"><h3>Log every trade</h3><p>Add the details, your screenshots and tick the rules you followed, before you forget.</p></div>
@@ -476,6 +497,7 @@ body.expired .view{display:none!important}
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
+<a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
 <div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script type="module">
@@ -1227,8 +1249,16 @@ document.addEventListener("click",function(e){
   b.classList.toggle("on",show);b.setAttribute("aria-pressed",show?"true":"false");b.setAttribute("aria-label",show?"Hide password":"Show password");
   i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(x){}
 });
+(function(){var lb=document.getElementById("lb");if(!lb||!window.MutationObserver)return;
+  function sync(){document.body.classList.toggle("lbopen",getComputedStyle(lb).display!=="none")}
+  new MutationObserver(sync).observe(lb,{attributes:true,attributeFilter:["style","class"]});sync()})();
+document.addEventListener("click",function(e){
+  var b=e.target.closest("#lmb"),m=$("lmenu");if(!m)return;
+  if(b){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"✕":"☰";return}
+  if(e.target.closest("#lmenu a")){m.hidden=true;$("lmb").setAttribute("aria-expanded","false");$("lmb").textContent="☰"}
+});
 var landOn=true;
-function showLand(on){$("land").style.display=on?"block":"none";if(on)$("land").scrollTop=0}
+function showLand(on){var lm=$("lmenu");if(lm&&!on){lm.hidden=true;var lb=$("lmb");if(lb){lb.textContent="☰";lb.setAttribute("aria-expanded","false")}}$("land").style.display=on?"block":"none";if(on)$("land").scrollTop=0}
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-lgo]");
   if(g){e.preventDefault();landOn=false;showLand(false);var up=g.dataset.lgo==="up";authView(up?"signup":"signin");location.hash=up?"signup":"signin";return}
