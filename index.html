@@ -307,7 +307,7 @@ body.lbopen #sup{display:none}
 @media(max-width:760px){#land .lm{display:none}#land .lmb{display:inline-flex;align-items:center;justify-content:center}#land .nav .w{justify-content:flex-start}#land .nb{margin-left:auto}#land .nb [data-lgo=in]{display:none}}
 @media(min-width:761px){#land .lmenu{display:none!important}}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
-body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer .dfoot .btn{display:none!important}
+body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer #dlapp,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
 body.expired .view{display:none!important}
 </style>
@@ -316,7 +316,7 @@ body.expired .view{display:none!important}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
@@ -430,8 +430,8 @@ body.expired .view{display:none!important}
 <footer class="sig">PipsMind · Trade Smart. Think Precisely. · Journal by <b>Abdi Trades</b> · Support: <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></footer>
 <div id="land" aria-label="Welcome to PipsMind">
 <div class="nav"><div class="w"><button class="lmb" id="lmb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lmenu">☰</button><div class="lg">Pips<i>Mind</i></div>
-<div class="lm" role="navigation" aria-label="Main"><a href="#lf" data-scroll="lf">Features</a><a href="#lh" data-scroll="lh">How it works</a><a href="#lc" data-scroll="lc">Contact</a><a href="#" data-terms>Terms</a></div><div class="nb"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><button class="b ol" data-lgo="in">Log in</button><button class="b gd" data-lgo="up">Sign up</button></div></div></div>
-<div id="lmenu" class="lmenu" hidden><a href="#lf" data-scroll="lf">Features</a><a href="#lh" data-scroll="lh">How it works</a><a href="#lc" data-scroll="lc">Contact</a><a href="#" data-terms>Terms &amp; Conditions</a><a href="#" data-lgo="in">Log in</a></div>
+<div class="lm" role="navigation" aria-label="Main"><a href="#lf" data-scroll="lf">Features</a><a href="#lh" data-scroll="lh">How it works</a><a href="#la" data-scroll="la">Get the app</a><a href="#lc" data-scroll="lc">Contact</a><a href="#" data-terms>Terms</a></div><div class="nb"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><button class="b ol" data-lgo="in">Log in</button><button class="b gd" data-lgo="up">Sign up</button></div></div></div>
+<div id="lmenu" class="lmenu" hidden><a href="#lf" data-scroll="lf">Features</a><a href="#lh" data-scroll="lh">How it works</a><a href="#la" data-scroll="la">Get the app</a><a href="#lc" data-scroll="lc">Contact</a><a href="#" data-terms>Terms &amp; Conditions</a><a href="#" data-lgo="in">Log in</a></div>
 <div class="hero"><div class="w"><div>
  <span class="kick">Trade Smart. Think Precisely.</span>
  <h1>The trading journal that builds <em>discipline</em>, not just records.</h1>
@@ -463,6 +463,15 @@ body.expired .view{display:none!important}
   <div class="ft"><h3>Create your account</h3><p>Sign up with your email or Google in seconds and set your starting balance and rules.</p></div>
   <div class="ft"><h3>Log every trade</h3><p>Add the details, your screenshots and tick the rules you followed, before you forget.</p></div>
   <div class="ft"><h3>Review and improve</h3><p>Check your dashboard and calendar to see patterns, then refine your plan with real data.</p></div>
+ </div></div></section>
+<section class="s" id="la"><div class="w"><h2>Get the PipsMind app</h2>
+ <p class="sub">Install PipsMind on your Android phone for one-tap access, pull-to-refresh and one-tap saving of screenshots to your gallery.</p>
+ <div class="gr" style="max-width:760px;margin:0 auto">
+  <div class="ft" style="text-align:center"><div class="ic">🤖</div><h3>Android app</h3><p style="margin-bottom:14px">Download the APK and open it to install.</p>
+   <a class="b gd lg2" id="apk" href="downloads/PipsMind.apk" download="PipsMind.apk" style="display:inline-block">⬇ Download for Android</a>
+   <div class="note" style="color:var(--mute)">Android 8 or newer</div></div>
+  <div class="ft"><h3>How to install</h3><p>1. Tap <b>Download for Android</b>.<br>2. Open the downloaded file.<br>3. If asked, allow <b>Install unknown apps</b> for your browser, then tap <b>Install</b>.<br>4. Open <b>PipsMind</b> and sign in.</p></div>
+  <div class="ft"><h3>iPhone or laptop?</h3><p>Open this website in your browser. On iPhone use <b>Share → Add to Home Screen</b>. On a laptop, use the install icon in Chrome or Edge's address bar, or just bookmark it.</p></div>
  </div></div></section>
 <section class="s alt" id="lc"><div class="w"><h2>Built by Abdi Trades</h2>
  <p class="sub">PipsMind is designed and built by <b>Abdi Trades</b>. Questions, feedback or need help with your account? Send us a message.</p>
@@ -1257,6 +1266,7 @@ document.addEventListener("click",function(e){
   if(b){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"✕":"☰";return}
   if(e.target.closest("#lmenu a")){m.hidden=true;$("lmb").setAttribute("aria-expanded","false");$("lmb").textContent="☰"}
 });
+try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
 var landOn=true;
 function showLand(on){var lm=$("lmenu");if(lm&&!on){lm.hidden=true;var lb=$("lmb");if(lb){lb.textContent="☰";lb.setAttribute("aria-expanded","false")}}$("land").style.display=on?"block":"none";if(on)$("land").scrollTop=0}
 document.addEventListener("click",function(e){
