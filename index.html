@@ -78,7 +78,7 @@ textarea{resize:vertical;min-height:50px}
 .calh{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
 .sc{overflow-x:auto}table.m{width:100%;border-collapse:collapse;min-width:420px}table.m th,table.m td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}table.m th:first-child,table.m td:first-child{text-align:left}table.m th{color:var(--mute);font-size:11px}
 #auth{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
-.ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}#fpok{display:none;background:var(--winbg);color:var(--win);border:1px solid var(--win);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;margin:0 0 12px}#f-fp h3{margin:0 0 4px;font-size:20px}#f-fp .btn{width:100%;margin:8px 0 0}#f-fp .btn[disabled]{opacity:.6;cursor:default}.ab a{font-size:12px;color:var(--mute)}
+.ab{width:100%;max-width:380px}.ab input{margin-bottom:8px}.ab .btn{margin:6px 6px 0 0}#aerr{color:var(--loss);font-size:12px;min-height:16px;margin-bottom:4px}#fpok{display:none;align-items:center;gap:10px;background:var(--winbg);color:var(--win);border:1px solid color-mix(in srgb,var(--win) 45%,transparent);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;line-height:1.35;margin:0 0 14px}#fpok svg{flex:none;width:20px;height:20px}#f-fp h3{margin:0 0 4px;font-size:20px}#f-fp .btn{width:100%;margin:8px 0 0}#f-fp .btn[disabled]{opacity:.6;cursor:default}.ab a{font-size:12px;color:var(--mute)}
 .top{position:relative}.ub{position:absolute;right:14px;top:14px;font-size:12px;color:#cbd5e1;display:flex;gap:8px;align-items:center}
 #who{font-weight:700;color:#fff;cursor:pointer}.sw{font-size:13px;color:var(--mute)}.sw a{color:var(--gold);font-weight:700}.sig{text-align:center;color:var(--mute);font-size:12px;padding:18px 10px}
 @media (hover:hover){
@@ -1189,7 +1189,7 @@ else{
     if(!m||m.indexOf("@")<1||m.indexOf(".")<0){$("aerr").textContent="Enter a valid email address.";return}
     fpBtn("Sending…",true);
     sendPasswordResetEmail(auth,m).then(function(){
-      var ok=$("fpok");ok.textContent="Check your email for a password reset link. If you don\u2019t see it, look in spam.";ok.style.display="block";
+      var ok=$("fpok");ok.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l3 3 5.4-6"/></svg><span>Check your email for a password reset link.</span>';ok.style.display="flex";
       var n=30;clearInterval(fpT);fpBtn("Resend in "+n+"s",true);
       fpT=setInterval(function(){n--;if(n<=0){clearInterval(fpT);fpBtn("Send reset link \u2192",false)}else fpBtn("Resend in "+n+"s",true)},1000)
     }).catch(function(e){
