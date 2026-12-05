@@ -576,7 +576,7 @@ body.expired .view{display:none!important}
 <div id="ldots"></div><div class="le" id="lerr"></div>
 <div id="lpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x" class="sm" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="sm go" aria-label="Unlock">✓</button></div>
 <a id="lout">Forgot PIN? Sign out</a><div class="lkf">Locked for your privacy · Abdi Trades</div></div></div>
-<div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
+<div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><label id="dshow" style="display:none;margin:6px 0 0;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="dshowc" style="width:auto;margin-right:6px">Show what I type</label><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
 <div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div></div>
 <div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
@@ -609,6 +609,8 @@ function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function ask(o,cb){
   $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;
+  if(o.type==="password"){i.type="password";i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("autocomplete",o.mode?"off":"current-password");i.spellcheck=false;if(o.mode)i.setAttribute("inputmode",o.mode);else i.removeAttribute("inputmode")}
+  var sh=$("dshow");if(sh){sh.style.display=o.type==="password"&&o.input?"block":"none";$("dshowc").checked=false;$("dshowc").onchange=function(){i.type=this.checked?"text":"password"}}
   $("dy").textContent=o.ok||"OK";$("dy").style.background=o.danger?"var(--loss)":"";$("dlg").classList.add("on");if(o.input)i.focus();
   function done(v){$("dlg").classList.remove("on");$("dy").onclick=$("dn").onclick=null;cb(v)}
   $("dn").onclick=function(){done(null)};$("dy").onclick=function(){done(o.input?i.value:true)};
@@ -782,7 +784,7 @@ function lockPin(t,m,ok,cb){
   if(!LK){accNote("Turn on App lock first (Settings, App lock) and set a PIN. That PIN is needed to delete accounts.");return}
   if(Date.now()<DUNTIL){accNote("Too many wrong PINs. Deleting is locked for a few minutes. Nothing was changed.");return}
   var i=$("di");
-  ask({t:t,m:m+"\n\nEnter your app lock PIN to confirm.",input:1,max:6,ok:ok,danger:true},function(v){
+  ask({t:t,m:m+"\n\nEnter your app lock PIN to confirm.",input:1,max:6,ok:ok,danger:true,type:"password",mode:"numeric"},function(v){
     i.type="text";i.removeAttribute("inputmode");i.placeholder="";
     if(v===null)return;
     v=String(v).trim();
@@ -821,9 +823,21 @@ function delMe(){
       reauthenticateWithPopup(u,new GoogleAuthProvider()).then(fin).catch(function(e){$("dst").textContent="Could not confirm your Google sign-in. Open PipsMind in a browser to delete a Google account. ("+(e&&e.code?e.code:"error")+")"});
     }else{
       var i=$("di");
-      ask({t:"Enter your password",m:"Re-enter your password to finish deleting your account.",input:1,max:128,ok:"Delete forever",danger:true},function(pw){
+      ask({t:"Enter your password",m:"Re-enter the password you use to sign in to PipsMind, to finish deleting your account.",input:1,max:128,ok:"Delete forever",danger:true,type:"password"},function(pw){
         i.type="text";if(pw===null)return;
-        reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw)).then(fin).catch(function(e){var c=e&&e.code?e.code:"";$("dst").textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?"Wrong password. Nothing was deleted.":"Could not confirm your sign-in"+(c?" ("+c+")":"")+". Nothing was deleted."});
+        function tryPw(p){return reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,p))}
+        var badPw=/wrong-password|invalid-credential|invalid-login/;
+        $("dst").textContent="Checking your password…";
+        tryPw(pw).catch(function(e){
+          var c=e&&e.code?e.code:"";
+          if(badPw.test(c)&&pw!==pw.trim())return tryPw(pw.trim());   // phone keyboards sometimes add a trailing space
+          throw e;
+        }).then(fin).catch(function(e){
+          var c=e&&e.code?e.code:"";
+          $("dst").textContent=badPw.test(c)
+            ?"The password was not accepted ("+c+"). Tap “Show what I type” to check it. Nothing was deleted."
+            :"Could not confirm your sign-in"+(c?" ("+c+")":"")+". Nothing was deleted.";
+        });
       });
       i.type="password";
     }
