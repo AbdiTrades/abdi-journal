@@ -356,6 +356,17 @@ html.pmin #auth,html.pmin #land{display:none!important}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer #dlapp,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
 body.expired .view{display:none!important}
+#gsu{position:fixed;inset:0;z-index:24;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px;background:linear-gradient(135deg,#0c3b2c,#1b7a4b)}
+#gsu .gsb{margin:auto;width:100%;max-width:440px;background:var(--card);color:var(--ink);border-radius:16px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#gsu .gsg{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--mute);margin-bottom:10px}
+#gsu .gsg b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);align-items:center;justify-content:center}
+#gsu h2{margin:0 0 6px}#gsu .gsp{color:var(--mute);margin:0 0 12px;font-size:14px;line-height:1.45}
+#gsu #gserr{color:var(--loss);min-height:18px;font-size:13px;font-weight:600;margin-bottom:6px}
+#gsu .gf{margin-bottom:10px}#gsu input.bad{border-color:var(--loss)}
+#gsu .gstr{display:flex;gap:4px;align-items:center;margin-top:6px}#gsu .gstr i{flex:1;height:5px;border-radius:3px;background:var(--line)}#gsu .gstr span{font-size:11px;color:var(--mute);min-width:56px;text-align:right}
+#gsu .gstr[data-s="1"] i:nth-child(-n+1){background:#d64545}#gsu .gstr[data-s="2"] i:nth-child(-n+2){background:#e08a2d}#gsu .gstr[data-s="3"] i:nth-child(-n+3){background:#c9a227}#gsu .gstr[data-s="4"] i{background:#1b7a4b}
+#gsu .gtc{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0 14px}#gsu .gtc input{width:auto;margin:3px 0 0}
+#gsu #gcont,#gsu #gback{width:100%}#gsu #gback{margin-top:8px}#gsu #gcont[disabled]{opacity:.7}
 /* coloured Back / Prev / Next buttons */
 .btn.gh.bkb,.btn.gh#bk,.btn.gh[data-cx]{background:var(--gold);color:#14213d;border-color:var(--gold);font-weight:700}
 .btn.gh.bkb:hover,.btn.gh#bk:hover,.btn.gh[data-cx]:hover{background:var(--gold);color:#14213d;border-color:var(--gold);filter:brightness(1.1)}
@@ -368,7 +379,7 @@ body.expired .view{display:none!important}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="#" id="exapp" style="display:none">🚪&nbsp; Exit app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
@@ -575,9 +586,21 @@ body.expired .view{display:none!important}
 <div id="f-fp" style="display:none"><h3>Reset your password</h3><div id="fpok" role="status"></div><label for="fe">Email address</label><input id="fe" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn" id="fsend">Send reset link →</button><button class="btn gh" id="fback">← Back to sign in</button></div>
 <div id="f-up" style="display:none"><div class="fgrid"><div class="fld"><label for="un">Username (3-20 letters, numbers or _)</label><input id="un" maxlength="21" autocomplete="username" placeholder="e.g. abdi_trades">
 </div><div class="fld"><label for="ue">Email</label><input id="ue" type="email" autocomplete="email"></div><div class="fld"><label for="p1">Password (6+ characters, include a special one like @ or !)</label><div class="pwr"><input id="p1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
-</div><div class="fld"><label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div></div><label class="agree" for="tc"><input type="checkbox" id="tc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button><button class="btn gh" id="ggu" type="button" style="width:100%;margin:10px 0 0">Continue with Google</button><div class="hint" style="margin:6px 0 0;text-align:center">To use Google, choose your username above first.</div>
+</div><div class="fld"><label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div></div><label class="agree" for="tc"><input type="checkbox" id="tc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button><button class="btn gh" id="ggu" type="button" style="width:100%;margin:10px 0 0">Continue with Google</button><p style="font-size:11.5px;color:var(--mute);margin:6px 0 0;text-align:center">Opens a quick step where you choose your username and password. You can then sign in with Google, or with your email and password.</p><div class="hint" style="margin:6px 0 0;text-align:center">To use Google, choose your username above first.</div>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p></div></div>
+<div id="gsu" role="dialog" aria-modal="true" aria-labelledby="gsut"><div class="gsb">
+<div class="gsg"><b><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></b><span>Continue with Google</span></div>
+<h2 id="gsut">Create your PipsMind login</h2>
+<p class="gsp">One last step. Choose a username and a password, then continue to Google to finish. Afterwards you can sign in with Google, or with your email and this password.</p>
+<div id="gserr" role="alert"></div>
+<div class="gf"><label for="gun">Username (3-20 letters, numbers or _)</label><input id="gun" maxlength="21" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. abdi_trades"></div>
+<div class="gf"><label for="gp1">Password (6+ characters, include a special one like @ or !)</label><div class="pwr"><input id="gp1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="gp1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div><div class="gstr" id="gstr" data-s="0"><i></i><i></i><i></i><i></i><span id="gstl"></span></div></div>
+<div class="gf"><label for="gp2">Confirm password</label><div class="pwr"><input id="gp2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="gp2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div>
+<label class="gtc"><input type="checkbox" id="gtc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label>
+<button class="btn" id="gcont" type="button">Continue</button>
+<button class="btn gh" id="gback" type="button">← Back</button>
+</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="lock"><div class="lkw"><div class="lkb"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e0b84a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="#e0b84a"/></svg></div>
 <div class="lkn">PipsMind</div><div class="lkt">TRADE SMART. THINK PRECISELY.</div>
@@ -594,7 +617,7 @@ body.expired .view{display:none!important}
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
 var GPEND=false;
@@ -622,7 +645,7 @@ function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function ask(o,cb){
-  $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;
+  $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;$("dn").style.display=o.single?"none":"";
   if(o.type==="password"){i.type="password";i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("autocomplete",o.mode?"off":"current-password");i.spellcheck=false;if(o.mode)i.setAttribute("inputmode",o.mode);else i.removeAttribute("inputmode")}
   var sh=$("dshow");if(sh){sh.style.display=o.type==="password"&&o.input?"block":"none";$("dshowc").checked=false;$("dshowc").onchange=function(){i.type=this.checked?"text":"password"}}
   $("dy").textContent=o.ok||"OK";$("dy").style.background=o.danger?"var(--loss)":"";$("dlg").classList.add("on");if(o.input)i.focus();
@@ -680,9 +703,28 @@ function addAcc(){
 function fillPlan(){
   var P=PLAN||{};[["pgoal","goal"],["ploss","loss"],["ptr","trades"],["prisk","risk"],["ppairs","pairs"],["pnote","note"]].forEach(function(x){var e=$(x[0]);if(e&&document.activeElement!==e)e.value=P[x[1]]==null?"":P[x[1]]});
 }
+function planState(k,c){
+  var P=PLAN;if(!P)return null;var di=c&&c.map[k],pl=di?di.pl:0,nt=S.trades.filter(function(t){return t.date===k}).length;
+  var goal=num(P.goal),ml=num(P.loss),mt=num(P.trades);
+  return{pl:pl,nt:nt,goal:goal,ml:ml,mt:mt,hit:goal>0&&pl>=goal,lim:ml>0&&pl<=-ml,over:mt>0&&nt>=mt};
+}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+var PMSG={lim:["Daily loss limit reached","You have lost your maximum for today. Stop trading now and protect your account. Come back tomorrow with a clear mind."],hit:["Daily target reached","You hit your profit target for today. Well done. Protect your profit and stop trading."],over:["No trades left today","You have used all the trades your plan allows for today. Close the charts and review your day."]};
+function planAlert(c){
+  if(VIEWER||!uid||!PLAN||!TLOAD||$("dlg").classList.contains("on")||$("lock").classList.contains("on"))return;
+  var k=todayKey(),st=planState(k,c);if(!st)return;
+  var ty=st.lim?"lim":st.hit?"hit":st.over?"over":"";if(!ty)return;
+  var key="pm_pa_"+uid+"_"+ACC+"_"+k+"_"+ty;try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1")}catch(e){}
+  setTimeout(function(){if($("dlg").classList.contains("on"))return;ask({t:(ty==="hit"?"🎯 ":"⚠️ ")+PMSG[ty][0],m:PMSG[ty][1],ok:"OK, got it",single:1,danger:ty!=="hit"},function(){})},500);
+}
+function planWarn(k){
+  var st=planState(k,lastC);if(!st||k!==todayKey())return "";
+  return st.lim?PMSG.lim[1]:st.over?PMSG.over[1]:st.hit?PMSG.hit[1]:"";
+}
+var PBYP=false;
 function renderPlanCard(c){
   var el=$("plancard");if(!el)return;
-  var P=PLAN;
+  var P=PLAN;planAlert(c);
   if(!P||!(P.goal||P.loss||P.trades||P.risk||P.pairs||P.note)){el.innerHTML='<div class="ph"><h2>My trading plan</h2><a class="btn sm" href="#plan">Set my plan</a></div><p class="hint" style="margin:0">Write your daily target, loss limit and a reminder to yourself. It stays here so you remember it before every trade.</p>';return}
   var d=new Date(),k=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),di=c.map[k],pl=di?di.pl:0,nt=S.trades.filter(function(t){return t.date===k}).length;
   var goal=num(P.goal),ml=num(P.loss),mt=num(P.trades),hit=goal>0&&pl>=goal,lim=ml>0&&pl<=-ml,over=mt>0&&nt>=mt;
@@ -846,12 +888,14 @@ function delMe(){
         .then(function(){$("dst").textContent="";$("dlg").classList.remove("on");setTimeout(function(){$("aerr").textContent="Your account was deleted.";toast("✓ Your account was deleted.")},400)})
         .catch(stop);
     }
+    var recent=false;try{recent=!!(u.metadata&&u.metadata.lastSignInTime&&(Date.now()-Date.parse(u.metadata.lastSignInTime)<180000))}catch(e){}
+    if(recent){$("dst").textContent="You signed in a moment ago, so no password is needed.";fin();return}
     if(goo){
       $("dst").textContent="Confirm with Google…";
       reauthenticateWithPopup(u,new GoogleAuthProvider()).then(fin).catch(function(e){$("dst").textContent="Could not confirm your Google sign-in. Open PipsMind in a browser to delete a Google account. ("+(e&&e.code?e.code:"error")+")"});
     }else{
       var i=$("di");
-      ask({t:"Enter your password",m:"Re-enter the password you use to sign in to PipsMind, to finish deleting your account.",input:1,max:128,ok:"Delete forever",danger:true,type:"password"},function(pw){
+      ask({t:"Enter your sign-in password",m:"Type the PASSWORD you use to sign in as "+(u.email||"your email")+" (not your app lock PIN) to finish deleting your account.",input:1,max:128,ok:"Delete forever",danger:true,type:"password"},function(pw){
         i.type="text";if(pw===null)return;
         function tryPw(p){return reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,p))}
         var badPw=/wrong-password|invalid-credential|invalid-login/;
@@ -862,8 +906,9 @@ function delMe(){
           throw e;
         }).then(fin).catch(function(e){
           var c=e&&e.code?e.code:"";
+          var prov="";try{prov=u.providerData.map(function(p){return p.providerId}).join(" + ")}catch(x){}
           $("dst").textContent=badPw.test(c)
-            ?"The password was not accepted ("+c+"). Tap “Show what I type” to check it. Nothing was deleted."
+            ?"The password was not accepted ("+c+"; you typed "+pw.length+" characters"+(prov?"; this account signs in with: "+prov:"")+"). Nothing was deleted. Tap “Show what I type” to check it, or sign out, sign in again, and tap Delete my account within 3 minutes. Then no password is asked."
             :"Could not confirm your sign-in"+(c?" ("+c+")":"")+". Nothing was deleted.";
         });
       });
@@ -1258,6 +1303,9 @@ $("save").onclick=function(){
   if(!$("date").value){msg("Choose a date.");return}
   var ce=$("concle");ce.textContent="";$("concl").style.borderColor="";
   if(D.res!=="O"&&!$("concl").value.trim()){ce.textContent="Please write your conclusion before saving a "+(D.res==="P"?"profit":"loss")+" trade.";$("concl").style.borderColor="var(--loss)";$("concl").focus();msg("Add your conclusion to save this trade.");return}
+  var pw=!edit&&planWarn($("date").value);
+  if(pw&&!PBYP){ask({t:"⚠️ Your plan says stop",m:pw+"\n\nSave this trade anyway?",ok:"Save anyway",danger:true},function(v){if(v){PBYP=true;$("save").onclick()}});return}
+  PBYP=false;
   var old=edit?(S.trades.filter(function(x){return x.id===edit})[0]||{}):{};
   var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),pair:$("pair").value,date:$("date").value,res:D.res,rr:num($("rr").value),risk:num($("risk").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,emo:$("emo").value,rules:D.rules,rl:D.rl,note:$("note").value.trim(),before:keepImg(D.before),after:keepImg(D.after),concl:$("concl").value.trim().slice(0,500)};
   if(!uid)return;
@@ -1414,6 +1462,19 @@ var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settin
 function go(v){location.hash=v}
 function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
 window.addEventListener("hashchange",route);
+// Used by the Android app's Back button. Returns true when it handled the press.
+window.appBack=function(){
+  var gs=$("gsu");if(gs&&gs.style.display==="flex"){$("gback").click();return true}
+  var lb=$("lb");if(lb&&getComputedStyle(lb).display!=="none"){lbClose();return true}
+  if($("dlg").classList.contains("on")){$("dn").click();return true}
+  var tc=$("tcm");if(tc&&getComputedStyle(tc).display!=="none"){var x=$("tcx");if(x)x.click();return true}
+  if($("dr").classList.contains("on")){drawer(false);return true}
+  var v=location.hash.slice(1);
+  if(!uid){if(v==="signup"||v==="reset"){authView("signin");return true}return false}
+  if(/^calendar\//.test(v)){location.hash="#calendar";return true}
+  if(v&&v!=="dashboard"){location.hash="#dashboard";return true}
+  return false;
+};
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
   var y=CM.getFullYear(),m=CM.getMonth(),pre=y+"-"+p2(m+1),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
@@ -1594,6 +1655,7 @@ document.addEventListener("click",function(e){
 try{if(window.AndroidApp){var gu=document.getElementById("ggu");if(gu){gu.style.display="none";if(gu.nextElementSibling)gu.nextElementSibling.style.display="none"}}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
 try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{msg("Refreshing\u2026")}catch(_){}try{drawer(false)}catch(_){}AndroidApp.refresh()})}}}catch(e){}
+try{if(window.AndroidApp&&typeof AndroidApp.exitApp==="function"){var ex=document.getElementById("exapp");if(ex){ex.style.display="";ex.addEventListener("click",function(e){e.preventDefault();try{drawer(false)}catch(_){}ask({t:"Exit PipsMind?",m:"The app will close and take you back to your phone screen. Your journal stays saved.",ok:"Exit"},function(v){if(v)AndroidApp.exitApp()})})}}}catch(e){}
 /* silent auto-update: fetch the newest page in the background and reload when it changed */
 (function(){
   if(/[?&]view=/.test(location.search))return;
@@ -1658,15 +1720,54 @@ else{
     createUserWithEmailAndPassword(auth,$("ue").value.trim(),$("p1").value).then(function(c){return set(ref(db,"users/"+c.user.uid+"/profile/username"),n)}).catch(function(e){aerr(e);rcReset()})};
   [["em","si"],["pw","si"],["un","su"],["ue","su"],["p1","su"],["p2","su"]].forEach(function(x){$(x[0]).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$(x[1]).click()}})});
   $("who").onclick=askName;$("who").title="Click to change your username";
-  $("ggu").onclick=function(){
-    var n=$("un").value.trim().replace(/^@/,"");
-    if(!validName(n)){$("aerr").textContent="Choose your username first (3-20 letters, numbers or underscores), then continue with Google.";$("un").focus();return}
-    if(!$("tc").checked){$("aerr").textContent="Please agree to the Terms & Conditions first.";return}
-    $("aerr").textContent="";GPEND=true;
+  // "Continue with Google": first a page to choose username + password, then Google
+  function gsuOpen(v){
+    var g=$("gsu");g.style.display=v?"flex":"none";
+    if(v){
+      $("gun").value=$("un").value.trim().replace(/^@/,"");$("gp1").value=$("p1").value;$("gp2").value=$("p2").value;$("gtc").checked=$("tc").checked;
+      $("gserr").textContent="";[].forEach.call(g.querySelectorAll("input"),function(i){i.classList.remove("bad")});gstr();
+      $("gcont").disabled=false;$("gcont").textContent="Continue";$("gun").focus();
+    }
+  }
+  function gstr(){
+    var p=$("gp1").value,sc=0;
+    if(p.length>=6)sc++;if(p.length>=10)sc++;if(/[A-Za-z]/.test(p)&&/\d/.test(p))sc++;if(/[^A-Za-z0-9\s]/.test(p))sc++;
+    if(!p)sc=0;$("gstr").dataset.s=sc;$("gstl").textContent=p?["","Weak","Okay","Good","Strong"][sc]:"";
+  }
+  function gbad(id,t){$("gserr").textContent=t;var e=$(id);if(e){e.classList.add("bad");e.focus()}}
+  $("ggu").onclick=function(){$("aerr").textContent="";gsuOpen(true)};
+  $("gback").onclick=function(){gsuOpen(false)};
+  $("gp1").addEventListener("input",function(){gstr();this.classList.remove("bad")});
+  ["gun","gp2"].forEach(function(k){$(k).addEventListener("input",function(){this.classList.remove("bad")})});
+  ["gun","gp1","gp2"].forEach(function(k){$(k).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("gcont").click()}})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("gsu").style.display==="flex")gsuOpen(false)});
+  $("gcont").onclick=function(){
+    var n=$("gun").value.trim().replace(/^@/,""),pv=$("gp1").value;
+    $("gserr").textContent="";[].forEach.call($("gsu").querySelectorAll("input"),function(i){i.classList.remove("bad")});
+    if(!validName(n)){gbad("gun","Choose a username with 3-20 letters, numbers or underscores.");return}
+    if(pv.length<6){gbad("gp1","Your password needs at least 6 characters.");return}
+    if(!/[^A-Za-z0-9\s]/.test(pv)){gbad("gp1","Add a special character to your password, like @ ! # $ % or &.");return}
+    if(pv!==$("gp2").value){gbad("gp2","The two passwords do not match.");return}
+    if(!$("gtc").checked){$("gserr").textContent="Please agree to the Terms & Conditions to continue.";return}
+    var btn=$("gcont");btn.disabled=true;btn.textContent="Opening Google…";GPEND=true;
     signInWithPopup(auth,new GoogleAuthProvider()).then(function(c){
-      var u="users/"+c.user.uid+"/profile/username";
-      return get(ref(db,u)).then(function(sn){if(!sn.val())return set(ref(db,u),n)});
-    }).then(function(){GPEND=false}).catch(function(e){GPEND=false;aerr(e)});
+      var usr=c.user,hasPw=usr.providerData.some(function(p){return p.providerId==="password"});
+      // give the Google account a password too, so email + password sign-in works later
+      var linkP=hasPw?Promise.resolve("had"):linkWithCredential(usr,EmailAuthProvider.credential(usr.email,pv)).then(function(){return "linked"}).catch(function(e){return "fail:"+(e&&e.code?e.code:"error")});
+      return linkP.then(function(res){
+        var u="users/"+usr.uid+"/profile/username";
+        return get(ref(db,u)).then(function(sn){if(!sn.val())return set(ref(db,u),n)}).then(function(){return res});
+      });
+    }).then(function(res){
+      GPEND=false;gsuOpen(false);
+      if(res==="linked")msg("✓ Account created. You can sign in with Google, or with your email and this password.");
+      else if(res==="had")msg("This email already has a password, so your existing password still works.");
+      else msg("Could not save a password ("+String(res).slice(5)+"). You are signed in with Google. To add a password later, use Forgot password on the sign-in page.");
+    }).catch(function(e){
+      GPEND=false;btn.disabled=false;btn.textContent="Continue";
+      var c=e&&e.code?e.code:"";
+      $("gserr").textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue to try again.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet. Add "+location.hostname+" under Firebase, Authentication, Settings, Authorized domains.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again.";
+    });
   };
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();authView("reset");$("fe").value=m;$("fe").focus()};
   function tcOpen(v){$("tcm").style.display=v?"flex":"none";if(v)$("tcx").focus()}
