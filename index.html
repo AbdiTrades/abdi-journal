@@ -1388,6 +1388,20 @@ else{
   $("fe").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("fsend").click()}});
   $("fback").onclick=function(){clearInterval(fpT);fpBtn("Send reset link \u2192",false);authView("signin")};
   $("so").onclick=function(){signOut(auth)};
+  /* sign out on this device when the password was changed or the account was disabled elsewhere */
+  var scBusy=false;
+  function sessionCheck(){
+    if(scBusy||!auth||!auth.currentUser||!navigator.onLine)return;scBusy=true;
+    auth.currentUser.getIdToken(true).then(function(){scBusy=false}).catch(function(e){
+      scBusy=false;var c=e&&e.code||"";
+      if(c==="auth/user-token-expired"||c==="auth/invalid-user-token"||c==="auth/user-disabled"||c==="auth/user-not-found"||c==="auth/requires-recent-login"){
+        signOut(auth).then(function(){setTimeout(function(){$("aerr").textContent="Your password was changed, so you were signed out. Please log in again."},400)});
+      }
+    });
+  }
+  setInterval(sessionCheck,120000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(sessionCheck,800)});
+  window.addEventListener("online",function(){setTimeout(sessionCheck,800)});
   if(VIEWER)startViewer();
   else onAuthStateChanged(auth,function(u){
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
