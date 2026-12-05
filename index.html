@@ -1298,7 +1298,8 @@ try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=documen
   function typing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)}
   function shown(id){var e=document.getElementById(id);return e&&getComputedStyle(e).display!=="none"}
   function safe(){return !typing()&&location.hash!=="#new"&&!(typeof D!=="undefined"&&D&&(D.before||D.after))&&!shown("dlg")&&!shown("lb")}
-  function apply(){if(pend&&safe()){pend=false;location.reload()}}
+  function apply(){if(pend&&safe()){pend=false;try{sessionStorage.setItem("pm_upd","1")}catch(e){}location.reload()}}
+  try{if(sessionStorage.getItem("pm_upd")){sessionStorage.removeItem("pm_upd");setTimeout(function(){try{msg("\u2713 PipsMind was updated to the latest version.")}catch(e){}},2500)}}catch(e){}
   function check(){
     if(busy||!navigator.onLine)return;busy=true;
     fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null}).then(function(t){
