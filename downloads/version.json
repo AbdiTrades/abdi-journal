@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "2.5",
-  "notes": "Faster start, automatic updates and screenshot protection for shared links.",
+  "versionCode": 11,
+  "versionName": "2.6",
+  "notes": "Update test: this message confirms the in-app update notice works.",
   "force": false,
   "url": "https://pipsmind.com/downloads/PipsMind.apk"
 }
