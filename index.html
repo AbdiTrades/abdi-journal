@@ -56,7 +56,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 #lpad button:active{background:rgba(224,184,74,.3);transform:scale(.94)}#lpad button.sm{font-size:21px;background:transparent;border-color:transparent;color:#c9d3e3}#lpad button.go{color:#0b1f3a;background:#e0b84a;border-color:#e0b84a;font-weight:700}
 #lock a{margin-top:22px}#lock .lkf{margin-top:18px;font-size:11px;color:#7e8ea8}
 @media (max-height:680px){#lock .lkt{margin-bottom:12px}#lpad button{width:60px;height:60px;font-size:22px}#lpad{grid-template-columns:repeat(3,60px);gap:8px 16px}}
-a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:150;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
+.bkb{margin:2px 0 10px;display:inline-flex;align-items:center}a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:150;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
 #lock h2{font:700 24px Georgia,serif;margin:10px 0 4px;color:#fff}#lock p{color:#c9d3e3;margin:0 0 16px;font-size:14px}#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#14213d;margin:0 auto 10px}#lock .le{color:#ff8f87;min-height:18px;font-size:13px;margin-bottom:8px}#lock a{color:#e0b84a;font-size:13px;cursor:pointer;margin-top:14px;display:inline-block;text-decoration:underline}#lock .btn{min-width:160px}
 .pcd .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pcd .ph h2{margin:0}
 .pch{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.pch div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}.pch small{display:block;color:var(--mute);font-size:11px}.pch b{font:700 16px Georgia,serif}.pch .ok{border-color:var(--win);background:var(--winbg)}.pch .bad{border-color:var(--loss);background:var(--lossbg)}
@@ -403,11 +403,11 @@ body.expired .view{display:none!important}
  <div style="margin-bottom:10px"><label>Notes</label><textarea id="note" placeholder="Why you took the trade, what you learned"></textarea></div>
  <div style="margin-bottom:10px"><label for="concl">Conclusion <span id="conclr" style="color:var(--loss)">(required for Profit / Loss)</span></label><textarea id="concl" rows="3" maxlength="500" placeholder="What is your conclusion on this trade? What went right or wrong, and what will you do next time?"></textarea><div class="nc" id="concle" style="color:var(--loss);min-height:0"></div></div>
  <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button> <button class="btn gh" id="cx">Cancel</button>
-</div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><div class="p" id="calcard"><h2>Calendar</h2><div id="cal"></div></div><div id="caljr"></div></section><section id="v-metrics" class="view"><div id="met"></div></section>
-<section id="v-accounts" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Accounts</h2>
+</div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><div class="p" id="calcard"><h2>Calendar</h2><div id="cal"></div></div><div id="caljr"></div></section><section id="v-metrics" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><div id="met"></div></section>
+<section id="v-accounts" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Accounts</h2>
  <div class="p"><h2>Trading accounts</h2><p class="hint">Add, switch or remove the trading accounts in your journal. Removing an account deletes its trades and settings for good, and asks for a confirmation PIN first.</p><div id="alist"></div><button class="btn" id="aadd2">＋ Add trading account</button><div class="nc" id="ast2" style="margin-top:8px;min-height:16px"></div></div>
  <div class="p dz" style="margin-top:14px"><h2>Delete my PipsMind account</h2><p class="hint">This permanently deletes your login (<b id="dme"></b>), every trading account, trade, screenshot and share link. It cannot be undone. You will confirm with a PIN and re-enter your sign-in.</p><button class="btn dg" id="ddel">Delete my account</button><div class="nc" id="dst" style="margin-top:8px;min-height:16px"></div></div>
-</section><section id="v-plan" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">My trading plan</h2>
+</section><section id="v-plan" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">My trading plan</h2>
  <div class="p"><p class="hint">Write the plan you promised yourself. It is shown on your Dashboard with today’s progress, so you remember it before every trade. Each trading account keeps its own plan.</p>
   <div class="g"><div><label for="pgoal">Daily profit target ($)</label><input type="number" step="0.01" id="pgoal" placeholder="e.g. 200"></div>
   <div><label for="ploss">Max daily loss ($)</label><input type="number" step="0.01" id="ploss" placeholder="e.g. 100"></div>
@@ -418,7 +418,7 @@ body.expired .view{display:none!important}
   <button class="btn" id="psave">Save plan</button> <button class="btn gh" id="pclr">Clear plan</button>
   <div class="nc" id="pst" style="margin-top:8px;min-height:16px"></div></div>
  <p class="hint" style="margin-top:12px">Your subscription: <b>Free</b>, no payment needed. Questions? <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p>
-</section><section id="v-settings" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
+</section><section id="v-settings" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
  <div class="p"><div style="margin-bottom:10px;max-width:260px"><label for="sstart">Starting balance ($)</label><input type="number" step="0.01" id="sstart"></div>
   <div style="margin-bottom:10px"><label for="srules">Trading rules (one per line)</label><textarea id="srules" rows="7"></textarea></div>
   <p class="hint">Each line becomes a tick box in the checklist on every new trade. Trades you already saved keep the rules they were saved with.</p>
@@ -442,7 +442,7 @@ body.expired .view{display:none!important}
   <div id="shlist" style="margin-top:12px"></div>
   <div class="nc" id="shst" style="margin-top:8px;min-height:16px"></div></div>
  </section>
-<section id="v-calculator" class="view">
+<section id="v-calculator" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
  <div class="p" style="margin-bottom:14px"><h2>Quick pips &amp; profit / loss calculator</h2>
   <p class="hint">Type your entry price, stop loss, target and lot size. Buy or sell is worked out for you.</p>
   <div class="g">
@@ -762,6 +762,9 @@ $("lkoff").onclick=function(){
   pinPrompt("Turn off app lock","Enter your current PIN to turn it off.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok){LK=null;lkSave();msg("App lock is off.")}else msg("Wrong PIN.")})});
 };
 lkUI();if(LK&&!VIEWER)lockShow();
+var NAVS=[(location.hash.slice(1)||"dashboard")];
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1)||"dashboard";if(NAVS[NAVS.length-1]!==h)NAVS.push(h);if(NAVS.length>30)NAVS.shift()});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-back]");if(!b)return;NAVS.pop();var t=NAVS.pop();go(t&&t!=="signin"&&t!=="signup"?t:"dashboard")});
 function pinAsk(t,m,ok,cb){
   var pin=String(1000+Math.floor(Math.random()*9000)),i=$("di");
   ask({t:t,m:m+"\n\nTo confirm, type this PIN: "+pin,input:1,ok:ok,danger:true},function(v){
