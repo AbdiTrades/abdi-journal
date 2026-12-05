@@ -43,6 +43,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 .al{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:var(--card)}.al b{flex:1;min-width:120px}.al .tg{font-size:11px;background:var(--winbg);color:var(--win);border-radius:20px;padding:2px 8px}
 #dm{white-space:pre-line}.dz{border-color:var(--loss)!important}.dz h2{color:var(--loss)}.btn.dg{background:var(--loss);color:#fff;border:0}
 .pl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.pc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}.pc.me{border:2px solid var(--gold)}.pc h3{margin:0 0 2px;font:700 18px Georgia,serif}.pc .pr{font:700 24px Georgia,serif;margin:6px 0}.pc ul{padding-left:18px;margin:8px 0;font-size:13px;line-height:1.7}.pc .bg2{display:inline-block;font-size:11px;background:var(--gold);color:#14213d;border-radius:20px;padding:2px 9px;font-weight:700}
+#lock{background:radial-gradient(circle at 50% 0%,#1c3d6e 0,#0b1f3a 55%,#07152a 100%)!important}
+#lock .lkw{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center}
+#lock .lkb{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(224,184,74,.55);background:rgba(224,184,74,.08);display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(224,184,74,.18);margin-bottom:12px}
+#lock .lkn{font:700 22px Georgia,serif;color:#fff;letter-spacing:.5px}#lock .lkt{font-size:9.5px;letter-spacing:2.2px;color:#e0b84a;margin:3px 0 22px}
+#lock h2{font:700 20px Georgia,serif;margin:0 0 4px}#lock p{margin:0 0 16px;font-size:13px;color:#aebbd0}
+#ldots{display:flex;gap:14px;justify-content:center;margin-bottom:6px;height:16px}#ldots i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);transition:all .12s}#ldots i.f{background:#e0b84a;border-color:#e0b84a;transform:scale(1.1)}
+#ldots.sh{animation:lksh .35s}@keyframes lksh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#lock .le{height:18px;margin:6px 0 10px;font-size:12.5px}
+#lpad{display:grid;grid-template-columns:repeat(3,72px);gap:12px 18px;justify-content:center}
+#lpad button{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font:600 26px Inter,system-ui,sans-serif;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:background .1s,transform .08s}
+#lpad button:active{background:rgba(224,184,74,.3);transform:scale(.94)}#lpad button.sm{font-size:21px;background:transparent;border-color:transparent;color:#c9d3e3}#lpad button.go{color:#0b1f3a;background:#e0b84a;border-color:#e0b84a;font-weight:700}
+#lock a{margin-top:22px}#lock .lkf{margin-top:18px;font-size:11px;color:#7e8ea8}
+@media (max-height:680px){#lock .lkt{margin-bottom:12px}#lpad button{width:60px;height:60px;font-size:22px}#lpad{grid-template-columns:repeat(3,60px);gap:8px 16px}}
 a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:150;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
 #lock h2{font:700 24px Georgia,serif;margin:10px 0 4px;color:#fff}#lock p{color:#c9d3e3;margin:0 0 16px;font-size:14px}#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#14213d;margin:0 auto 10px}#lock .le{color:#ff8f87;min-height:18px;font-size:13px;margin-bottom:8px}#lock a{color:#e0b84a;font-size:13px;cursor:pointer;margin-top:14px;display:inline-block;text-decoration:underline}#lock .btn{min-width:160px}
 .pcd .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pcd .ph h2{margin:0}
@@ -400,7 +413,7 @@ body.expired .view{display:none!important}
   <div><label for="ploss">Max daily loss ($)</label><input type="number" step="0.01" id="ploss" placeholder="e.g. 100"></div>
   <div><label for="ptr">Max trades per day</label><input type="number" step="1" id="ptr" placeholder="e.g. 3"></div>
   <div><label for="prisk">Risk per trade (%)</label><input type="number" step="0.01" id="prisk" placeholder="e.g. 1"></div></div>
-  <div style="margin:10px 0"><label for="ppairs">Pairs / sessions I trade <span style="color:var(--loss)">(required)</span></label><input id="ppairs" maxlength="80" autocapitalize="characters" style="text-transform:uppercase" placeholder="e.g. XAUUSD · London + New York"></div>
+  <div style="margin:10px 0"><label for="ppairs">Pairs / sessions I trade <span style="color:var(--loss)">(required)</span></label><input id="ppairs" maxlength="90" autocapitalize="characters" style="text-transform:uppercase" placeholder="Type pairs, then sessions: xauusd eurusd london ny"></div>
   <div style="margin-bottom:10px"><label for="pnote">My reminder to self</label><textarea id="pnote" rows="4" maxlength="300" placeholder="e.g. Wait for confirmation. No revenge trades. Stop after the target."></textarea></div>
   <button class="btn" id="psave">Save plan</button> <button class="btn gh" id="pclr">Clear plan</button>
   <div class="nc" id="pst" style="margin-top:8px;min-height:16px"></div></div>
@@ -557,7 +570,12 @@ body.expired .view{display:none!important}
 </div><div class="fld"><label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div></div><label class="agree" for="tc"><input type="checkbox" id="tc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button><button class="btn gh" id="ggu" type="button" style="width:100%;margin:10px 0 0">Continue with Google</button><div class="hint" style="margin:6px 0 0;text-align:center">To use Google, choose your username above first.</div>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p></div></div>
-<div id="lock"><div style="font-size:40px">🔒</div><h2>PipsMind is locked</h2><p>Enter your PIN to continue.</p><input id="lpin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••"><div class="le" id="lerr"></div><button class="btn" id="lgo">Unlock</button><a id="lout">Forgot PIN? Sign out</a></div>
+<div id="lock"><div class="lkw"><div class="lkb"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e0b84a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="#e0b84a"/></svg></div>
+<div class="lkn">PipsMind</div><div class="lkt">TRADE SMART. THINK PRECISELY.</div>
+<h2 id="lkh">Welcome back</h2><p id="lku">Enter your PIN to unlock</p>
+<div id="ldots"></div><div class="le" id="lerr"></div>
+<div id="lpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x" class="sm" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="sm go" aria-label="Unlock">✓</button></div>
+<a id="lout">Forgot PIN? Sign out</a><div class="lkf">Locked for your privacy · Abdi Trades</div></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
 <div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div></div>
@@ -667,12 +685,24 @@ function renderPlanCard(c){
   if(P.note)h+='<div class="pnote">'+esc(P.note)+'</div>';
   el.innerHTML=h;
 }
-$("ppairs").addEventListener("input",function(){var a=this.selectionStart,b=this.selectionEnd;this.value=this.value.toUpperCase();try{this.setSelectionRange(a,b)}catch(e){}});
+var SESS={ASIAN:"ASIAN",ASIA:"ASIAN",TOKYO:"TOKYO",SYDNEY:"SYDNEY",LONDON:"LONDON",LDN:"LONDON",FRANKFURT:"FRANKFURT",NEW_YORK:"NEW YORK",NY:"NEW YORK",NEWYORK:"NEW YORK",OVERLAP:"OVERLAP"};
+function fmtPairs(v,live){
+  var raw=String(v).toUpperCase(),trail=/[\s,;·•|\/+&-]$/.test(raw);
+  var t=raw.replace(/NEW[\s_-]*YORK/g,"NEW_YORK").split(/[\s,;·•|\/+&-]+/).filter(Boolean);
+  if(live&&t.length&&t[t.length-1]==="NEW"&&trail)return raw;
+  var pr=[],se=[];t.forEach(function(x){var k=SESS[x];if(k){if(se.indexOf(k)<0)se.push(k)}else if(pr.indexOf(x)<0)pr.push(x)});
+  var o=pr.join(", ");if(se.length)o+=(o?" · ":"")+se.join(", ");
+  return o+(live&&trail&&o?(se.length||!pr.length?" ":", "):"");
+}
+(function(){var e=$("ppairs");
+  e.addEventListener("input",function(){var v=this.value,end=this.selectionStart>=v.length,f=/[\s,;·•|\/+&-]$/.test(v)?fmtPairs(v,true):v.toUpperCase();if(f!==v){this.value=f;if(end)try{this.setSelectionRange(f.length,f.length)}catch(x){}}});
+  e.addEventListener("blur",function(){this.value=fmtPairs(this.value,false)});
+})();
 $("psave").onclick=function(){
   if(!uid){$("pst").textContent="Sign in first.";return}
   if(!$("ppairs").value.trim()){$("pst").style.color="var(--loss)";$("pst").textContent="Please enter the pair / session you trade (e.g. XAUUSD · LONDON) before saving.";$("ppairs").style.borderColor="var(--loss)";$("ppairs").focus();return}
   $("ppairs").style.borderColor="";$("pst").style.color="";$("pst").textContent="Saving…";
-  var o={goal:num($("pgoal").value)||null,loss:num($("ploss").value)||null,trades:num($("ptr").value)||null,risk:num($("prisk").value)||null,pairs:$("ppairs").value.trim().toUpperCase().slice(0,80)||null,note:$("pnote").value.trim().slice(0,300)||null};
+  var o={goal:num($("pgoal").value)||null,loss:num($("ploss").value)||null,trades:num($("ptr").value)||null,risk:num($("prisk").value)||null,pairs:fmtPairs($("ppairs").value,false).slice(0,80)||null,note:$("pnote").value.trim().slice(0,300)||null};
   set(ref(db,base()+"/settings/plan"),o).then(function(){$("pst").style.color="var(--win)";$("pst").textContent="✓ Plan saved. It now shows on your Dashboard."}).catch(function(e){$("pst").style.color="var(--loss)";$("pst").textContent="Could not save: "+(e&&e.message?e.message:e)});
 };
 $("pclr").onclick=function(){if(!uid)return;ask({t:"Clear your plan?",m:"Your plan will be removed from the Dashboard.",ok:"Clear",danger:true},function(v){if(v)remove(ref(db,base()+"/settings/plan")).then(function(){$("pst").textContent="Plan cleared."}).catch(err)})};
@@ -684,15 +714,31 @@ function hashPin(p,salt){
 function lkSave(){try{if(LK)localStorage.setItem("pm_lock",JSON.stringify(LK));else localStorage.removeItem("pm_lock")}catch(e){}lkUI()}
 function lockClear(){LK=null;lkSave();$("lock").classList.remove("on")}
 function lkUI(){var on=!!LK;if(!$("lkst"))return;$("lkst").textContent=on?"✓ App lock is ON.":"App lock is off.";$("lkset").textContent=on?"Change PIN":"Set PIN";$("lkoff").style.display=on?"":"none"}
-function lockShow(){if(!LK||VIEWER)return;LTRY=0;$("lerr").textContent="";$("lpin").value="";$("lock").classList.add("on");setTimeout(function(){try{$("lpin").focus()}catch(e){}},50)}
+var LIN="";
+function ldraw(){var n=(LK&&LK.l)||6,h="";for(var i=0;i<n;i++)h+='<i class="'+(i<LIN.length?"f":"")+'"></i>';$("ldots").innerHTML=h}
+function lockShow(){if(!LK||VIEWER)return;LTRY=0;LIN="";$("lerr").textContent="";$("lku").textContent=UN?"@"+UN+" · enter your PIN to unlock":"Enter your PIN to unlock";ldraw();$("lock").classList.add("on")}
+function lkWrong(){
+  LTRY++;LIN="";var d=$("ldots");d.classList.remove("sh");void d.offsetWidth;d.classList.add("sh");ldraw();
+  $("lerr").textContent=LTRY>=5?"Too many wrong tries. Signing you out…":"Wrong PIN. "+(5-LTRY)+" "+(5-LTRY===1?"try":"tries")+" left.";
+  if(LTRY>=5)setTimeout(function(){signOut(auth)},900);
+}
 function tryUnlock(){
-  var v=$("lpin").value;if(!LK||!v)return;
+  var v=LIN;if(!LK||!v)return;
   hashPin(v,LK.s).then(function(h){
-    if(h===LK.h){$("lock").classList.remove("on");$("lpin").value="";$("lerr").textContent="";LTRY=0}
-    else{LTRY++;$("lpin").value="";$("lerr").textContent=LTRY>=5?"Too many wrong tries. Signing you out…":"Wrong PIN. "+(5-LTRY)+" tries left.";if(LTRY>=5)setTimeout(function(){signOut(auth)},900)}
+    if(h===LK.h){$("lock").classList.remove("on");LIN="";$("lerr").textContent="";LTRY=0}else lkWrong();
   });
 }
-$("lgo").onclick=tryUnlock;$("lpin").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
+function lkKey(k){
+  if(!$("lock").classList.contains("on")||LTRY>=5)return;
+  $("lerr").textContent="";
+  if(k==="x"){LIN=LIN.slice(0,-1);ldraw();return}
+  if(k==="ok"){tryUnlock();return}
+  if(LIN.length>=6)return;
+  LIN+=k;ldraw();
+  if(LK&&LK.l&&LIN.length>=LK.l)tryUnlock();
+}
+$("lpad").addEventListener("click",function(e){var b=e.target.closest("button");if(b)lkKey(b.dataset.k)});
+document.addEventListener("keydown",function(e){if(!$("lock").classList.contains("on"))return;if(/^\d$/.test(e.key))lkKey(e.key);else if(e.key==="Backspace")lkKey("x");else if(e.key==="Enter")lkKey("ok")});
 $("lout").onclick=function(){signOut(auth)};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&Date.now()>LSKIP)lockShow()});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("input[type=file],.slot,[data-pick]"))LSKIP=Date.now()+90000});
@@ -703,7 +749,7 @@ function newPin(){
     if(a===null)return;if(!/^\d{4,6}$/.test(a)){msg("The PIN must be 4 to 6 digits.");return}
     pinPrompt("Confirm your PIN","Type the same PIN again.",function(b){
       if(b===null)return;if(a!==b){msg("The PINs did not match. Nothing changed.");return}
-      var salt=Math.random().toString(36).slice(2);hashPin(a,salt).then(function(h){LK={u:uid,s:salt,h:h};lkSave();msg("App lock is on.")});
+      var salt=Math.random().toString(36).slice(2);hashPin(a,salt).then(function(h){LK={u:uid,s:salt,h:h,l:a.length};lkSave();msg("App lock is on.")});
     });
   });
 }
