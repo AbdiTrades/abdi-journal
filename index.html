@@ -1287,6 +1287,7 @@ document.addEventListener("click",function(e){
   if(b){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"✕":"☰";return}
   if(e.target.closest("#lmenu a")){m.hidden=true;$("lmb").setAttribute("aria-expanded","false");$("lmb").textContent="☰"}
 });
+try{if(window.AndroidApp){var gu=document.getElementById("ggu");if(gu){gu.style.display="none";if(gu.nextElementSibling)gu.nextElementSibling.style.display="none"}}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
 var landOn=true;
 function showLand(on){var lm=$("lmenu");if(lm&&!on){lm.hidden=true;var lb=$("lmb");if(lb){lb.textContent="☰";lb.setAttribute("aria-expanded","false")}}$("land").style.display=on?"block":"none";if(on)$("land").scrollTop=0}
