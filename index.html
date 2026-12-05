@@ -351,9 +351,17 @@ html.pmin #splash .sp{width:28px;height:28px;border-radius:50%;border:3px solid 
 html.pmin #auth,html.pmin #land{display:none!important}
 @keyframes spl{to{transform:rotate(360deg)}}
 #msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:min(92vw,430px);background:#0b1f3a;color:#fff;border:1px solid #e0b84a;border-radius:12px;padding:11px 16px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#7a1a14;border-color:#ff9b93}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer #dlapp,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
 body.expired .view{display:none!important}
+/* coloured Back / Prev / Next buttons */
+.btn.gh.bkb,.btn.gh#bk,.btn.gh[data-cx]{background:var(--gold);color:#14213d;border-color:var(--gold);font-weight:700}
+.btn.gh.bkb:hover,.btn.gh#bk:hover,.btn.gh[data-cx]:hover{background:var(--gold);color:#14213d;border-color:var(--gold);filter:brightness(1.1)}
+.btn.gh[data-m],.btn.gh[data-rm="1"],.btn.gh[data-rm="-1"]{background:#16335c;color:#fff;border-color:var(--gold);font-weight:700}
+.btn.gh[data-m]:hover,.btn.gh[data-rm="1"]:hover,.btn.gh[data-rm="-1"]:hover{background:#1f4580;color:#fff;border-color:var(--gold);filter:none}
+.btn.gh.bkb:active,.btn.gh#bk:active,.btn.gh[data-cx]:active,.btn.gh[data-m]:active,.btn.gh[data-rm="1"]:active,.btn.gh[data-rm="-1"]:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -570,6 +578,7 @@ body.expired .view{display:none!important}
 </div><div class="fld"><label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div></div><label class="agree" for="tc"><input type="checkbox" id="tc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button><button class="btn gh" id="ggu" type="button" style="width:100%;margin:10px 0 0">Continue with Google</button><div class="hint" style="margin:6px 0 0;text-align:center">To use Google, choose your username above first.</div>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="lock"><div class="lkw"><div class="lkb"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e0b84a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="#e0b84a"/></svg></div>
 <div class="lkn">PipsMind</div><div class="lkt">TRADE SMART. THINK PRECISELY.</div>
 <h2 id="lkh">Welcome back</h2><p id="lku">Enter your PIN to unlock</p>
@@ -599,7 +608,12 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function rid(){return Math.random().toString(36).slice(2,9)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
-function msg(t){$("msg").textContent=t}
+var TT=null;
+function toast(t,bad){var e=$("toast");if(!e)return;clearTimeout(TT);if(!t){if(/…$/.test(e.textContent))e.className="";return}
+  e.textContent=t;e.className="on"+(bad?" bad":"");TT=setTimeout(function(){e.className=""},bad?6500:3500)}
+function msg(t){$("msg").textContent=t;
+  if(!t||t==="Saved to your account."){if(!t)toast("");return}
+  toast(t,/^Error|Could not|Wrong|fail|Too many|not accepted|Stopped|cannot|must be|did not match|Please |Choose a date|Add your|not available|Nothing was|Allow /i.test(t))}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
 function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
 function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.style.zoom="";if(innerWidth<900)return;var h=b.offsetHeight,mx=innerHeight-56,z=Math.min(1.2,Math.max(.75,mx/h));if(Math.abs(z-1)>.01)b.style.zoom=z.toFixed(3)}
@@ -620,7 +634,7 @@ function askName(){
   ask({t:"Choose a username",m:"3-20 letters, numbers or _",input:1,val:UN,ok:"Save"},function(n){
     if(n===null)return;n=n.trim().replace(/^@/,"");
     if(!validName(n)){msg("Username must be 3-20 letters, numbers or underscores.");return}
-    set(ref(db,"users/"+uid+"/profile/username"),n).catch(err);
+    set(ref(db,"users/"+uid+"/profile/username"),n).then(function(){msg("✓ Username updated to @"+n+".")}).catch(err);
   });
 }
 function base(){return "users/"+uid+(ACC==="main"?"":"/accs/"+ACC)}
@@ -705,9 +719,9 @@ $("psave").onclick=function(){
   if(!$("ppairs").value.trim()){$("pst").style.color="var(--loss)";$("pst").textContent="Please enter the pair / session you trade (e.g. XAUUSD · LONDON) before saving.";$("ppairs").style.borderColor="var(--loss)";$("ppairs").focus();return}
   $("ppairs").style.borderColor="";$("pst").style.color="";$("pst").textContent="Saving…";
   var o={goal:num($("pgoal").value)||null,loss:num($("ploss").value)||null,trades:num($("ptr").value)||null,risk:num($("prisk").value)||null,pairs:fmtPairs($("ppairs").value,false).slice(0,80)||null,note:$("pnote").value.trim().slice(0,300)||null};
-  set(ref(db,base()+"/settings/plan"),o).then(function(){$("pst").style.color="var(--win)";$("pst").textContent="✓ Plan saved. It now shows on your Dashboard."}).catch(function(e){$("pst").style.color="var(--loss)";$("pst").textContent="Could not save: "+(e&&e.message?e.message:e)});
+  set(ref(db,base()+"/settings/plan"),o).then(function(){$("pst").style.color="var(--win)";$("pst").textContent="✓ Plan saved. It now shows on your Dashboard.";msg("✓ Plan saved.")}).catch(function(e){$("pst").style.color="var(--loss)";$("pst").textContent="Could not save: "+(e&&e.message?e.message:e)});
 };
-$("pclr").onclick=function(){if(!uid)return;ask({t:"Clear your plan?",m:"Your plan will be removed from the Dashboard.",ok:"Clear",danger:true},function(v){if(v)remove(ref(db,base()+"/settings/plan")).then(function(){$("pst").textContent="Plan cleared."}).catch(err)})};
+$("pclr").onclick=function(){if(!uid)return;ask({t:"Clear your plan?",m:"Your plan will be removed from the Dashboard.",ok:"Clear",danger:true},function(v){if(v)remove(ref(db,base()+"/settings/plan")).then(function(){$("pst").textContent="Plan cleared.";msg("✓ Plan cleared.")}).catch(err)})};
 /* ---- app lock ---- */
 var LK=null,LSKIP=0,LTRY=0;try{LK=JSON.parse(localStorage.getItem("pm_lock")||"null")}catch(e){}
 function hashPin(p,salt){
@@ -747,11 +761,12 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 function pinPrompt(t,m,cb){var i=$("di");ask({t:t,m:m,input:1,max:6,ok:"Continue"},function(v){i.type="text";i.removeAttribute("inputmode");cb(v===null?null:String(v).trim())});i.type="password";i.setAttribute("inputmode","numeric")}
 function pinCheck(v,cb){if(!LK)return cb(true);hashPin(v,LK.s).then(function(h){cb(h===LK.h)})}
 function newPin(){
+  var had=!!LK;
   pinPrompt("Choose a PIN","4 to 6 digits. You will need it each time you open PipsMind.",function(a){
     if(a===null)return;if(!/^\d{4,6}$/.test(a)){msg("The PIN must be 4 to 6 digits.");return}
     pinPrompt("Confirm your PIN","Type the same PIN again.",function(b){
       if(b===null)return;if(a!==b){msg("The PINs did not match. Nothing changed.");return}
-      var salt=Math.random().toString(36).slice(2);hashPin(a,salt).then(function(h){LK={u:uid,s:salt,h:h,l:a.length};lkSave();msg("App lock is on.")});
+      var salt=Math.random().toString(36).slice(2);hashPin(a,salt).then(function(h){LK={u:uid,s:salt,h:h,l:a.length};lkSave();msg(had?"✓ PIN changed. Use your new PIN from now on.":"✓ App lock is on. Your PIN is saved on this device.")});
     });
   });
 }
@@ -761,7 +776,7 @@ $("lkset").onclick=function(){
   pinPrompt("Enter your current PIN","Needed to change the PIN.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok)newPin();else msg("Wrong PIN.")})});
 };
 $("lkoff").onclick=function(){
-  pinPrompt("Turn off app lock","Enter your current PIN to turn it off.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok){LK=null;lkSave();msg("App lock is off.")}else msg("Wrong PIN.")})});
+  pinPrompt("Turn off app lock","Enter your current PIN to turn it off.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok){LK=null;lkSave();msg("✓ App lock turned off.")}else msg("Wrong PIN.")})});
 };
 lkUI();if(LK&&!VIEWER)lockShow();
 var NAVS=[(location.hash.slice(1)||"dashboard")];
@@ -777,7 +792,7 @@ function pinAsk(t,m,ok,cb){
   });
   i.setAttribute("inputmode","numeric");i.placeholder="Type the PIN";
 }
-var DTRY=0,DUNTIL=0;
+var DTRY=0,DUNTIL=0,DELMODE=false;
 function accNote(t){msg(t);["ast","ast2","dst"].forEach(function(k){var e=$(k);if(e)e.textContent=t})}
 // Asks for the PIN that locks the app. Nothing is deleted unless it is right.
 function lockPin(t,m,ok,cb){
@@ -815,8 +830,21 @@ function delMe(){
   var goo=u.providerData.some(function(p){return p.providerId==="google.com"}),uidn=uid,toks=[];
   lockPin("Delete your PipsMind account?","Your login, every trading account, all trades, screenshots and share links will be permanently deleted. This cannot be undone.","Continue",function(){
     function fin(){
+      DELMODE=true;
+      var st=$("dst"),n=0;
+      function stp(t){n++;st.textContent="Step "+n+" of 3: "+t+"…"}
+      function stop(e){
+        if(n<3)DELMODE=false;var c=e&&e.code?e.code:"",m=e&&e.message?e.message:String(e);
+        st.textContent=n===3?"Your data was deleted, but your login could not be removed ("+(c||m)+"). Tap Delete my account again to finish."
+                            :"Stopped at step "+n+" of 3 ("+(c||m)+"). Nothing was deleted.";
+      }
       Object.keys(SHARES||{}).forEach(function(a){var m=SHARES[a];if(m&&typeof m==="object")Object.keys(m).forEach(function(k){toks.push(k)})});
-      Promise.all(toks.map(function(k){return remove(ref(db,"public/"+k)).catch(function(){})})).then(function(){return remove(ref(db,"users/"+uidn))}).then(function(){return deleteUser(u)}).then(function(){$("dst").textContent="";setTimeout(function(){$("aerr").textContent="Your account was deleted."},400)}).catch(function(e){$("dst").textContent="Error: "+(e&&e.message?e.message:e)})
+      stp("Turning off share links");
+      Promise.all(toks.map(function(k){return remove(ref(db,"public/"+k)).catch(function(){})}))
+        .then(function(){stp("Deleting your journal data");return remove(ref(db,"users/"+uidn))})
+        .then(function(){stp("Deleting your login");return deleteUser(u)})
+        .then(function(){$("dst").textContent="";$("dlg").classList.remove("on");setTimeout(function(){$("aerr").textContent="Your account was deleted.";toast("✓ Your account was deleted.")},400)})
+        .catch(stop);
     }
     if(goo){
       $("dst").textContent="Confirm with Google…";
@@ -850,7 +878,7 @@ $("arn").onclick=function(){
   var n=$("aname").value.trim().slice(0,21);
   if(!n){$("ast").textContent="Type a name first.";return}
   if(!uid){$("ast").textContent="Sign in first.";return}
-  set(ref(db,"users/"+uid+"/accountList/"+ACC+"/name"),n).then(function(){$("ast").textContent="✓ Renamed."}).catch(err);
+  set(ref(db,"users/"+uid+"/accountList/"+ACC+"/name"),n).then(function(){$("ast").textContent="✓ Renamed.";msg("✓ Account renamed.")}).catch(err);
 };
 var LINK_MS=2*60*60*1000,CLN={};
 function srv(){return Date.now()+SO}
@@ -898,6 +926,7 @@ function createLink(){
      .then(function(r){res=r;return set(ref(db,pb+"/expires"),exp)})
      .then(function(){return set(ref(db,"users/"+uid+"/shares/"+acc+"/"+tok),{at:srv(),expires:exp,label:label})})
      .then(function(){
+       msg("✓ New share link created (valid "+durTxt+").");
        if(!res||!res.total)st.textContent=(wantShots?"✓ New link created. It works for "+durTxt+".":"✓ New link created without screenshots. It works for "+durTxt+".");
        else if(!res.fail)st.textContent="✓ New link created. All "+res.total+" screenshot"+(res.total===1?"":"s")+" are shared in HD. It works for "+durTxt+".";
        else st.textContent="✓ Link created, but "+res.fail+" of "+res.total+" screenshots could not be copied in HD and will show in standard quality."+(res.perm?" Firebase blocked the copy: allow writing public/$token/shots in your database rules.":"")+" It works for "+durTxt+"."})
@@ -920,11 +949,11 @@ async function copyShots(bs,pb,trs,st){
   return{total:jobs.length,fail:fail,perm:perm};
 }
 function stopLink(tok){
-  remove(ref(db,"public/"+tok)).then(function(){return remove(ref(db,"users/"+uid+"/shares/"+ACC+"/"+tok))}).then(function(){$("shst").textContent="Link turned off. It no longer works."}).catch(err);
+  remove(ref(db,"public/"+tok)).then(function(){return remove(ref(db,"users/"+uid+"/shares/"+ACC+"/"+tok))}).then(function(){$("shst").textContent="Link turned off. It no longer works.";msg("✓ Share link turned off.")}).catch(err);
 }
 function copyLink(tok){
   var u=shareUrl(tok);
-  function ok(){$("shst").textContent="✓ Link copied."}
+  function ok(){$("shst").textContent="✓ Link copied.";msg("✓ Link copied.")}
   function fb(){var i=document.querySelector('[data-shu="'+tok+'"]');if(i){i.focus();i.select()}try{document.execCommand("copy");ok()}catch(e){$("shst").textContent="Press and hold the link to copy it."}}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok).catch(fb);else fb();
 }
@@ -1197,7 +1226,7 @@ $("res").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.res
 $("chk").onchange=function(e){var i=e.target;if(i.dataset.i==null||!D.rl[+i.dataset.i])return;D.rl[+i.dataset.i].y=i.checked;ckSync()};
 $("rr").oninput=$("risk").oninput=preview;
 $("date").onchange=$("date").oninput=tno;
-$("start").onchange=function(){if(uid)set(ref(db,base()+"/settings/start"),num(this.value)).catch(err)};
+$("start").onchange=function(){if(uid)set(ref(db,base()+"/settings/start"),num(this.value)).then(function(){msg("✓ Starting balance saved.")}).catch(err)};
 document.querySelectorAll(".slot input").forEach(function(i){
   i.onchange=function(){take(i.dataset.s,i.files[0]);i.value=""};
   i.parentNode.addEventListener("click",function(){act=i.dataset.s;$("s-before").classList.toggle("act",act==="before");$("s-after").classList.toggle("act",act==="after")});
@@ -1215,7 +1244,7 @@ $("ssave").onclick=function(){
   if(!uid){$("sst").textContent="Sign in first.";return}
   var sv=$("sstart").value;
   $("sst").textContent="Saving…";
-  set(ref(db,base()+"/settings/rules"),rules).then(function(){return sv===""?null:set(ref(db,base()+"/settings/start"),num(sv))}).then(function(){sT=false;$("sst").textContent="✓ Saved. Your checklist now uses these rules."}).catch(function(e){$("sst").textContent="Error: "+(e&&e.message?e.message:e)});
+  set(ref(db,base()+"/settings/rules"),rules).then(function(){return sv===""?null:set(ref(db,base()+"/settings/start"),num(sv))}).then(function(){sT=false;$("sst").textContent="✓ Saved. Your checklist now uses these rules.";msg("✓ Settings saved.")}).catch(function(e){$("sst").textContent="Error: "+(e&&e.message?e.message:e)});
 };
 $("clr").onclick=reset;
 function leave(){reset();go(PV&&PV!=="new"?PV:"journal")}
@@ -1248,10 +1277,10 @@ function jclick(e){
   var oj=e.target.closest("[data-oj]");if(oj){JF="all";JD=oj.dataset.oj;render();go("journal");return}
   var ja=e.target.closest("[data-jall]");if(ja){JD=null;render();return}
   var el=e.target.closest("[data-id]");if(!el)return;var id=el.dataset.id;
-  if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,base()+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).catch(err);inp.value="";return}
-  if(e.target.dataset.cdel){remove(ref(db,base()+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).catch(err);return}
+  if(e.target.dataset.cadd){var inp=el.querySelector(".cin"),tx=inp.value.trim();if(!tx||!uid)return;set(ref(db,base()+"/trades/"+id+"/comments/"+rid()),{text:tx.slice(0,500),at:Date.now()}).then(function(){msg("✓ Comment added.")}).catch(err);inp.value="";return}
+  if(e.target.dataset.cdel){remove(ref(db,base()+"/trades/"+id+"/comments/"+e.target.dataset.cdel)).then(function(){msg("✓ Comment deleted.")}).catch(err);return}
   if(e.target.dataset.z){openShot(id,e.target.dataset.n,e.target.src);return}
-  if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)Promise.all([remove(ref(db,base()+"/trades/"+id)),remove(ref(db,base()+"/shots/"+id))]).catch(err)});return}
+  if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)Promise.all([remove(ref(db,base()+"/trades/"+id)),remove(ref(db,base()+"/shots/"+id))]).then(function(){msg("✓ Trade deleted.")}).catch(err)});return}
   if(e.target.dataset.e){
     var t=S.trades.filter(function(x){return x.id===id})[0];edit=id;D={res:t.res,rules:t.rules,rl:mergeRl(rlOf(t)||RULES.map(function(r){return{t:r,y:!!t.rules}})),before:t.before||null,after:t.after||null};
     $("date").value=t.date;$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("concl").value=t.concl||"";$("setup").value=t.setup||"";$("pair").value=t.pair||"XAUUSD";
@@ -1494,7 +1523,7 @@ function kSave(){
 }
 function kClear(){
   ask({t:"Clear saved consistency settings?",m:"The rule, total profit and best day record go back to your journal data.",ok:"Clear",danger:true},function(v){
-    if(!v||!uid)return;remove(ref(db,base()+"/settings/consistency")).catch(err);S.cons=null;kT=false;kFill();calcCons();
+    if(!v||!uid)return;remove(ref(db,base()+"/settings/consistency")).then(function(){msg("✓ Consistency settings reset.")}).catch(err);S.cons=null;kT=false;kFill();calcCons();
   });
 }
 function calcCons(){
@@ -1564,7 +1593,7 @@ document.addEventListener("click",function(e){
 });
 try{if(window.AndroidApp){var gu=document.getElementById("ggu");if(gu){gu.style.display="none";if(gu.nextElementSibling)gu.nextElementSibling.style.display="none"}}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
-try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();AndroidApp.refresh()})}}}catch(e){}
+try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{msg("Refreshing\u2026")}catch(_){}try{drawer(false)}catch(_){}AndroidApp.refresh()})}}}catch(e){}
 /* silent auto-update: fetch the newest page in the background and reload when it changed */
 (function(){
   if(/[?&]view=/.test(location.search))return;
@@ -1682,13 +1711,13 @@ else{
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     document.documentElement.classList.remove("pmin");
-    if(!u){lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
+    if(!u){DELMODE=false;lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
     uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
     unSh=onValue(ref(db,"users/"+uid+"/shares"),function(sn){SHARES=sn.val()||{};renderShare();cleanShares()},err);
     renderAcc();sub();
-    unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked&&!GPEND){asked=true;askName()}},err);
+    unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked&&!GPEND&&!DELMODE){asked=true;askName()}},err);
   });
 }
 </script>
