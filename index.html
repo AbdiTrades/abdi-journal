@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>PIPS MIND | Professional Trading Journal</title>
-	<meta name="description" content="PIPS MIND is a professional trading journal designed to help traders track performance, analyze trades, manage risk, and improve trading discipline.">
- <?xml version="1.0"?>
-	<meta name="msvalidate.01" content="4CD48B2A6D46002AE073FEC206A1E034" />
-</users>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://trading-journal-d2c59-default-rtdb.firebaseio.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
 <script>try{if(localStorage.getItem("pm_in")==="1"&&!/[?&]view=/.test(location.search)){document.documentElement.className+=" pmin";setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}}catch(e){}</script>
@@ -32,6 +27,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .c small{color:var(--mute);display:block;font-size:11px}.c b{font:700 21px Georgia,serif}
 .c.k{border:2px solid var(--gold)}
+.rc{margin-bottom:12px}.rc .rh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.rc .rh h2{margin:0}
+.rc .rn{display:flex;align-items:center;gap:6px}.rc .rn b{min-width:130px;text-align:center;font:700 14px Georgia,serif}.rc .rn button{min-width:30px;height:30px;padding:0 8px;border-radius:8px}
+.rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:10px}.rsum div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.rsum small{display:block;color:var(--mute);font-size:11px}.rsum b{font:700 16px Georgia,serif}
+.rwk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.rw{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}.rw.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.rw .wt{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.rw .wt b{font-size:13px}.rw .wt span{font-size:11px;color:var(--mute)}
+.rw .pl{font:700 20px Georgia,serif;margin:4px 0 6px}
+.rbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:8px}.rbar i{display:block;height:100%}
+.rst{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;color:var(--mute)}.rst b{color:var(--ink);float:right}
+.rw .rbw{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--mute)}.rw .rbw b{color:var(--ink)}
+.rw.em{opacity:.65}.rw .rno{font-size:12px;color:var(--mute);margin-top:6px}
 .pos{color:var(--win)}.neg{color:var(--loss)}
 .row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:12px}
 @media(max-width:760px){.row{grid-template-columns:1fr}}
@@ -336,6 +342,7 @@ body.expired .view{display:none!important}
 <div class="wrap">
 <div id="msg"></div>
 <section id="v-dashboard" class="view"><div class="cards" id="cards"></div>
+<div class="p rc" id="recap"></div>
 <div class="row">
  <div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div>
  <div class="p"><h2>Account balance by day</h2><div id="eq"></div></div>
@@ -865,6 +872,39 @@ function drawEq(c){
     '<path d="'+area+'" fill="url(#eg)"/><polyline fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" points="'+line+'"/>'+dots+
     '<text x="'+lx+'" y="'+(ly-10)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">'+money(last.v)+'</text></svg>';
 }
+var RM=(function(){var d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
+function renderRecap(c){
+  var el=$("recap");if(!el)return;
+  var y=RM.y,m=RM.m,dim=new Date(y,m+1,0).getDate(),mn=new Date(y,m,1).toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  var pad=function(x){return (x<10?"0":"")+x},pre=y+"-"+pad(m+1)+"-";
+  var td=new Date(),isNow=td.getFullYear()===y&&td.getMonth()===m,tday=isNow?td.getDate():0;
+  var ranges=[[1,7],[8,14],[15,21],[22,dim]];
+  var all=S.trades.filter(function(t){return t.date&&t.date.indexOf(pre)===0});
+  function stat(a,b){
+    var ts=all.filter(function(t){var d=+t.date.slice(8,10);return d>=a&&d<=b}),cs=ts.filter(function(t){return t.res!=="O"});
+    var w=cs.filter(function(t){return t.res==="P"}).length,l=cs.length-w,net=cs.reduce(function(s,t){return s+amt(t)},0);
+    var rr=cs.length?cs.reduce(function(s,t){return s+num(t.rr)},0)/cs.length:0;
+    var ad=cs.length?cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/cs.length:0;
+    var best=null,worst=null;cs.forEach(function(t){var v=amt(t);if(!best||v>amt(best))best=t;if(!worst||v<amt(worst))worst=t});
+    return{ts:ts,n:cs.length,open:ts.length-cs.length,w:w,l:l,net:net,rr:rr,ad:ad,best:best,worst:worst}
+  }
+  var wk=ranges.map(function(r){return stat(r[0],r[1])}),mo=stat(1,dim);
+  var bw=-1;wk.forEach(function(x,i){if(x.n&&(bw<0||x.net>wk[bw].net))bw=i});
+  var h='<div class="rh"><h2>Weekly recap</h2><div class="rn"><button class="btn gh sm" data-rm="-1" aria-label="Previous month">‹</button><b>'+esc(mn)+'</b><button class="btn gh sm" data-rm="1" aria-label="Next month">›</button>'+(isNow?'':'<button class="btn gh sm" data-rm="0">Today</button>')+'</div></div>';
+  h+='<div class="rsum"><div><small>Month P/L</small><b class="'+cl(mo.net)+'">'+sg(mo.net)+'</b></div><div><small>Trades</small><b>'+mo.n+'</b></div><div><small>Wins / Losses</small><b><span class="pos">'+mo.w+'</span> / <span class="neg">'+mo.l+'</span></b></div><div><small>Win rate</small><b>'+(mo.n?Math.round(mo.w/mo.n*100):0)+'%</b></div><div><small>Avg RR</small><b>'+mo.rr.toFixed(2)+'</b></div><div><small>Best week</small><b>'+(bw>=0?'Week '+(bw+1):'—')+'</b></div></div>';
+  h+='<div class="rwk">'+wk.map(function(x,i){
+    var a=ranges[i][0],b=ranges[i][1],lab=new Date(y,m,a).toLocaleDateString(undefined,{month:"short",day:"numeric"})+" – "+new Date(y,m,b).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    var cur=tday>=a&&tday<=b,wr=x.n?Math.round(x.w/x.n*100):0;
+    var o='<div class="rw'+(cur?' cur':'')+(x.n?'':' em')+'"><div class="wt"><b>Week '+(i+1)+(cur?' · now':'')+'</b><span>'+esc(lab)+'</span></div>';
+    if(!x.n&&!x.open)return o+'<div class="pl" style="color:var(--mute)">—</div><div class="rno">No trades this week</div></div>';
+    o+='<div class="pl '+cl(x.net)+'">'+sg(x.net)+'</div><div class="rbar">'+(x.n?'<i style="width:'+wr+'%;background:var(--win)"></i><i style="width:'+(100-wr)+'%;background:var(--loss)"></i>':'')+'</div>';
+    o+='<div class="rst"><span>Trades<b>'+x.n+'</b></span><span>Win rate<b>'+wr+'%</b></span><span>Wins<b class="pos">'+x.w+'</b></span><span>Losses<b class="neg">'+x.l+'</b></span><span>Avg RR<b>'+x.rr.toFixed(2)+'</b></span><span>Rules<b>'+Math.round(x.ad*100)+'%</b></span></div>';
+    if(x.best&&x.worst)o+='<div class="rbw">Best <b class="pos">'+sg(amt(x.best))+'</b> · Worst <b class="'+(amt(x.worst)<0?'neg':'')+'">'+sg(amt(x.worst))+'</b>'+(x.open?' · '+x.open+' open':'')+'</div>';
+    else if(x.open)o+='<div class="rbw">'+x.open+' open trade'+(x.open>1?'s':'')+'</div>';
+    return o+'</div>'}).join("")+'</div>';
+  el.innerHTML=h;
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rm]");if(!b)return;var v=+b.dataset.rm,d=new Date();if(v===0){RM={y:d.getFullYear(),m:d.getMonth()}}else{var n=new Date(RM.y,RM.m+v,1);RM={y:n.getFullYear(),m:n.getMonth()}}renderRecap()});
 function render(){
   var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.length-w,n=c.cs.length;
   var net=c.bal-num(S.start),open=S.trades.length-n;
@@ -886,7 +926,7 @@ function render(){
   var keep={};[].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(i.value)keep[i.dataset.ci]=i.value});
   $("journal").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
-  renderCal(c);renderMet(c);
+  renderRecap(c);renderCal(c);renderMet(c);
   if(!balT&&$("cbal")){$("cbal").value=c.bal.toFixed(2);syncMon();calcAll()}
   if($("ktot")){kBump();if(!kT)kFill();calcCons()}
 }
