@@ -326,7 +326,7 @@ body.expired .view{display:none!important}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
@@ -1289,6 +1289,30 @@ document.addEventListener("click",function(e){
 });
 try{if(window.AndroidApp){var gu=document.getElementById("ggu");if(gu){gu.style.display="none";if(gu.nextElementSibling)gu.nextElementSibling.style.display="none"}}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
+try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();AndroidApp.refresh()})}}}catch(e){}
+/* silent auto-update: fetch the newest page in the background and reload when it changed */
+(function(){
+  if(/[?&]view=/.test(location.search))return;
+  var cur=null,pend=false,busy=false;
+  function hash(t){var h=5381,i=t.length;while(i)h=(h*33)^t.charCodeAt(--i);return (h>>>0)+":"+t.length}
+  function typing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)}
+  function shown(id){var e=document.getElementById(id);return e&&getComputedStyle(e).display!=="none"}
+  function safe(){return !typing()&&location.hash!=="#new"&&!(typeof D!=="undefined"&&D&&(D.before||D.after))&&!shown("dlg")&&!shown("lb")}
+  function apply(){if(pend&&safe()){pend=false;location.reload()}}
+  function check(){
+    if(busy||!navigator.onLine)return;busy=true;
+    fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null}).then(function(t){
+      busy=false;if(!t)return;var h=hash(t);
+      if(cur===null){cur=h;return}
+      if(h!==cur){pend=true;apply()}
+    }).catch(function(){busy=false});
+  }
+  check();
+  setInterval(function(){check();apply()},180000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){check();setTimeout(apply,1500)}});
+  window.addEventListener("online",check);
+  setInterval(apply,15000);
+})();
 var landOn=true;
 function showLand(on){var lm=$("lmenu");if(lm&&!on){lm.hidden=true;var lb=$("lmb");if(lb){lb.textContent="☰";lb.setAttribute("aria-expanded","false")}}$("land").style.display=on?"block":"none";if(on)$("land").scrollTop=0}
 document.addEventListener("click",function(e){
