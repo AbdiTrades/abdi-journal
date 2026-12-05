@@ -43,6 +43,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 .al{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:var(--card)}.al b{flex:1;min-width:120px}.al .tg{font-size:11px;background:var(--winbg);color:var(--win);border-radius:20px;padding:2px 8px}
 #dm{white-space:pre-line}.dz{border-color:var(--loss)!important}.dz h2{color:var(--loss)}.btn.dg{background:var(--loss);color:#fff;border:0}
 .pl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.pc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}.pc.me{border:2px solid var(--gold)}.pc h3{margin:0 0 2px;font:700 18px Georgia,serif}.pc .pr{font:700 24px Georgia,serif;margin:6px 0}.pc ul{padding-left:18px;margin:8px 0;font-size:13px;line-height:1.7}.pc .bg2{display:inline-block;font-size:11px;background:var(--gold);color:#14213d;border-radius:20px;padding:2px 9px;font-weight:700}
+a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:150;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
+#lock h2{font:700 24px Georgia,serif;margin:10px 0 4px;color:#fff}#lock p{color:#c9d3e3;margin:0 0 16px;font-size:14px}#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#14213d;margin:0 auto 10px}#lock .le{color:#ff8f87;min-height:18px;font-size:13px;margin-bottom:8px}#lock a{color:#e0b84a;font-size:13px;cursor:pointer;margin-top:14px;display:inline-block;text-decoration:underline}#lock .btn{min-width:160px}
+.pcd .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pcd .ph h2{margin:0}
+.pch{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.pch div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}.pch small{display:block;color:var(--mute);font-size:11px}.pch b{font:700 16px Georgia,serif}.pch .ok{border-color:var(--win);background:var(--winbg)}.pch .bad{border-color:var(--loss);background:var(--lossbg)}
+.pnote{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-line}.pwarn{margin-top:8px;font-weight:700;font-size:13px}
 .pos{color:var(--win)}.neg{color:var(--loss)}
 .row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:12px}
 @media(max-width:760px){.row{grid-template-columns:1fr}}
@@ -342,11 +347,12 @@ body.expired .view{display:none!important}
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">💎&nbsp; Plan</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
 <section id="v-dashboard" class="view"><div class="cards" id="cards"></div>
+<div class="p pcd" id="plancard" style="margin-bottom:12px"></div>
 <div class="p rc" id="recap"></div>
 <div class="row">
  <div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div>
@@ -387,11 +393,17 @@ body.expired .view{display:none!important}
 <section id="v-accounts" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Accounts</h2>
  <div class="p"><h2>Trading accounts</h2><p class="hint">Add, switch or remove the trading accounts in your journal. Removing an account deletes its trades and settings for good, and asks for a confirmation PIN first.</p><div id="alist"></div><button class="btn" id="aadd2">＋ Add trading account</button><div class="nc" id="ast2" style="margin-top:8px;min-height:16px"></div></div>
  <div class="p dz" style="margin-top:14px"><h2>Delete my PipsMind account</h2><p class="hint">This permanently deletes your login (<b id="dme"></b>), every trading account, trade, screenshot and share link. It cannot be undone. You will confirm with a PIN and re-enter your sign-in.</p><button class="btn dg" id="ddel">Delete my account</button><div class="nc" id="dst" style="margin-top:8px;min-height:16px"></div></div>
-</section><section id="v-plan" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Plan</h2>
- <div class="p" style="margin-bottom:14px"><small style="color:var(--mute)">Your current plan</small><div style="font:700 22px Georgia,serif">Free <span class="bg2" style="font-size:11px;vertical-align:middle;background:var(--gold);color:#14213d;border-radius:20px;padding:2px 9px">Active</span></div><p class="hint" style="margin:6px 0 0">Signed in as <b id="pme"></b>. No payment is needed. Nothing here is billed.</p></div>
- <div class="pl2"><div class="pc me"><h3>Free</h3><span class="bg2">Your plan</span><div class="pr">$0</div><ul><li>Unlimited trades and journal</li><li>HD screenshots</li><li>Multiple trading accounts</li><li>Calendar, metrics and weekly recap</li><li>View-only share links</li><li>Android app</li></ul></div>
- <div class="pc"><h3>Pro</h3><span class="bg2" style="background:var(--line);color:var(--ink)">Coming soon</span><div class="pr">—</div><ul><li>Everything in Free</li><li>Priority support</li><li>Early access to new tools</li></ul><a class="btn gh sm" href="mailto:info@pipsmind.com?subject=PipsMind%20Pro%20interest" style="text-decoration:none;display:inline-block">Tell me when it’s ready</a></div></div>
- <p class="hint" style="margin-top:12px">Questions about your plan? Email <a href="mailto:info@pipsmind.com">info@pipsmind.com</a>.</p>
+</section><section id="v-plan" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">My trading plan</h2>
+ <div class="p"><p class="hint">Write the plan you promised yourself. It is shown on your Dashboard with today’s progress, so you remember it before every trade. Each trading account keeps its own plan.</p>
+  <div class="g"><div><label for="pgoal">Daily profit target ($)</label><input type="number" step="0.01" id="pgoal" placeholder="e.g. 200"></div>
+  <div><label for="ploss">Max daily loss ($)</label><input type="number" step="0.01" id="ploss" placeholder="e.g. 100"></div>
+  <div><label for="ptr">Max trades per day</label><input type="number" step="1" id="ptr" placeholder="e.g. 3"></div>
+  <div><label for="prisk">Risk per trade (%)</label><input type="number" step="0.01" id="prisk" placeholder="e.g. 1"></div></div>
+  <div style="margin:10px 0"><label for="ppairs">Pairs / sessions I trade</label><input id="ppairs" maxlength="80" placeholder="e.g. XAUUSD · London + New York"></div>
+  <div style="margin-bottom:10px"><label for="pnote">My reminder to self</label><textarea id="pnote" rows="4" maxlength="300" placeholder="e.g. Wait for confirmation. No revenge trades. Stop after the target."></textarea></div>
+  <button class="btn" id="psave">Save plan</button> <button class="btn gh" id="pclr">Clear plan</button>
+  <div class="nc" id="pst" style="margin-top:8px;min-height:16px"></div></div>
+ <p class="hint" style="margin-top:12px">Your subscription: <b>Free</b>, no payment needed. Questions? <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p>
 </section><section id="v-settings" class="view"><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
  <div class="p"><div style="margin-bottom:10px;max-width:260px"><label for="sstart">Starting balance ($)</label><input type="number" step="0.01" id="sstart"></div>
   <div style="margin-bottom:10px"><label for="srules">Trading rules (one per line)</label><textarea id="srules" rows="7"></textarea></div>
@@ -403,6 +415,10 @@ body.expired .view{display:none!important}
   <div style="margin-bottom:10px;max-width:300px"><label for="aname">Current account name</label><input id="aname" maxlength="21"></div>
   <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
   <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
+ <div class="p" style="margin-top:14px"><h2>App lock (PIN)</h2>
+  <p class="hint">Ask for a 4-6 digit PIN every time you open PipsMind or come back to it after leaving. Stored only on this device.</p>
+  <div class="nc" id="lkst" style="margin-bottom:8px"></div>
+  <button class="btn" id="lkset">Set PIN</button> <button class="btn gh" id="lkoff" style="display:none">Turn off</button></div>
  <div class="p" id="shbox" style="margin-top:14px"><h2>Share my journal (view only)</h2>
   <p class="hint">Create a link for <b id="shacc"></b> that shows only the Dashboard and the Journal, as they are when you create the link. People with the link can look, but cannot add, edit, delete or comment, and they do not see your comments. <b>Each link stops working after the time you choose (15 minutes to 2 hours)</b>, so create a new link each time you want to share. Untick <b>Include screenshots</b> to share only the trade details, so there is nothing to capture. Screenshots are visible to anyone who has the link, so only send it to people you trust.</p>
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 12px">
@@ -540,6 +556,7 @@ body.expired .view{display:none!important}
 </div><div class="fld"><label for="p2">Confirm password</label><div class="pwr"><input id="p2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div></div><label class="agree" for="tc"><input type="checkbox" id="tc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label><div id="rcbox" style="margin:12px 0;min-height:0"></div><button class="btn" id="su">Create account</button><button class="btn gh" id="ggu" type="button" style="width:100%;margin:10px 0 0">Continue with Google</button><div class="hint" style="margin:6px 0 0;text-align:center">To use Google, choose your username above first.</div>
 <button class="btn gh" id="go-in" style="width:100%;margin:10px 0 0">Already have an account? Sign in</button></div>
 <p style="font-size:12px;margin:10px 0 6px;text-align:center"><a href="#" id="gohome">← What is PipsMind?</a></p><p style="font-size:12px;color:var(--mute);margin-bottom:0">By <b>Abdi Trades</b> · <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p></div></div>
+<div id="lock"><div style="font-size:40px">🔒</div><h2>PipsMind is locked</h2><p>Enter your PIN to continue.</p><input id="lpin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••"><div class="le" id="lerr"></div><button class="btn" id="lgo">Unlock</button><a id="lout">Forgot PIN? Sign out</a></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
 <div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div></div>
@@ -572,7 +589,7 @@ function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
 function showName(){$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function ask(o,cb){
-  $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";
+  $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;
   $("dy").textContent=o.ok||"OK";$("dy").style.background=o.danger?"var(--loss)":"";$("dlg").classList.add("on");if(o.input)i.focus();
   function done(v){$("dlg").classList.remove("on");$("dy").onclick=$("dn").onclick=null;cb(v)}
   $("dn").onclick=function(){done(null)};$("dy").onclick=function(){done(o.input?i.value:true)};
@@ -594,13 +611,15 @@ function renderAcc(){
   $("adel").style.display=ACC==="main"?"none":"";
   renderAccList();
 }
-function unsub(){[unT,unS,unC,unR].forEach(function(f){if(f)f()});unT=unS=unC=unR=null}
+var PLAN=null,unPl=null;
+function unsub(){[unT,unS,unC,unR,unPl].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=null}
 function sub(){
   unsub();TLOAD=false;
   unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render()},err);
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
+  PLAN=null;unPl=onValue(ref(db,base()+"/settings/plan"),function(sn){PLAN=sn.val()||null;fillPlan();if(lastC)renderPlanCard(lastC)},err);
 }
 function switchAcc(id,quiet){
   ACC=id;try{localStorage.setItem("xj_acc_"+uid,id)}catch(e){}
@@ -623,6 +642,76 @@ function addAcc(){
     set(ref(db,"users/"+uid+"/accountList/"+id),{name:n,at:Date.now()}).then(function(){switchAcc(id,true);go("settings");msg("Account “"+n+"” created. Set its starting balance and rules in Settings.")}).catch(err);
   });
 }
+function fillPlan(){
+  var P=PLAN||{};[["pgoal","goal"],["ploss","loss"],["ptr","trades"],["prisk","risk"],["ppairs","pairs"],["pnote","note"]].forEach(function(x){var e=$(x[0]);if(e&&document.activeElement!==e)e.value=P[x[1]]==null?"":P[x[1]]});
+}
+function renderPlanCard(c){
+  var el=$("plancard");if(!el)return;
+  var P=PLAN;
+  if(!P||!(P.goal||P.loss||P.trades||P.risk||P.pairs||P.note)){el.innerHTML='<div class="ph"><h2>My trading plan</h2><a class="btn sm" href="#plan">Set my plan</a></div><p class="hint" style="margin:0">Write your daily target, loss limit and a reminder to yourself. It stays here so you remember it before every trade.</p>';return}
+  var d=new Date(),k=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),di=c.map[k],pl=di?di.pl:0,nt=S.trades.filter(function(t){return t.date===k}).length;
+  var goal=num(P.goal),ml=num(P.loss),mt=num(P.trades),hit=goal>0&&pl>=goal,lim=ml>0&&pl<=-ml,over=mt>0&&nt>=mt;
+  var ch=function(l,v,cls){return '<div class="'+(cls||"")+'"><small>'+l+'</small><b>'+v+'</b></div>'};
+  var h='<div class="ph"><h2>My trading plan</h2><a class="btn gh sm" href="#plan">Edit</a></div><div class="pch">';
+  if(goal)h+=ch("Daily target",money(goal),hit?"ok":"");
+  if(ml)h+=ch("Max daily loss",money(ml),lim?"bad":"");
+  if(mt)h+=ch("Trades today",nt+" / "+mt,over?"bad":"");
+  if(num(P.risk))h+=ch("Risk per trade",num(P.risk)+"%");
+  h+=ch("Today P/L",sg(pl),pl>0?"ok":pl<0?"bad":"");
+  h+='</div>';
+  if(P.pairs)h+='<p class="hint" style="margin:8px 0 0">Trading: <b>'+esc(P.pairs)+'</b></p>';
+  if(lim)h+='<div class="pwarn neg">Daily loss limit reached. Stop trading for today.</div>';
+  else if(hit)h+='<div class="pwarn pos">Daily target reached. Protect your profit and stop.</div>';
+  else if(over)h+='<div class="pwarn neg">You have used all your trades for today.</div>';
+  if(P.note)h+='<div class="pnote">'+esc(P.note)+'</div>';
+  el.innerHTML=h;
+}
+$("psave").onclick=function(){
+  if(!uid)return;
+  var o={goal:num($("pgoal").value)||null,loss:num($("ploss").value)||null,trades:num($("ptr").value)||null,risk:num($("prisk").value)||null,pairs:$("ppairs").value.trim().slice(0,80)||null,note:$("pnote").value.trim().slice(0,300)||null};
+  set(ref(db,base()+"/settings/plan"),o).then(function(){$("pst").textContent="✓ Plan saved. It now shows on your Dashboard."}).catch(err);
+};
+$("pclr").onclick=function(){if(!uid)return;ask({t:"Clear your plan?",m:"Your plan will be removed from the Dashboard.",ok:"Clear",danger:true},function(v){if(v)remove(ref(db,base()+"/settings/plan")).then(function(){$("pst").textContent="Plan cleared."}).catch(err)})};
+/* ---- app lock ---- */
+var LK=null,LSKIP=0,LTRY=0;try{LK=JSON.parse(localStorage.getItem("pm_lock")||"null")}catch(e){}
+function hashPin(p,salt){
+  try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+p)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve("p"+btoa(salt+":"+p))}
+}
+function lkSave(){try{if(LK)localStorage.setItem("pm_lock",JSON.stringify(LK));else localStorage.removeItem("pm_lock")}catch(e){}lkUI()}
+function lockClear(){LK=null;lkSave();$("lock").classList.remove("on")}
+function lkUI(){var on=!!LK;if(!$("lkst"))return;$("lkst").textContent=on?"✓ App lock is ON.":"App lock is off.";$("lkset").textContent=on?"Change PIN":"Set PIN";$("lkoff").style.display=on?"":"none"}
+function lockShow(){if(!LK||VIEWER)return;LTRY=0;$("lerr").textContent="";$("lpin").value="";$("lock").classList.add("on");setTimeout(function(){try{$("lpin").focus()}catch(e){}},50)}
+function tryUnlock(){
+  var v=$("lpin").value;if(!LK||!v)return;
+  hashPin(v,LK.s).then(function(h){
+    if(h===LK.h){$("lock").classList.remove("on");$("lpin").value="";$("lerr").textContent="";LTRY=0}
+    else{LTRY++;$("lpin").value="";$("lerr").textContent=LTRY>=5?"Too many wrong tries. Signing you out…":"Wrong PIN. "+(5-LTRY)+" tries left.";if(LTRY>=5)setTimeout(function(){signOut(auth)},900)}
+  });
+}
+$("lgo").onclick=tryUnlock;$("lpin").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
+$("lout").onclick=function(){signOut(auth)};
+document.addEventListener("visibilitychange",function(){if(document.hidden&&Date.now()>LSKIP)lockShow()});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("input[type=file],.slot,[data-pick]"))LSKIP=Date.now()+90000});
+function pinPrompt(t,m,cb){var i=$("di");ask({t:t,m:m,input:1,max:6,ok:"Continue"},function(v){i.type="text";i.removeAttribute("inputmode");cb(v===null?null:String(v).trim())});i.type="password";i.setAttribute("inputmode","numeric")}
+function pinCheck(v,cb){if(!LK)return cb(true);hashPin(v,LK.s).then(function(h){cb(h===LK.h)})}
+function newPin(){
+  pinPrompt("Choose a PIN","4 to 6 digits. You will need it each time you open PipsMind.",function(a){
+    if(a===null)return;if(!/^\d{4,6}$/.test(a)){msg("The PIN must be 4 to 6 digits.");return}
+    pinPrompt("Confirm your PIN","Type the same PIN again.",function(b){
+      if(b===null)return;if(a!==b){msg("The PINs did not match. Nothing changed.");return}
+      var salt=Math.random().toString(36).slice(2);hashPin(a,salt).then(function(h){LK={u:uid,s:salt,h:h};lkSave();msg("App lock is on.")});
+    });
+  });
+}
+$("lkset").onclick=function(){
+  if(!uid)return;
+  if(!LK){newPin();return}
+  pinPrompt("Enter your current PIN","Needed to change the PIN.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok)newPin();else msg("Wrong PIN.")})});
+};
+$("lkoff").onclick=function(){
+  pinPrompt("Turn off app lock","Enter your current PIN to turn it off.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok){LK=null;lkSave();msg("App lock is off.")}else msg("Wrong PIN.")})});
+};
+lkUI();if(LK&&!VIEWER)lockShow();
 function pinAsk(t,m,ok,cb){
   var pin=String(1000+Math.floor(Math.random()*9000)),i=$("di");
   ask({t:t,m:m+"\n\nTo confirm, type this PIN: "+pin,input:1,ok:ok,danger:true},function(v){
@@ -645,7 +734,7 @@ function delAcc(id){
 function renderAccList(){
   var el=$("alist");if(!el)return;
   el.innerHTML=ACCS.map(function(a){return '<div class="al"><b>'+esc(a.name)+'</b>'+(a.id===ACC?'<span class="tg">Open now</span>':'<button class="btn gh sm" data-sw="'+esc(a.id)+'">Switch</button>')+(a.id==="main"?'<span class="tags">Main account</span>':'<button class="btn gh sm" style="color:var(--loss)" data-rm2="'+esc(a.id)+'">Remove</button>')+'</div>'}).join("");
-  $("dme").textContent=EM||UN||"";$("pme").textContent=(UN?"@"+UN+" · ":"")+(EM||"");
+  $("dme").textContent=EM||UN||"";
 }
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-sw],[data-rm2]");if(!t)return;if(t.dataset.sw)switchAcc(t.dataset.sw);else delAcc(t.dataset.rm2)});
 function delMe(){
@@ -661,7 +750,7 @@ function delMe(){
       reauthenticateWithPopup(u,new GoogleAuthProvider()).then(fin).catch(function(e){$("dst").textContent="Could not confirm your Google sign-in. Open PipsMind in a browser to delete a Google account. ("+(e&&e.code?e.code:"error")+")"});
     }else{
       var i=$("di");
-      ask({t:"Enter your password",m:"Re-enter your password to finish deleting your account.",input:1,ok:"Delete forever",danger:true},function(pw){
+      ask({t:"Enter your password",m:"Re-enter your password to finish deleting your account.",input:1,max:128,ok:"Delete forever",danger:true},function(pw){
         i.type="text";if(pw===null)return;
         reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw)).then(fin).catch(function(e){$("dst").textContent="Wrong password or sign-in expired. Nothing was deleted."});
       });
@@ -979,7 +1068,7 @@ function render(){
   var keep={};[].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(i.value)keep[i.dataset.ci]=i.value});
   $("journal").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
-  renderRecap(c);renderCal(c);renderMet(c);
+  renderPlanCard(c);renderRecap(c);renderCal(c);renderMet(c);
   if(!balT&&$("cbal")){$("cbal").value=c.bal.toFixed(2);syncMon();calcAll()}
   if($("ktot")){kBump();if(!kT)kFill();calcCons()}
 }
@@ -1505,8 +1594,8 @@ else{
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     document.documentElement.classList.remove("pmin");
-    if(!u){uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
-    uid=u.uid;EM=u.email||"";$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
+    if(!u){lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
+    uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
     unSh=onValue(ref(db,"users/"+uid+"/shares"),function(sn){SHARES=sn.val()||{};renderShare();cleanShares()},err);
