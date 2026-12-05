@@ -37,6 +37,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 .rbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:8px}.rbar i{display:block;height:100%}
 .rst{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;color:var(--mute)}.rst b{color:var(--ink);float:right}
 .rw .rbw{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:11px;color:var(--mute)}.rw .rbw b{color:var(--ink)}
+.rsum div{background:linear-gradient(135deg,var(--navy),#16335c);border:0;color:#fff}.rsum small{color:#c9d3e3}.rsum .pos{color:#5fd49a}.rsum .neg{color:#ff8f87}
+.rw{border-top:4px solid var(--line)}.rw.up{border-top-color:var(--win);background:linear-gradient(180deg,color-mix(in srgb,var(--win) 10%,var(--card)),var(--card) 55%)}.rw.dn{border-top-color:var(--loss);background:linear-gradient(180deg,color-mix(in srgb,var(--loss) 10%,var(--card)),var(--card) 55%)}.rw.cur{box-shadow:0 0 0 2px var(--gold)}
 .rw.em{opacity:.65}.rw .rno{font-size:12px;color:var(--mute);margin-top:6px}
 .pos{color:var(--win)}.neg{color:var(--loss)}
 .row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:12px}
@@ -895,7 +897,7 @@ function renderRecap(c){
   h+='<div class="rwk">'+wk.map(function(x,i){
     var a=ranges[i][0],b=ranges[i][1],lab=new Date(y,m,a).toLocaleDateString(undefined,{month:"short",day:"numeric"})+" – "+new Date(y,m,b).toLocaleDateString(undefined,{month:"short",day:"numeric"});
     var cur=tday>=a&&tday<=b,wr=x.n?Math.round(x.w/x.n*100):0;
-    var o='<div class="rw'+(cur?' cur':'')+(x.n?'':' em')+'"><div class="wt"><b>Week '+(i+1)+(cur?' · now':'')+'</b><span>'+esc(lab)+'</span></div>';
+    var o='<div class="rw'+(cur?' cur':'')+(x.n?'':' em')+(x.n&&x.net>0?' up':x.n&&x.net<0?' dn':'')+'"><div class="wt"><b>Week '+(i+1)+(cur?' · now':'')+'</b><span>'+esc(lab)+'</span></div>';
     if(!x.n&&!x.open)return o+'<div class="pl" style="color:var(--mute)">—</div><div class="rno">No trades this week</div></div>';
     o+='<div class="pl '+cl(x.net)+'">'+sg(x.net)+'</div><div class="rbar">'+(x.n?'<i style="width:'+wr+'%;background:var(--win)"></i><i style="width:'+(100-wr)+'%;background:var(--loss)"></i>':'')+'</div>';
     o+='<div class="rst"><span>Trades<b>'+x.n+'</b></span><span>Win rate<b>'+wr+'%</b></span><span>Wins<b class="pos">'+x.w+'</b></span><span>Losses<b class="neg">'+x.l+'</b></span><span>Avg RR<b>'+x.rr.toFixed(2)+'</b></span><span>Rules<b>'+Math.round(x.ad*100)+'%</b></span></div>';
