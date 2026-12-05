@@ -405,8 +405,8 @@ body.expired .view{display:none!important}
  <button class="btn" id="save">Save trade</button> <button class="btn gh" id="clr">Clear form</button> <button class="btn gh" id="cx">Cancel</button>
 </div></section><section id="v-journal" class="view"><div id="journal"></div></section><section id="v-calendar" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><div class="p" id="calcard"><h2>Calendar</h2><div id="cal"></div></div><div id="caljr"></div></section><section id="v-metrics" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><div id="met"></div></section>
 <section id="v-accounts" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Accounts</h2>
- <div class="p"><h2>Trading accounts</h2><p class="hint">Add, switch or remove the trading accounts in your journal. Removing an account deletes its trades and settings for good, and asks for a confirmation PIN first.</p><div id="alist"></div><button class="btn" id="aadd2">＋ Add trading account</button><div class="nc" id="ast2" style="margin-top:8px;min-height:16px"></div></div>
- <div class="p dz" style="margin-top:14px"><h2>Delete my PipsMind account</h2><p class="hint">This permanently deletes your login (<b id="dme"></b>), every trading account, trade, screenshot and share link. It cannot be undone. You will confirm with a PIN and re-enter your sign-in.</p><button class="btn dg" id="ddel">Delete my account</button><div class="nc" id="dst" style="margin-top:8px;min-height:16px"></div></div>
+ <div class="p"><h2>Trading accounts</h2><p class="hint">Add, switch or remove the trading accounts in your journal. Removing an account deletes its trades and settings for good, and asks for your app lock PIN first.</p><div id="alist"></div><button class="btn" id="aadd2">＋ Add trading account</button><div class="nc" id="ast2" style="margin-top:8px;min-height:16px"></div></div>
+ <div class="p dz" style="margin-top:14px"><h2>Delete my PipsMind account</h2><p class="hint">This permanently deletes your login (<b id="dme"></b>), every trading account, trade, screenshot and share link. It cannot be undone. You will confirm with your app lock PIN and re-enter your sign-in.</p><button class="btn dg" id="ddel">Delete my account</button><div class="nc" id="dst" style="margin-top:8px;min-height:16px"></div></div>
 </section><section id="v-plan" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">My trading plan</h2>
  <div class="p"><p class="hint">Write the plan you promised yourself. It is shown on your Dashboard with today’s progress, so you remember it before every trade. Each trading account keeps its own plan.</p>
   <div class="g"><div><label for="pgoal">Daily profit target ($)</label><input type="number" step="0.01" id="pgoal" placeholder="e.g. 200"></div>
@@ -775,13 +775,31 @@ function pinAsk(t,m,ok,cb){
   });
   i.setAttribute("inputmode","numeric");i.placeholder="Type the PIN";
 }
+var DTRY=0,DUNTIL=0;
+function accNote(t){msg(t);["ast","ast2","dst"].forEach(function(k){var e=$(k);if(e)e.textContent=t})}
+// Asks for the PIN that locks the app. Nothing is deleted unless it is right.
+function lockPin(t,m,ok,cb){
+  if(!LK){accNote("Turn on App lock first (Settings, App lock) and set a PIN. That PIN is needed to delete accounts.");return}
+  if(Date.now()<DUNTIL){accNote("Too many wrong PINs. Deleting is locked for a few minutes. Nothing was changed.");return}
+  var i=$("di");
+  ask({t:t,m:m+"\n\nEnter your app lock PIN to confirm.",input:1,max:6,ok:ok,danger:true},function(v){
+    i.type="text";i.removeAttribute("inputmode");i.placeholder="";
+    if(v===null)return;
+    v=String(v).trim();
+    function bad(){DTRY++;if(DTRY>=5){DUNTIL=Date.now()+300000;DTRY=0;accNote("Too many wrong PINs. Deleting is locked for 5 minutes. Nothing was changed.")}else accNote("Wrong PIN. Nothing was deleted. "+(5-DTRY)+(5-DTRY===1?" try":" tries")+" left.")}
+    if(!/^\d{4,6}$/.test(v)){bad();return}
+    pinCheck(v,function(good){if(good){DTRY=0;cb()}else bad()});
+  });
+  i.type="password";i.setAttribute("inputmode","numeric");i.placeholder="App lock PIN";
+}
 function delAcc(id){
   id=typeof id==="string"?id:ACC;
-  if(id==="main"){$("ast").textContent="The main account cannot be removed.";return}
+  if(id==="main"){accNote("The main account cannot be removed. To erase everything, use Delete my PipsMind account on the Accounts page.");return}
   var nm=accName(id);
-  pinAsk("Remove “"+nm+"”?","All trades and settings in this account will be permanently deleted. This cannot be undone.","Remove",function(){
+  lockPin("Remove “"+nm+"”?","All trades and settings in this account will be permanently deleted. This cannot be undone.","Remove",function(){
     if(!uid)return;
-    remove(ref(db,"users/"+uid+"/accs/"+id)).then(function(){return remove(ref(db,"users/"+uid+"/accountList/"+id))}).then(function(){if(ACC===id)switchAcc("main");msg("Account “"+nm+"” removed.")}).catch(err);
+    accNote("Removing “"+nm+"”…");
+    remove(ref(db,"users/"+uid+"/accs/"+id)).then(function(){return remove(ref(db,"users/"+uid+"/accountList/"+id))}).then(function(){if(ACC===id)switchAcc("main");accNote("✓ Account “"+nm+"” removed.")}).catch(function(e){accNote("Could not remove the account: "+(e&&e.message?e.message:e))});
   });
 }
 function renderAccList(){
@@ -793,7 +811,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 function delMe(){
   var u=auth.currentUser;if(!u||!uid)return;
   var goo=u.providerData.some(function(p){return p.providerId==="google.com"}),uidn=uid,toks=[];
-  pinAsk("Delete your PipsMind account?","Your login, every trading account, all trades, screenshots and share links will be permanently deleted. This cannot be undone.","Continue",function(){
+  lockPin("Delete your PipsMind account?","Your login, every trading account, all trades, screenshots and share links will be permanently deleted. This cannot be undone.","Continue",function(){
     function fin(){
       Object.keys(SHARES||{}).forEach(function(a){var m=SHARES[a];if(m&&typeof m==="object")Object.keys(m).forEach(function(k){toks.push(k)})});
       Promise.all(toks.map(function(k){return remove(ref(db,"public/"+k)).catch(function(){})})).then(function(){return remove(ref(db,"users/"+uidn))}).then(function(){return deleteUser(u)}).then(function(){$("dst").textContent="";setTimeout(function(){$("aerr").textContent="Your account was deleted."},400)}).catch(function(e){$("dst").textContent="Error: "+(e&&e.message?e.message:e)})
@@ -805,7 +823,7 @@ function delMe(){
       var i=$("di");
       ask({t:"Enter your password",m:"Re-enter your password to finish deleting your account.",input:1,max:128,ok:"Delete forever",danger:true},function(pw){
         i.type="text";if(pw===null)return;
-        reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw)).then(fin).catch(function(e){$("dst").textContent="Wrong password or sign-in expired. Nothing was deleted."});
+        reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw)).then(fin).catch(function(e){var c=e&&e.code?e.code:"";$("dst").textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?"Wrong password. Nothing was deleted.":"Could not confirm your sign-in"+(c?" ("+c+")":"")+". Nothing was deleted."});
       });
       i.type="password";
     }
