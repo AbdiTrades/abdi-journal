@@ -92,9 +92,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 #sal .pn{margin:10px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-line;font-size:13px}
 #sal .sbt{display:flex;gap:8px;margin-top:12px}#sal .sbt .btn{flex:1}
 .plx{margin-bottom:14px}.plh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.plh h2{margin:0}
+.sethd h2{font:700 22px Georgia,serif;margin:4px 0 12px}
+.spro{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;margin-bottom:14px}.sav{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#16335c);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px Georgia,serif;flex:none;text-transform:uppercase}.spi{flex:1;min-width:140px;display:flex;flex-direction:column;gap:2px}.spi b{font:700 18px Georgia,serif;word-break:break-all}.spi span{color:var(--mute);font-size:13px;word-break:break-all}
+.sset{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}.snav{display:flex;flex-direction:column;gap:6px;position:sticky;top:8px}.snav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:0;border-left:3px solid transparent;background:transparent;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}.snav button i{font-style:normal;width:22px;text-align:center}.snav button.on{background:var(--card);border-left-color:#2f6fdb;color:#2f6fdb;box-shadow:0 0 0 1px var(--line)}.snav button:hover{background:var(--card)}.snav .lo{margin-top:8px;color:var(--loss);border:1px solid var(--loss);border-left-width:1px;background:var(--lossbg)}
+.spanes{min-width:0}.spane{display:none}.spane.on{display:flex;flex-direction:column;gap:14px}
+.sfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sval{font:600 15px Inter,system-ui,sans-serif;padding-top:4px;word-break:break-all}.sbad{display:inline-block;font-size:11px;font-weight:700;color:#2f6fdb;background:rgba(47,111,219,.12);border-radius:20px;padding:2px 9px;margin-left:4px;white-space:nowrap}
+.srow{display:flex;align-items:center;gap:14px;padding:16px}.sic{width:46px;height:46px;border-radius:12px;background:rgba(47,111,219,.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}.stx{flex:1;min-width:0}.stx h3{margin:0 0 2px;font:700 16px Georgia,serif}.stx p{margin:0;color:var(--mute);font-size:13px}.sac{flex:none}
+.sdz{border-color:var(--loss)}.sdz .sic{background:var(--lossbg)}.sdz h3{color:var(--loss)}.btn.dgo{background:transparent;color:var(--loss);border:1px solid var(--loss)}
+@media(max-width:760px){.sset{grid-template-columns:1fr}.snav{flex-direction:row;overflow-x:auto;position:static;gap:6px;padding-bottom:4px}.snav button{flex:none;border-left:0;border-bottom:3px solid transparent;padding:10px 12px;white-space:nowrap}.snav button.on{border-bottom-color:#2f6fdb}.snav .lo{margin:0}.srow{flex-wrap:wrap}.sac{width:100%}.sac .btn{width:100%}.sfg{grid-template-columns:1fr}}
 .pfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pfb{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}.pfb.wide{grid-column:1/-1}
 .pfb label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 5px}.pfb input,.pfb textarea{margin:0;background:var(--card);width:100%}
-.pkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pkt div{background:linear-gradient(135deg,var(--navy),#16335c);color:#fff;border-radius:10px;padding:10px 12px;min-width:0}.pkt small{display:block;color:#c9d3e3;font-size:11px;margin-bottom:2px}.pkt b{font:700 17px Georgia,serif;word-break:break-word}.pkt .pos{color:#5fd49a}.pkt .neg{color:#ff8f87}.pkt .wd{grid-column:1/-1}.pkt .wd b{font-size:14px;font-family:Inter,system-ui,sans-serif}
+.pkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pkt div{background:linear-gradient(135deg,var(--navy),#16335c);color:#fff;border-radius:10px;padding:10px 12px;min-width:0}.pkt small{display:block;color:#c9d3e3;font-size:11px;margin-bottom:2px}.pkt b{font:700 17px Georgia,serif;word-break:break-word}.pkt .pos{color:#5fd49a}.pkt .neg{color:#ff8f87}.pkt div.pos{background:linear-gradient(135deg,#0f5c3a,#1b7a4b)}.pkt div.neg{background:linear-gradient(135deg,#7a1f1a,#b3261e)}.pkt .wd{grid-column:1/-1}.pkt .wd b{font-size:14px;font-family:Inter,system-ui,sans-serif}
 .rkr{display:flex;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:var(--bg);font-size:14px;line-height:1.35}.rkr i{font-style:normal;width:22px;height:22px;border-radius:6px;background:var(--win);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
 .prl2{margin-top:10px}.prl2 small{display:block;color:var(--mute);font-size:11px;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}.prc{display:flex;flex-wrap:wrap;gap:6px}.prc span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:12px}.prc span:before{content:"✔ ";color:var(--win);font-weight:700}
 @media(max-width:420px){.pfg{grid-template-columns:1fr}}
@@ -501,26 +509,40 @@ body.expired .view{display:none!important}
   <button class="btn gh" id="aladd" type="button">＋ Add alert</button> <button class="btn" id="alsave" type="button">Save alerts</button> <button class="btn gh" id="altest" type="button" style="display:none">🔔 Test alarm</button>
   <div class="nc" id="alst" style="margin-top:8px;min-height:16px"></div></div>
  <p class="hint" style="margin-top:12px">Your subscription: <b>Free</b>, no payment needed. Questions? <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p>
-</section><section id="v-settings" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
- <div class="p"><div style="margin-bottom:10px;max-width:260px"><label for="sstart">Starting balance ($)</label><input type="number" step="0.01" id="sstart"></div>
-  <div style="margin-bottom:10px"><label for="srules">Trading rules (one per line)</label><textarea id="srules" rows="7"></textarea></div>
-  <p class="hint">Each line becomes a tick box in the checklist on every new trade. Trades you already saved keep the rules they were saved with.</p>
-  <button class="btn" id="ssave">Save settings</button> <button class="btn gh" id="sdef">Reset to default rules</button>
-  <div class="nc" id="sst" style="margin-top:8px;min-height:16px"></div></div>
- <div class="p" style="margin-top:14px"><h2>Trading accounts</h2>
-  <p class="hint">Each account keeps its own trades, starting balance, rules and consistency settings. Switch accounts from the top right of the page.</p>
-  <div style="margin-bottom:10px;max-width:300px"><label for="aname">Current account name</label><input id="aname" maxlength="21"></div>
-  <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
-  <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
- <div class="p" style="margin-top:14px"><h2>Email address</h2>
-  <p class="hint">Your sign-in email: <b id="emnow"></b>. To change it, we send a verification link to the new address. Once you open it, your sign-in email is updated to the new one.</p>
-  <button class="btn" id="emchg" type="button">Change email</button><div class="nc" id="emst" style="margin-top:8px;min-height:16px"></div></div>
- <div class="p" style="margin-top:14px"><h2>App lock (PIN)</h2>
-  <p class="hint">Choose a PIN or a password. PipsMind asks for it every time you open PipsMind or come back to it after leaving. Stored only on this device.</p>
-  <div class="nc" id="lkst" style="margin-bottom:8px"></div>
-  <div id="lkmode"><button type="button" data-lm="pin">PIN (numbers)</button><button type="button" data-lm="pw">Password</button></div>
-  <button class="btn" id="lkset">Set PIN</button> <button class="btn gh" id="lkoff" style="display:none">Turn off</button></div>
- <div class="p" id="shbox" style="margin-top:14px"><h2>Share my journal (view only)</h2>
+</section><section id="v-settings" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
+ <div class="sethd"><h2>Settings</h2></div>
+ <div class="p spro"><div class="sav" id="sav">?</div><div class="spi"><b id="spn">—</b><span id="spe"></span></div><div class="spb"><button class="btn gh sm" id="spun" type="button">✏️ Change username</button></div></div>
+ <div class="sset">
+  <nav class="snav" id="snav"><button type="button" class="on" data-st="acct"><i>👤</i><span>Account</span></button><button type="button" data-st="sec"><i>🛡️</i><span>Security</span></button><button type="button" data-st="trd"><i>📈</i><span>Trading</span></button><button type="button" data-st="shr"><i>🔗</i><span>Sharing</span></button><button type="button" class="lo" id="snlo"><i>⏻</i><span>Logout</span></button></nav>
+  <div class="spanes">
+  <div class="spane on" data-sp="acct">
+   <div class="p"><h2>Basic information</h2>
+    <div class="sfg"><div class="pfb"><label>Username</label><div class="sval" id="spun2">—</div></div><div class="pfb"><label>Sign-in email</label><div class="sval"><span id="emnow"></span> <span class="sbad">✓ Signed in</span></div></div></div></div>
+   <div class="p srow"><div class="sic">✉️</div><div class="stx"><h3>Change email</h3><p>We send a verification link to the new address. Once you open it, your sign-in email is updated.</p><div class="nc" id="emst" style="min-height:16px"></div></div><div class="sac"><button class="btn gh" id="emchg" type="button">Change email</button></div></div>
+   <div class="p srow"><div class="sic">🔑</div><div class="stx"><h3>Change password</h3><p>We email you a secure link to set a new password.</p><div class="nc" id="spwst" style="min-height:16px"></div></div><div class="sac"><button class="btn gh" id="sppw" type="button">Change password</button></div></div>
+   <div class="p"><h2>Trading accounts</h2>
+    <p class="hint">Each account keeps its own trades, starting balance, rules and consistency settings. Switch accounts from the top right of the page.</p>
+    <div style="margin-bottom:10px;max-width:300px"><label for="aname">Current account name</label><input id="aname" maxlength="21"></div>
+    <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
+    <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
+   <div class="p srow sdz"><div class="sic">🗑️</div><div class="stx"><h3>Delete account</h3><p>Permanently close your PipsMind account and remove access to your data.</p></div><div class="sac"><button class="btn dgo" id="spdel" type="button">Delete account</button></div></div>
+  </div>
+  <div class="spane" data-sp="sec">
+   <div class="p"><h2>App lock</h2>
+    <p class="hint">Choose a PIN or a password. PipsMind asks for it every time you open PipsMind or come back to it after leaving. Stored only on this device.</p>
+    <div class="nc" id="lkst" style="margin-bottom:8px"></div>
+    <div id="lkmode"><button type="button" data-lm="pin">PIN (numbers)</button><button type="button" data-lm="pw">Password</button></div>
+    <button class="btn" id="lkset">Set PIN</button> <button class="btn gh" id="lkoff" style="display:none">Turn off</button></div>
+  </div>
+  <div class="spane" data-sp="trd">
+   <div class="p"><h2>Starting balance and rules</h2><div style="margin-bottom:10px;max-width:260px"><label for="sstart">Starting balance ($)</label><input type="number" step="0.01" id="sstart"></div>
+    <div style="margin-bottom:10px"><label for="srules">Trading rules (one per line)</label><textarea id="srules" rows="7"></textarea></div>
+    <p class="hint">Each line becomes a tick box in the checklist on every new trade. Trades you already saved keep the rules they were saved with.</p>
+    <button class="btn" id="ssave">Save settings</button> <button class="btn gh" id="sdef">Reset to default rules</button>
+    <div class="nc" id="sst" style="margin-top:8px;min-height:16px"></div></div>
+  </div>
+  <div class="spane" data-sp="shr">
+   <div class="p" id="shbox"><h2>Share my journal (view only)</h2>
   <p class="hint">Create a link for <b id="shacc"></b> that shows only the Dashboard and the Journal, as they are when you create the link. People with the link can look, but cannot add, edit, delete or comment, and they do not see your comments. <b>Each link stops working after the time you choose (15 minutes to 2 hours)</b>, so create a new link each time you want to share. Untick <b>Include screenshots</b> to share only the trade details, so there is nothing to capture. Screenshots are visible to anyone who has the link, so only send it to people you trust.</p>
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 12px">
    <label style="display:flex;align-items:center;gap:8px;margin:0">Link lasts <select id="shdur" style="width:auto"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120" selected>2 hours</option></select></label>
@@ -528,6 +550,9 @@ body.expired .view{display:none!important}
   <button class="btn" id="shon1">Create new link</button>
   <div id="shlist" style="margin-top:12px"></div>
   <div class="nc" id="shst" style="margin-top:8px;min-height:16px"></div></div>
+  </div>
+  </div>
+ </div>
  </section>
 <section id="v-calculator" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
  <div class="p" style="margin-bottom:14px"><h2>Quick pips &amp; profit / loss calculator</h2>
@@ -792,7 +817,7 @@ function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.styl
 window.addEventListener("resize",fitAuth);window.addEventListener("load",function(){setTimeout(fitAuth,300);setTimeout(fitAuth,1500)});
 function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"Create your account":rs?"Enter your email and we\u2019ll send you a reset link.":"Sign in to see your trades on any device.";$("aerr").textContent="";fitAuth()}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
-function showName(){try{localStorage.setItem("pm_un",UN||"")}catch(e){}$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
+function showName(){try{fillSetHead()}catch(e){}try{localStorage.setItem("pm_un",UN||"")}catch(e){}$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
 function ask(o,cb){
   $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;$("dn").style.display=o.single?"none":"";
   if(o.type==="password"){i.type="password";i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("autocomplete",o.mode?"off":"current-password");i.spellcheck=false;if(o.mode)i.setAttribute("inputmode",o.mode);else i.removeAttribute("inputmode")}
@@ -884,20 +909,20 @@ function renderPlanCard(c){
   if(!P||!(P.goal||P.loss||P.trades||P.risk||P.rr||P.pairs||P.note)){el.innerHTML='<div class="ph"><h2>My trading plan</h2><a class="btn sm" href="#plan">Set my plan</a></div><p class="hint" style="margin:0">Write your daily target, loss limit and a reminder to yourself. It stays here so you remember it before every trade.</p>';return}
   var d=new Date(),k=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),di=c.map[k],pl=di?di.pl:0,nt=S.trades.filter(function(t){return t.date===k}).length;
   var goal=num(P.goal),ml=num(P.loss),mt=num(P.trades),hit=goal>0&&pl>=goal,lim=ml>0&&pl<=-ml,over=mt>0&&nt>=mt;
-  var ch=function(l,v,cls){return '<div class="'+(cls||"")+'"><small>'+l+'</small><b>'+v+'</b></div>'};
-  var h='<div class="ph"><h2>My trading plan</h2><a class="btn gh sm" href="#plan">Edit</a></div><div class="pch">';
-  if(goal)h+=ch("Daily target",money(goal),hit?"ok":"");
-  if(ml)h+=ch("Max daily loss",money(ml),lim?"bad":"");
-  if(mt)h+=ch("Trades today",nt+" / "+mt,over?"bad":"");
-  if(num(P.risk))h+=ch("Risk per trade",num(P.risk)+"%");
-  if(num(P.rr))h+=ch("Minimum RR","1 : "+num(P.rr));
-  h+=ch("Today P/L",sg(pl),pl>0?"ok":pl<0?"bad":"");
+  var ch=function(l,v,cls){return '<div class="'+(cls||"")+'"><small>'+l+'</small><b>'+v+'</b></div>'};var ck=function(l,v,cls,w){return '<div class="'+(cls||"")+(w?" wd":"")+'"><small>'+l+'</small><b>'+v+'</b></div>'};
+  var h='<div class="ph"><h2>My trading plan</h2><a class="btn gh sm" href="#plan">Edit</a></div><div class="pkt">';
+  if(goal)h+=ck("🎯 Daily target",money(goal),hit?"pos":"");
+  if(ml)h+=ck("🛑 Max daily loss",money(ml),lim?"neg":"");
+  if(mt)h+=ck("🔢 Trades today",nt+" / "+mt,over?"neg":"");
+  if(num(P.risk))h+=ck("⚖️ Risk per trade",num(P.risk)+"%");
+  if(num(P.rr))h+=ck("📐 Minimum RR","1 : "+num(P.rr));
+  h+=ck("📈 Today P/L",sg(pl),pl>0?"pos":pl<0?"neg":"");
   h+='</div>';
-  if(P.pairs)h+='<p class="hint" style="margin:8px 0 0">Trading: <b>'+esc(String(P.pairs).toUpperCase())+'</b></p>';
+  if(P.pairs)h=h.replace(/<\/div>$/,ck("💱 Trading",esc(String(P.pairs).toUpperCase()),"",1)+"</div>");
   if(lim)h+='<div class="pwarn neg">Daily loss limit reached. Stop trading for today.</div>';
   else if(hit)h+='<div class="pwarn pos">Daily target reached. Protect your profit and stop.</div>';
   else if(over)h+='<div class="pwarn neg">You have used all your trades for today.</div>';
-  if(RULES&&RULES.length)h+='<div class="prl2"><small>My rules</small><div class="prc">'+RULES.map(function(r){return '<span>'+esc(r)+'</span>'}).join("")+'</div></div>';
+  if(RULES&&RULES.length)h+='<div class="prl2"><small>My rules</small>'+RULES.map(function(r){return '<div class="rkr"><i>✓</i><span>'+esc(r)+'</span></div>'}).join("")+'</div>';
   if(P.note)h+='<div class="pnote">'+esc(P.note)+'</div>';
   el.innerHTML=h;
 }
@@ -946,6 +971,22 @@ $("lkoff").onclick=function(){
   var pw=LK&&LK.m==="pw";
   pinPrompt("Turn off app lock","Enter your current "+(pw?"password":"PIN")+" to turn it off.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok){LK=null;lkSave();LMODE="pin";lkUI();msg("✓ App lock turned off.")}else msg("Wrong "+(pw?"password":"PIN")+".")})},pw);
 };
+
+/* ---- settings layout: tabs, profile header, extra buttons ---- */
+(function(){
+  function tab(k){document.querySelectorAll("#snav [data-st]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-st")===k)});document.querySelectorAll(".spane").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-sp")===k)});try{sessionStorage.setItem("pm_st",k)}catch(e){}}
+  document.querySelectorAll("#snav [data-st]").forEach(function(b){b.onclick=function(){tab(b.getAttribute("data-st"))}});
+  try{var k=sessionStorage.getItem("pm_st");if(k&&document.querySelector('.spane[data-sp="'+k+'"]'))tab(k)}catch(e){}
+  $("snlo").onclick=function(){ask({t:"Log out?",m:"You will need to sign in again on this device.",ok:"Log out"},function(v){if(v)signOut(auth)})};
+  $("spun").onclick=function(){$("who").click()};
+  $("spdel").onclick=function(){$("ddel").click()};
+  $("sppw").onclick=function(){
+    var m=auth.currentUser&&auth.currentUser.email;if(!m)return;var st=$("spwst");
+    ask({t:"Change password?",m:"We will email a secure link to "+m+". Open it to choose a new password.",ok:"Send link"},function(v){if(!v)return;
+      sendPasswordResetEmail(auth,m).then(function(){st.style.color="var(--win)";st.textContent="✓ Link sent to "+m+". It is valid for a short time."}).catch(function(e){st.style.color="var(--loss)";st.textContent="Could not send the link. Try again shortly."})});
+  };
+})();
+function fillSetHead(){try{var n=UN||"",e=(auth.currentUser&&auth.currentUser.email)||EM||"";$("spn").textContent=n?"@"+n:e;$("spe").textContent=e;$("spun2").textContent=n?"@"+n:"Not set";$("sav").textContent=(n||e||"?").charAt(0)}catch(x){}}
 window.pmOut=function(){signOut(auth)};
 /* ---- search ---- */
 var SPAGES=[
