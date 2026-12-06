@@ -1909,6 +1909,7 @@ else{
     if(!m||m.indexOf("@")<1||m.indexOf(".")<0){$("aerr").textContent="Enter a valid email address.";return}
     fpBtn("Sending…",true);
     sendPasswordResetEmail(auth,m).then(function(){
+      try{localStorage.setItem("pm_reset",JSON.stringify({e:String(m).toLowerCase(),t:Date.now()}))}catch(x){}
       var ok=$("fpok");ok.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l3 3 5.4-6"/></svg><span>Check your email for a password reset link.</span>';ok.style.display="flex";
       var n=30;clearInterval(fpT);fpBtn("Resend in "+n+"s",true);
       fpT=setInterval(function(){n--;if(n<=0){clearInterval(fpT);fpBtn("Send reset link \u2192",false)}else fpBtn("Resend in "+n+"s",true)},1000)
