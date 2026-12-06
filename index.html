@@ -60,6 +60,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 #lock.pw #ldots,#lock.pw #lpad{display:none}#lpwb{display:none;width:100%;max-width:300px}#lock.pw #lpwb{display:block}
 #lpwb input{width:100%;text-align:center;font-size:17px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;margin:0 0 10px}#lpwb input::placeholder{color:#8ea0bb}#lpwb .btn{width:100%;background:#e0b84a;color:#0b1f3a;border:0;font-weight:700}
 #lkmode{display:flex;gap:6px;margin:0 0 8px}#lkmode button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}#lkmode button.on{background:var(--gold);color:#14213d;border-color:var(--gold)}
+#srch{position:fixed;inset:0;z-index:60;background:rgba(7,21,42,.55);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px}#srch.on{display:flex}
+#srch .sb{width:100%;max-width:560px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.4);overflow:hidden}
+#srch .sh{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}#srch .sh svg{flex:none;color:var(--mute)}
+#srch input{flex:1;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink);padding:6px 2px;margin:0;min-width:0}
+#srch .sx{border:0;background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+#sres{overflow-y:auto;padding:6px 8px 10px}#sres h4{margin:10px 6px 4px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+#sres button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;background:transparent;color:var(--ink);padding:9px 8px;border-radius:9px;cursor:pointer;font-size:14px}#sres button:hover,#sres button:focus{background:var(--bg);outline:0}
+#sres button i{font-style:normal;font-size:18px;width:26px;text-align:center;flex:none}#sres button span{flex:1;min-width:0}#sres button small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sres .se{padding:22px 10px;text-align:center;color:var(--mute);font-size:14px}
+#dlpop{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:55;display:none;max-width:420px;margin:0 auto}#dlpop.on{display:block}
+#dlpop .db{background:linear-gradient(135deg,#0b1f3a,#16335c);color:#fff;border:1px solid #e0b84a;border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#dlpop h3{margin:0 0 4px;font:700 17px Georgia,serif;color:#fff}#dlpop p{margin:0 0 10px;font-size:13px;color:#c9d3e3;line-height:1.45}
+#dlpop .dbb{display:flex;gap:8px;flex-wrap:wrap}#dlpop a.go,#dlpop button.go{background:#e0b84a;color:#0b1f3a;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer}
+#dlpop button.no{background:transparent;color:#c9d3e3;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:9px 12px;font-size:13px;cursor:pointer}#dlpop .hv{background:none;border:0;color:#8ea0bb;font-size:12px;text-decoration:underline;cursor:pointer;padding:9px 4px}
 a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:210;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
 #lock h2{font:700 24px Georgia,serif;margin:10px 0 4px;color:#fff}#lock p{color:#c9d3e3;margin:0 0 16px;font-size:14px}#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#14213d;margin:0 auto 10px}#lock .le{color:#ff8f87;min-height:18px;font-size:13px;margin-bottom:8px}#lock a{color:#e0b84a;font-size:13px;cursor:pointer;margin-top:14px;display:inline-block;text-decoration:underline}#lock .btn{min-width:160px}
 .pcd .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pcd .ph h2{margin:0}
@@ -380,7 +394,7 @@ body.expired .view{display:none!important}
 </style>
 </head>
 <body>
-<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
+<div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" id="sbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
 <nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="#" id="exapp" style="display:none">🚪&nbsp; Exit app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
@@ -614,6 +628,8 @@ body.expired .view{display:none!important}
 <div id="lpwb"><input id="lpw" type="password" autocomplete="off" autocapitalize="off" placeholder="Enter your lock password"><button class="btn" id="lpwgo" type="button">Unlock</button></div>
 <div id="lpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x" class="sm" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="sm go" aria-label="Unlock">✓</button></div>
 <a id="lout">Forgot PIN? Sign out</a><div class="lkf">Locked for your privacy · Abdi Trades</div></div></div>
+<div id="srch" role="dialog" aria-modal="true" aria-label="Search"><div class="sb"><div class="sh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sin" type="search" placeholder="Search pages, trades, accounts, settings…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" id="sx" type="button">Close</button></div><div id="sres"></div></div></div>
+<div id="dlpop" role="dialog" aria-label="Get the app"><div class="db"><h3>Get the PipsMind app</h3><p id="dlpt">Faster to open, full screen, and it keeps you signed in. Free for Android.</p><div class="dbb"><a class="go" id="dlgo" href="downloads/PipsMind.apk" download="PipsMind.apk">⬇ Download app</a><button class="no" id="dlno" type="button">Maybe later</button><button class="hv" id="dlhv" type="button">I already have it</button></div></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><label id="dshow" style="display:none;margin:6px 0 0;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="dshowc" style="width:auto;margin-right:6px">Show what I type</label><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
 <div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div></div>
@@ -672,6 +688,29 @@ $("lout").onclick=function(){if(window.pmOut)window.pmOut();else lockClear()};
 document.addEventListener("visibilitychange",function(){if(document.hidden&&Date.now()>LSKIP)lockShow()});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("input[type=file],.slot,[data-pick]"))LSKIP=Date.now()+90000});
 lkUI();if(LK&&!VIEWER_)lockShow();else document.documentElement.classList.remove("pmlk");
+
+/* download-app pop-up: web only, after 2 minutes on the page, max 2 per day per device */
+(function(){
+  try{
+    if(VIEWER_||window.AndroidApp||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||localStorage.getItem("pm_dl_have")==="1")return;
+    var android=/Android/i.test(navigator.userAgent),vis=0,shown=false;
+    function key(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+    function cnt(){try{var o=JSON.parse(localStorage.getItem("pm_dl")||"null");return o&&o.d===key()?o.n:0}catch(e){return 0}}
+    function bump(n){try{localStorage.setItem("pm_dl",JSON.stringify({d:key(),n:n}))}catch(e){}}
+    function close(){$("dlpop").classList.remove("on")}
+    if(!android){$("dlpt").textContent="PipsMind has a free Android app: faster to open and it keeps you signed in. Open pipsmind.com on your Android phone to download it.";$("dlgo").style.display="none"}
+    $("dlno").onclick=close;
+    $("dlhv").onclick=function(){try{localStorage.setItem("pm_dl_have","1")}catch(e){}close()};
+    $("dlgo").onclick=function(){bump(2);setTimeout(close,300)};
+    setInterval(function(){
+      if(document.hidden||shown)return;vis++;
+      if(vis<120||cnt()>=2)return;
+      var busy=$("lock").classList.contains("on")||$("dlg").classList.contains("on")||$("srch").classList.contains("on")||document.documentElement.classList.contains("pmin");
+      if(busy)return;
+      shown=true;bump(cnt()+1);$("dlpop").classList.add("on");
+    },1000);
+  }catch(e){}
+})();
 </script>
 <script type="module">
 import { firebaseConfig } from "./firebase-config.js";
@@ -854,6 +893,46 @@ $("lkoff").onclick=function(){
   pinPrompt("Turn off app lock","Enter your current "+(pw?"password":"PIN")+" to turn it off.",function(v){if(v===null)return;pinCheck(v,function(ok){if(ok){LK=null;lkSave();LMODE="pin";lkUI();msg("✓ App lock turned off.")}else msg("Wrong "+(pw?"password":"PIN")+".")})},pw);
 };
 window.pmOut=function(){signOut(auth)};
+/* ---- search ---- */
+var SPAGES=[
+ {i:"📊",t:"Dashboard",d:"Balance, stats, weekly recap, my plan",h:"dashboard",k:"home overview balance equity stats recap weekly"},
+ {i:"➕",t:"New trade",d:"Log a trade with screenshots",h:"new",k:"add trade log entry screenshot journal record"},
+ {i:"📓",t:"Journal",d:"All your trades and comments",h:"journal",k:"trades history comments notes conclusion"},
+ {i:"📅",t:"Calendar",d:"Profit and loss by day",h:"calendar",k:"days month pnl profit loss"},
+ {i:"📐",t:"Metrics",d:"Win rate, RR, rules, consistency",h:"metrics",k:"statistics win rate rr rules adherence analysis"},
+ {i:"🧮",t:"Position calculator",d:"Lot size, risk and reward, consistency",h:"calculator",k:"calculator lot size risk reward pips consistency rule"},
+ {i:"🎯",t:"My trading plan",d:"Daily target, loss limit, max trades",h:"plan",k:"plan target goal max loss limit trades per day risk pairs session reminder"},
+ {i:"👤",t:"Accounts",d:"Add, switch or remove trading accounts, delete login",h:"accounts",k:"account add remove delete switch trading prop firm login google email"},
+ {i:"⚙️",t:"Settings",d:"Starting balance, rules checklist, share link, app lock, username",h:"settings",k:"settings starting balance rules checklist share link view only app lock pin password username change password"},
+ {i:"🔒",t:"App lock (PIN or password)",d:"Settings",h:"settings",k:"lock pin password security privacy"},
+ {i:"🔗",t:"Share link",d:"Settings · view-only link for your journal",h:"settings",k:"share link view only send show coach screenshots"},
+ {i:"📋",t:"Rules checklist",d:"Settings · edit your trading rules",h:"settings",k:"rules checklist edit"},
+ {i:"🎨",t:"Switch theme (Default / Sand)",d:"Change the colours",f:function(){var b=document.querySelector("[data-theme-toggle]");if(b)b.click()},k:"theme colour color sand dark light default sun"},
+ {i:"🎧",t:"Contact support",d:"info@pipsmind.com",f:function(){location.href="mailto:info@pipsmind.com"},k:"support help contact email"},
+ {i:"🚪",t:"Sign out",d:"Log out of PipsMind",f:function(){var b=$("so");if(b)b.click()},k:"sign out log out logout exit"}
+];
+function sopen(){$("srch").classList.add("on");$("sin").value="";srender("");setTimeout(function(){try{$("sin").focus()}catch(e){}},60)}
+function sclose(){$("srch").classList.remove("on");try{$("sin").blur()}catch(e){}}
+function sgo(it){sclose();if(it.f){it.f();return}if(it.acc){switchAcc(it.acc);go("dashboard");return}if(it.day){JF="all";JD=it.day;render();go("journal");return}go(it.h)}
+var SIT=[];
+function srender(q){
+  q=String(q||"").trim().toLowerCase();var out="",n=0;SIT=[];
+  function add(g,list){if(!list.length)return;out+='<h4>'+g+'</h4>';list.forEach(function(it){SIT.push(it);out+='<button type="button" data-si="'+(SIT.length-1)+'"><i>'+it.i+'</i><span>'+esc(it.t)+(it.d?'<small>'+esc(it.d)+'</small>':'')+'</span></button>';n++})}
+  function m(x){return !q||x.toLowerCase().indexOf(q)>=0}
+  add("Pages and settings",SPAGES.filter(function(p){return m(p.t+" "+p.k+" "+p.d)}).slice(0,q?8:15));
+  if(typeof ACCS!=="undefined")add("Trading accounts",ACCS.filter(function(a){return q&&m(a.name+" account")}).map(function(a){return{i:"👤",t:a.name,d:a.id===ACC?"Open now":"Switch to this account",acc:a.id}}));
+  if(q){
+    var tr=S.trades.filter(function(t){var r=t.res==="P"?"profit win won":t.res==="L"?"loss lost":"open";return m([t.pair,t.setup,t.note,t.concl,t.date,r,t.sess,t.trend,t.entry,t.news].join(" "))}).sort(function(a,b){return a.date<b.date?1:-1}).slice(0,12);
+    add("Trades",tr.map(function(t){var v=amt(t);return{i:t.res==="P"?"✅":t.res==="L"?"❌":"⏳",t:(t.pair||"Trade")+" · "+t.date,d:(t.res==="O"?"Open":sg(v))+(t.concl?" · "+t.concl:t.note?" · "+t.note:""),day:t.date}}));
+  }
+  $("sres").innerHTML=n?out:'<div class="se">No results for “'+esc(q)+'”. Try a pair, a date, “profit”, “settings” or “plan”.</div>';
+}
+$("sbtn").onclick=sopen;$("sx").onclick=sclose;
+$("srch").addEventListener("click",function(e){if(e.target===$("srch"))sclose()});
+$("sin").addEventListener("input",function(){srender(this.value)});
+$("sin").addEventListener("keydown",function(e){if(e.key==="Enter"){var b=$("sres").querySelector("button");if(b)b.click()}});
+$("sres").addEventListener("click",function(e){var b=e.target.closest("button[data-si]");if(b)sgo(SIT[+b.dataset.si])});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("srch").classList.contains("on"))sclose();else if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")&&uid&&!$("lock").classList.contains("on")){e.preventDefault();sopen()}});
 var NAVS=[(location.hash.slice(1)||"dashboard")];
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1)||"dashboard";if(NAVS[NAVS.length-1]!==h)NAVS.push(h);if(NAVS.length>30)NAVS.shift()});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-back]");if(!b)return;NAVS.pop();var t=NAVS.pop();go(t&&t!=="signin"&&t!=="signup"?t:"dashboard")});
@@ -1497,6 +1576,7 @@ function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d
 window.addEventListener("hashchange",route);
 // Used by the Android app's Back button. Returns true when it handled the press.
 window.appBack=function(){
+  if($("srch").classList.contains("on")){sclose();return true}
   var gs=$("gsu");if(gs&&gs.style.display==="flex"){$("gback").click();return true}
   var lb=$("lb");if(lb&&getComputedStyle(lb).display!=="none"){lbClose();return true}
   if($("dlg").classList.contains("on")){$("dn").click();return true}
