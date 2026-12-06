@@ -1281,7 +1281,7 @@ function emUI(){
     if(pn)setTimeout(function(){msg("✓ Email changed to "+EM);ask({t:"✓ Email changed",m:"Your sign-in email is now "+EM+". Use it the next time you log in.",ok:"Done",single:true},function(){})},300)}
   if(EM)EMLAST=EM;
 }
-window.addEventListener("hashchange",function(){if(location.hash!=="#settings"){var st=$("emst");if(st&&st.style.color==="var(--win)"){st.textContent="";st.style.color=""}}});
+window.addEventListener("hashchange",function(){if(location.hash!=="#settings"){var pw2=$("spwst");if(pw2)pw2.textContent="";var st=$("emst");if(st&&st.style.color==="var(--win)"){st.textContent="";st.style.color=""}}});
 $("emchg").onclick=function(){
   var u=auth.currentUser,st=$("emst");if(!u||!uid)return;
   var hasPw=u.providerData.some(function(p){return p.providerId==="password"});
@@ -2337,6 +2337,7 @@ else{
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     if(!u)document.documentElement.classList.remove("pmin");else setTimeout(pmReady,3500);
+    try{var pws=$("spwst");if(pws){pws.textContent="";pws.style.color=""}}catch(e){}
     if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
     uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
