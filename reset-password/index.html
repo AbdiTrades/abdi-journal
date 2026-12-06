@@ -77,7 +77,8 @@ function why(e){
 }
 if(!code){bad("This page is opened from the link in your email. Request a reset from the login page.")}
 else if(mode==="resetPassword"){
-    verifyPasswordResetCode(auth,code).then(function(email){
+  verifyPasswordResetCode(auth,code).then(function(email){
+    /* 15-minute limit (works when the link is opened on the device that asked for it) */
     try{var pr=JSON.parse(localStorage.getItem("pm_reset")||"null");
       if(pr&&pr.e===String(email).toLowerCase()&&Date.now()-pr.t>15*60*1000){bad("This reset link has expired (links last 15 minutes). Please request a new one from the login page.");return}}catch(x){}
     $("em").textContent=email;show("form");$("p1").focus();
@@ -88,12 +89,13 @@ else if(mode==="resetPassword"){
     if(a.length<6){$("err").textContent="Use at least 6 characters.";return}
     if(a!==b){$("err").textContent="The two passwords don't match.";return}
     $("err").textContent="";$("go").disabled=true;$("go").textContent="Saving…";
-    confirmPasswordReset(auth,code,a).then(function(){show("done")}).catch(function(e){
+    confirmPasswordReset(auth,code,a).then(function(){try{localStorage.removeItem("pm_reset")}catch(x){}show("done")}).catch(function(e){
       $("go").disabled=false;$("go").textContent="Save new password";$("err").textContent=why(e);
     });
   });
-}else if(mode==="verifyEmail"){
-  applyActionCode(auth,code).then(function(){$("done").querySelector("h1").textContent="✓ Email confirmed";$("done").querySelector("p").textContent="Thank you. You can continue to PipsMind.";show("done")}).catch(function(e){bad(why(e))});
+}else if(mode==="verifyEmail"||mode==="verifyAndChangeEmail"||mode==="recoverEmail"){
+  var msgs={verifyEmail:["✓ Email confirmed","Thank you. You can continue to PipsMind."],verifyAndChangeEmail:["✓ Email updated","Your sign-in email has been changed. Please log in to PipsMind again with your new email."],recoverEmail:["✓ Email restored","Your previous sign-in email has been restored. If you did not ask for the change, please reset your password."]};
+  applyActionCode(auth,code).then(function(){var m=msgs[mode];$("done").querySelector("h1").textContent=m[0];$("done").querySelector("p").textContent=m[1];show("done")}).catch(function(e){bad(why(e))});
 }else{bad("This link type is not supported here.")}
 </script>
 </body>
