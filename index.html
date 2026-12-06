@@ -76,6 +76,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 #dlpop h3{margin:0 0 4px;font:700 17px Georgia,serif;color:#fff}#dlpop p{margin:0 0 10px;font-size:13px;color:#c9d3e3;line-height:1.45}
 #dlpop .dbb{display:flex;gap:8px;flex-wrap:wrap}#dlpop a.go,#dlpop button.go{background:#e0b84a;color:#0b1f3a;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer}
 #dlpop button.no{background:transparent;color:#c9d3e3;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:9px 12px;font-size:13px;cursor:pointer}#dlpop .hv{background:none;border:0;color:#8ea0bb;font-size:12px;text-decoration:underline;cursor:pointer;padding:9px 4px}
+.dtools{display:flex;justify-content:flex-end;gap:6px;margin:0 0 8px}
+#dash{display:flex;flex-wrap:wrap;gap:12px}.dbk{width:100%;position:relative;min-width:0}.dbk[data-b="donut"],.dbk[data-b="eq"]{width:auto;flex:1 1 320px}
+#dash .dbk>.p,#dash .dbk>.cards{margin:0!important}
+.dgh{display:none}#dash.edit{-webkit-user-select:none;user-select:none}#dash.edit .dgh{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:10px 10px 0 0;padding:7px 10px;font-size:12px;font-weight:700;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#dash.edit .dbk{outline:2px dashed var(--gold);outline-offset:3px;border-radius:12px}#dash.edit .dbk>*:not(.dgh){pointer-events:none}
+.dgh .dgn{flex:1}.dgh button{background:rgba(255,255,255,.14);border:0;color:#fff;width:30px;height:28px;border-radius:7px;font-size:14px;cursor:pointer;pointer-events:auto}
+.dbk.dragging{opacity:.55;outline-color:var(--win)!important;z-index:5}
+.alr{display:grid;grid-template-columns:1fr 112px auto auto;gap:8px;align-items:center;margin-bottom:8px}.alr input[type=text],.alr input[type=time]{margin:0;min-width:0}.alr label.tg2{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);white-space:nowrap}.alr label.tg2 input{width:auto;margin:0}
+@media(max-width:480px){.alr{grid-template-columns:1fr 130px}.alr input[type=time]{padding-left:6px;padding-right:6px}.alr label.tg2,.alr button{justify-self:start}}
+#sal{position:fixed;inset:0;z-index:120;background:rgba(7,21,42,.7);display:none;align-items:center;justify-content:center;padding:16px}#sal.on{display:flex}
+#sal .sb{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:16px;border-top:5px solid var(--gold);padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#sal h2{margin:0 0 2px;font:700 20px Georgia,serif}#sal .st{color:var(--mute);font-size:13px;margin:0 0 12px}
+#sal label.rk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;cursor:pointer;font-size:14px;line-height:1.35}#sal label.rk input{width:20px;height:20px;margin:1px 0 0;flex:none}#sal label.rk.ck{background:var(--winbg);border-color:var(--win)}
+#sal .pn{margin:10px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-line;font-size:13px}
+#sal .sbt{display:flex;gap:8px;margin-top:12px}#sal .sbt .btn{flex:1}
 a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:210;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
 #lock h2{font:700 24px Georgia,serif;margin:10px 0 4px;color:#fff}#lock p{color:#c9d3e3;margin:0 0 16px;font-size:14px}#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#14213d;margin:0 auto 10px}#lock .le{color:#ff8f87;min-height:18px;font-size:13px;margin-bottom:8px}#lock a{color:#e0b84a;font-size:13px;cursor:pointer;margin-top:14px;display:inline-block;text-decoration:underline}#lock .btn{min-width:160px}
 .pcd .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pcd .ph h2{margin:0}
@@ -403,13 +418,15 @@ body.expired .view{display:none!important}
 <div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
-<section id="v-dashboard" class="view"><div class="cards" id="cards"></div>
-<div class="p pcd" id="plancard" style="margin-bottom:12px"></div>
-<div class="p rc" id="recap"></div>
-<div class="row">
- <div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div>
- <div class="p"><h2>Account balance by day</h2><div id="eq"></div></div>
-</div></section><section id="v-new" class="view"><div class="p" style="margin-bottom:14px">
+<section id="v-dashboard" class="view"><div class="dtools"><button class="btn gh sm" id="dedit" type="button">✏️ Edit layout</button><span id="dedt" style="display:none"><button class="btn sm" id="ddone" type="button">Done</button> <button class="btn gh sm" id="drst" type="button">Reset to default</button></span></div>
+<div id="dash">
+<div class="dbk" data-b="cards"><div class="cards" id="cards"></div></div>
+<div class="dbk" data-b="plan"><div class="p pcd" id="plancard"></div></div>
+<div class="dbk" data-b="recap"><div class="p rc" id="recap"></div></div>
+<div class="dbk" data-b="donut"><div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div></div>
+<div class="dbk" data-b="eq"><div class="p"><h2>Account balance by day</h2><div id="eq"></div></div></div>
+</div>
+</section><section id="v-new" class="view"><div class="p" style="margin-bottom:14px">
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><button class="btn gh sm" id="bk">← Back</button><h2 id="ft" style="margin:0">New trade</h2></div>
  <div class="g">
   <div><label>Date</label><input type="date" id="date"><div class="tno" id="tno"></div></div>
@@ -456,6 +473,12 @@ body.expired .view{display:none!important}
   <div style="margin-bottom:10px"><label for="pnote">My reminder to self</label><textarea id="pnote" rows="4" maxlength="300" placeholder="e.g. Wait for confirmation. No revenge trades. Stop after the target."></textarea></div>
   <button class="btn" id="psave">Save plan</button> <button class="btn gh" id="pclr">Clear plan</button>
   <div class="nc" id="pst" style="margin-top:8px;min-height:16px"></div></div>
+ <div class="p" style="margin-top:14px"><h2>Session alerts</h2>
+  <p class="hint">Set the times you trade. When the time arrives, PipsMind pops up your rules checklist so you read it before you take a trade. Alerts show while PipsMind is open on your device.</p>
+  <div id="alist2"></div>
+  <label class="tg2" style="display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="alwk" style="width:auto;margin:0"> Weekdays only (Mon–Fri)</label>
+  <button class="btn gh" id="aladd" type="button">＋ Add alert time</button> <button class="btn" id="alsave" type="button">Save alerts</button>
+  <div class="nc" id="alst" style="margin-top:8px;min-height:16px"></div></div>
  <p class="hint" style="margin-top:12px">Your subscription: <b>Free</b>, no payment needed. Questions? <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p>
 </section><section id="v-settings" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
  <div class="p"><div style="margin-bottom:10px;max-width:260px"><label for="sstart">Starting balance ($)</label><input type="number" step="0.01" id="sstart"></div>
@@ -468,6 +491,9 @@ body.expired .view{display:none!important}
   <div style="margin-bottom:10px;max-width:300px"><label for="aname">Current account name</label><input id="aname" maxlength="21"></div>
   <button class="btn" id="arn">Rename</button> <button class="btn gh" id="aadd">＋ Add account</button> <button class="btn gh" id="adel" style="color:var(--loss)">Delete this account</button>
   <div class="nc" id="ast" style="margin-top:8px;min-height:16px"></div></div>
+ <div class="p" style="margin-top:14px"><h2>Email address</h2>
+  <p class="hint">Your sign-in email: <b id="emnow"></b>. To change it, we send a verification link to the new address. Once you open it, your sign-in email is updated to the new one.</p>
+  <button class="btn" id="emchg" type="button">Change email</button><div class="nc" id="emst" style="margin-top:8px;min-height:16px"></div></div>
  <div class="p" style="margin-top:14px"><h2>App lock (PIN)</h2>
   <p class="hint">Choose a PIN or a password. PipsMind asks for it every time you open PipsMind or come back to it after leaving. Stored only on this device.</p>
   <div class="nc" id="lkst" style="margin-bottom:8px"></div>
@@ -630,6 +656,7 @@ body.expired .view{display:none!important}
 <div id="lpwb"><input id="lpw" type="password" autocomplete="off" autocapitalize="off" placeholder="Enter your lock password"><button class="btn" id="lpwgo" type="button">Unlock</button></div>
 <div id="lpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x" class="sm" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="sm go" aria-label="Unlock">✓</button></div>
 <a id="lout">Forgot PIN? Sign out</a><div class="lkf">Locked for your privacy · Abdi Trades</div></div></div>
+<div id="sal" role="dialog" aria-modal="true" aria-labelledby="salt"><div class="sb"><h2 id="salt"></h2><p class="st" id="sals"></p><div id="salr"></div><div class="pn" id="salp" style="display:none"></div><div class="sbt"><button class="btn gh" id="salz" type="button">Snooze 10 min</button><button class="btn" id="salok" type="button">I'm ready</button></div></div></div>
 <div id="srch" role="dialog" aria-modal="true" aria-label="Search"><div class="sb"><div class="sh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sin" type="search" placeholder="Search pages, trades, accounts, settings…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" id="sx" type="button">Close</button></div><div id="sres"></div></div></div>
 <div id="dlpop" role="dialog" aria-label="Get the app"><div class="db"><h3>Get the PipsMind app</h3><p id="dlpt">Faster to open, full screen, and it keeps you signed in. Free for Android.</p><div class="dbb"><a class="go" id="dlgo" href="downloads/PipsMind.apk" download="PipsMind.apk">⬇ Download app</a><button class="no" id="dlno" type="button">Maybe later</button><button class="hv" id="dlhv" type="button">I already have it</button></div></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><label id="dshow" style="display:none;margin:6px 0 0;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="dshowc" style="width:auto;margin-right:6px">Show what I type</label><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
@@ -718,7 +745,7 @@ lkUI();if(LK&&!VIEWER_)lockShow();else document.documentElement.classList.remove
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, verifyBeforeUpdateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
 var GPEND=false;
@@ -771,7 +798,8 @@ function renderAcc(){
   renderAccList();
 }
 var PLAN=null,unPl=null;
-function unsub(){[unT,unS,unC,unR,unPl].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=null}
+var unAl2=null;
+function unsub(){[unT,unS,unC,unR,unPl,unAl2].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=null}
 function pmReady(){document.documentElement.classList.remove("pmin")}
 function sub(){
   unsub();TLOAD=false;
@@ -779,6 +807,7 @@ function sub(){
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
+  ALR={wk:true,items:[]};unAl2=onValue(ref(db,base()+"/settings/alerts"),function(sn){var v=sn.val();var it=v&&v.items?(Array.isArray(v.items)?v.items:Object.keys(v.items).map(function(k){return v.items[k]})):[];ALR={wk:v?v.wk!==false:true,items:it};if(document.activeElement&&/alist2|alwk/.test((document.activeElement.closest("#alist2")||{}).id||""))return;alRows()},err);
   PLAN=null;unPl=onValue(ref(db,base()+"/settings/plan"),function(sn){PLAN=sn.val()||null;fillPlan();if(lastC)renderPlanCard(lastC)},err);
 }
 function switchAcc(id,quiet){
@@ -947,6 +976,125 @@ $("sres").addEventListener("click",function(e){
   if(b.dataset.rq!==undefined){var q=SQ[+b.dataset.rq];$("sin").value=q;srender(q);try{$("sin").focus()}catch(x){}}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("srch").classList.contains("on"))sclose();else if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")&&uid&&!$("lock").classList.contains("on")){e.preventDefault();sopen()}});
+/* ---- dashboard layout (drag to rearrange) ---- */
+var DBN={cards:"Stats cards",plan:"My trading plan",recap:"Weekly recap",donut:"Wins vs losses",eq:"Balance chart"},DBD=["cards","plan","recap","donut","eq"];
+function dashOrder(){return [].map.call($("dash").children,function(x){return x.dataset.b})}
+function applyDash(o){
+  var d=$("dash"),map={};[].forEach.call(d.children,function(x){map[x.dataset.b]=x});
+  var seen={},list=[];(Array.isArray(o)?o:[]).concat(DBD).forEach(function(k){if(map[k]&&!seen[k]){seen[k]=1;list.push(k)}});
+  list.forEach(function(k){d.appendChild(map[k])});
+  if(lastC)try{drawEq(lastC)}catch(e){}
+}
+function dashSave(){var o=dashOrder();try{localStorage.setItem("pm_dash_"+uid,JSON.stringify(o))}catch(e){}if(uid)set(ref(db,"users/"+uid+"/profile/dashOrder"),o).catch(function(){})}
+function dashLoad(){
+  var o=null;try{o=JSON.parse(localStorage.getItem("pm_dash_"+uid)||"null")}catch(e){}if(o)applyDash(o);
+  get(ref(db,"users/"+uid+"/profile/dashOrder")).then(function(sn){var v=sn.val();if(Array.isArray(v)){applyDash(v);try{localStorage.setItem("pm_dash_"+uid,JSON.stringify(v))}catch(e){}}}).catch(function(){});
+}
+function dashEdit(on){
+  var d=$("dash");d.classList.toggle("edit",on);$("dedit").style.display=on?"none":"";$("dedt").style.display=on?"":"none";
+  [].forEach.call(d.querySelectorAll(".dgh"),function(x){x.remove()});
+  if(!on)return;
+  [].forEach.call(d.children,function(b){
+    var h=document.createElement("div");h.className="dgh";h.innerHTML='<span class="dgn">⠿ '+esc(DBN[b.dataset.b]||b.dataset.b)+'</span><button type="button" data-mv="-1" aria-label="Move up">▲</button><button type="button" data-mv="1" aria-label="Move down">▼</button>';
+    b.insertBefore(h,b.firstChild);
+  });
+}
+$("dedit").onclick=function(){dashEdit(true)};
+$("ddone").onclick=function(){dashEdit(false);dashSave();msg("✓ Dashboard layout saved.")};
+$("drst").onclick=function(){ask({t:"Reset dashboard?",m:"Put every section back in the original order.",ok:"Reset"},function(v){if(!v)return;applyDash(DBD);try{localStorage.removeItem("pm_dash_"+uid)}catch(e){}if(uid)remove(ref(db,"users/"+uid+"/profile/dashOrder")).catch(function(){});dashEdit(true);msg("✓ Dashboard reset to default.")})};
+$("dash").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-mv]");if(!b)return;
+  var el=b.closest(".dbk"),v=+b.dataset.mv;
+  if(v<0&&el.previousElementSibling)el.parentNode.insertBefore(el,el.previousElementSibling);
+  else if(v>0&&el.nextElementSibling)el.parentNode.insertBefore(el.nextElementSibling,el);
+  if(lastC)try{drawEq(lastC)}catch(x){}dashSave();
+});
+(function(){
+  var cur=null;
+  $("dash").addEventListener("pointerdown",function(e){
+    var h=e.target.closest(".dgh");if(!h||e.target.closest("button"))return;
+    cur=h.closest(".dbk");cur.classList.add("dragging");try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();
+  });
+  $("dash").addEventListener("pointermove",function(e){
+    if(!cur)return;
+    var x=e.clientX,y=e.clientY;
+    if(y<90)window.scrollBy(0,-14);else if(y>innerHeight-90)window.scrollBy(0,14);
+    var t=null;[].forEach.call($("dash").children,function(k){if(k===cur)return;var r=k.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)t=k});
+    if(!t)return;var r=t.getBoundingClientRect(),after=(r.width>=$("dash").clientWidth-4)?(y>r.top+r.height/2):(x>r.left+r.width/2);
+    var ref2=after?t.nextElementSibling:t;if(ref2!==cur)t.parentNode.insertBefore(cur,ref2);
+  });
+  function end(){if(!cur)return;cur.classList.remove("dragging");cur=null;if(lastC)try{drawEq(lastC)}catch(x){}dashSave()}
+  $("dash").addEventListener("pointerup",end);$("dash").addEventListener("pointercancel",end);
+})();
+/* ---- session alerts ---- */
+var ALR={wk:true,items:[]},unAl=null,ALK={};
+function alRows(){
+  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'"><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button></div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert time”.</div>';
+  $("alwk").checked=!!ALR.wk;
+}
+$("alist2").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i;if(!ALR.items[i])return;var k=t.dataset.al;ALR.items[i][k]=k==="on"?t.checked:t.value});
+$("alist2").addEventListener("click",function(e){var b=e.target.closest("[data-aldel]");if(b){ALR.items.splice(+b.dataset.aldel,1);alRows()}});
+$("alwk").onchange=function(){ALR.wk=this.checked};
+$("aladd").onclick=function(){if(ALR.items.length>=8){$("alst").textContent="You can set up to 8 alerts.";return}ALR.items.push({id:"a"+Date.now().toString(36),l:"",t:"",on:true});alRows()};
+$("alsave").onclick=function(){
+  if(!uid)return;
+  var items=ALR.items.filter(function(a){return a.t});
+  for(var i=0;i<items.length;i++)if(!/^\d{2}:\d{2}$/.test(items[i].t)){$("alst").style.color="var(--loss)";$("alst").textContent="Pick a valid time for each alert.";return}
+  items=items.map(function(a){return{id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,on:a.on!==false}});
+  $("alst").style.color="";$("alst").textContent="Saving…";
+  set(ref(db,base()+"/settings/alerts"),{wk:!!ALR.wk,items:items}).then(function(){$("alst").style.color="var(--win)";$("alst").textContent="✓ Alerts saved.";msg("✓ Session alerts saved.")}).catch(function(e){$("alst").style.color="var(--loss)";$("alst").textContent="Could not save: "+(e&&e.message?e.message:e)});
+};
+var SALQ=[],SALN=null;
+function alShow(a,late){
+  SALN=a;$("salt").textContent="⏰ "+a.l;$("sals").textContent=late?"Your alert time was "+a.t+". Read your rules before you trade.":"It's "+a.t+". Read your rules before you trade.";
+  $("salr").innerHTML=RULES.map(function(r,i){return '<label class="rk"><input type="checkbox" data-rk="'+i+'"><span>'+esc(r)+'</span></label>'}).join("");
+  var pn=PLAN&&PLAN.note;$("salp").style.display=pn?"":"none";$("salp").textContent=pn||"";
+  $("sal").classList.add("on");
+}
+$("salr").addEventListener("change",function(e){var l=e.target.closest("label.rk");if(l)l.classList.toggle("ck",e.target.checked)});
+$("salok").onclick=function(){$("sal").classList.remove("on");SALN=null};
+$("salz").onclick=function(){var a=SALN;$("sal").classList.remove("on");SALN=null;if(a)setTimeout(function(){SALQ.push(a)},10*60*1000)};
+function alTick(){
+  if(VIEWER||!uid||!ALR.items.length||$("sal").classList.contains("on")||$("lock").classList.contains("on")||$("dlg").classList.contains("on")||document.documentElement.classList.contains("pmin"))return;
+  if(SALQ.length){alShow(SALQ.shift(),false);return}
+  var d=new Date(),dow=d.getDay();if(ALR.wk&&(dow===0||dow===6))return;
+  var now=d.getHours()*60+d.getMinutes(),dk=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  for(var i=0;i<ALR.items.length;i++){
+    var a=ALR.items[i];if(a.on===false||!/^\d{2}:\d{2}$/.test(a.t||""))continue;
+    var m=+a.t.slice(0,2)*60+ +a.t.slice(3),diff=now-m;
+    if(diff<0||diff>10)continue;
+    var key="pm_al_"+uid+"_"+ACC+"_"+dk+"_"+(a.id||a.t);
+    try{if(localStorage.getItem(key))continue;localStorage.setItem(key,"1")}catch(e){}
+    alShow(a,diff>1);return;
+  }
+}
+setInterval(alTick,15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(alTick,600)});
+/* ---- change email ---- */
+function emUI(){if($("emnow"))$("emnow").textContent=EM||""}
+$("emchg").onclick=function(){
+  var u=auth.currentUser,st=$("emst");if(!u||!uid)return;
+  var hasPw=u.providerData.some(function(p){return p.providerId==="password"});
+  if(!hasPw){st.style.color="var(--loss)";st.textContent="Your email comes from Google sign-in, so it can't be changed here.";return}
+  st.style.color="";st.textContent="";
+  ask({t:"New email address",m:"Type the new email you want to sign in with. We will send a verification link to it.",input:1,max:100,ok:"Continue"},function(v){
+    if(v===null)return;var ne=String(v).trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ne)){st.style.color="var(--loss)";st.textContent="That email does not look right.";return}
+    if(ne===String(u.email||"").toLowerCase()){st.style.color="var(--loss)";st.textContent="That is already your email.";return}
+    ask({t:"Confirm it's you",m:"Enter your current sign-in password to change your email to "+ne+".",input:1,max:128,type:"password",ok:"Send link"},function(pw){
+      if(pw===null)return;
+      st.style.color="";st.textContent="Checking your password…";
+      reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw)).then(function(){
+        st.textContent="Sending the verification link…";return verifyBeforeUpdateEmail(u,ne);
+      }).then(function(){
+        st.style.color="var(--win)";st.textContent="✓ Link sent to "+ne+". Open it to finish. Your email changes to "+ne+" after you verify, and until then you keep signing in with "+u.email+".";
+        msg("✓ Verification link sent to "+ne+".");
+      }).catch(function(e){
+        var c=e&&e.code?e.code:"";st.style.color="var(--loss)";
+        st.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?"Wrong password. Nothing was changed.":/email-already-in-use/.test(c)?"That email is already used by another account.":/too-many/.test(c)?"Too many tries. Please wait a few minutes.":/invalid-email/.test(c)?"That email is not valid.":"Could not send the link"+(c?" ("+c+")":"")+".";
+      });
+    });
+  });
+};
 var NAVS=[(location.hash.slice(1)||"dashboard")];
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1)||"dashboard";if(NAVS[NAVS.length-1]!==h)NAVS.push(h);if(NAVS.length>30)NAVS.shift()});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-back]");if(!b)return;NAVS.pop();var t=NAVS.pop();go(t&&t!=="signin"&&t!=="signup"?t:"dashboard")});
@@ -1941,7 +2089,7 @@ else{
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     if(!u)document.documentElement.classList.remove("pmin");else setTimeout(pmReady,3500);
     if(!u){DELMODE=false;lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
-    uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
+    uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
     unSh=onValue(ref(db,"users/"+uid+"/shares"),function(sn){SHARES=sn.val()||{};renderShare();cleanShares()},err);
