@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://trading-journal-d2c59-default-rtdb.firebaseio.com" crossorigin>
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
 <script>try{if(window.AndroidApp||/; wv\)/.test(navigator.userAgent))document.documentElement.className+=" pmapp"}catch(e){}</script>
-<script>try{if(!/[?&]view=/.test(location.search)){var pc=" pmin";if(localStorage.getItem("pm_lock"))pc+=" pmlk";document.documentElement.className+=pc;setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}}catch(e){}</script>
+<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";document.documentElement.className+=pc;setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
@@ -148,9 +148,9 @@ input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--lin
 textarea{resize:vertical;min-height:50px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:7px 14px;cursor:pointer;font-weight:700}
-.seg .on.P,.seg .on.ok{background:var(--winbg);color:var(--win)}.seg .on.L,.seg .on.no{background:var(--lossbg);color:var(--loss)}.seg .on.O{background:var(--open)}
+.seg .on.P,.seg .on.ok{background:var(--winbg);color:var(--win)}.seg .on.L,.seg .on.no{background:var(--lossbg);color:var(--loss)}.seg .on.O{background:var(--open)}.seg .on.BE{background:rgba(47,111,219,.16);color:#2f6fdb}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .slot{border:2px dashed var(--line);border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);cursor:pointer;overflow:hidden;position:relative;margin:0;font-size:13px}
 .slot.act{border-color:var(--gold)}.slot img{width:100%;max-height:220px;object-fit:contain;display:block}
@@ -164,7 +164,7 @@ textarea{resize:vertical;min-height:50px}
 .t:last-child{border-radius:0 0 10px 10px}
 .t .h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .bd{border-radius:6px;padding:2px 10px;font-weight:700;font-size:12px}
-.bd.P{background:var(--winbg);color:var(--win)}.bd.L{background:var(--lossbg);color:var(--loss)}.bd.O{background:var(--open)}
+.bd.P{background:var(--winbg);color:var(--win)}.bd.L{background:var(--lossbg);color:var(--loss)}.bd.O{background:var(--open)}.bd.BE{background:rgba(47,111,219,.16);color:#2f6fdb}
 .tags{color:var(--mute);font-size:12px}
 .th{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .th figure{margin:0}.th img{height:110px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block}
@@ -252,7 +252,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 .jf button{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px;font-weight:700;cursor:pointer;color:var(--mute)}
 .jf button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.jf .cnt{margin-left:auto;color:var(--mute);font-size:12px}
 .dh>b{font-size:14px}.dh .dm{font-size:12px;color:#cbd5e1}.dh .dm b{color:#fff}.dh .gp{color:#7ee0a8!important}.dh .gl{color:#ff9d96!important}
-.t{border-left:5px solid var(--gold);padding:12px 14px}.t.rP{border-left-color:var(--win)}.t.rL{border-left-color:var(--loss)}
+.t{border-left:5px solid var(--gold);padding:12px 14px}.t.rP{border-left-color:var(--win)}.t.rL{border-left-color:var(--loss)}.t.rBE{border-left-color:#2f6fdb}
 .th1{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
 .amt{font:700 20px Georgia,serif}.acts{margin-left:auto}
 .its{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px 14px}
@@ -423,7 +423,7 @@ html.pmapp #dlapp,html.pmapp #la,html.pmapp .lm a[data-scroll=la],html.pmapp #lm
 html.pmin #splash{position:fixed;inset:0;z-index:200;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 html.pmin #splash .sl{font:700 30px Georgia,serif}html.pmin #splash .sl i{font-style:normal;color:#e0b84a}
 html.pmin #splash .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#e0b84a;animation:spl .8s linear infinite}
-html.pmin #auth,html.pmin #land{display:none!important}
+html.pmin #auth,html.pmin #land{display:none!important}#splash .sm{display:none;color:#c9d3e3;font:600 14px system-ui,sans-serif}html.pmv #splash .sm{display:block}
 @keyframes spl{to{transform:rotate(360deg)}}
 #msg{display:none}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:min(92vw,430px);background:#0b1f3a;color:#fff;border:1px solid #e0b84a;border-radius:12px;padding:11px 16px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;text-align:center}
@@ -476,10 +476,11 @@ body.expired .view{display:none!important}
   <div><label>Setup name (optional)</label><input id="setup" maxlength="40" placeholder="e.g. London breakout"></div>
  </div>
  <div class="g">
-  <div><label>Result (choose)</label><div class="seg" id="res"><button data-v="P" class="P">Profit</button><button data-v="L" class="L">Loss</button><button data-v="O" class="O">Open</button></div></div>
+  <div><label>Result (choose)</label><div class="seg" id="res"><button data-v="P" class="P">Profit</button><button data-v="L" class="L">Loss</button><button data-v="BE" class="BE">Break even</button><button data-v="O" class="O">Open</button></div></div>
   <div><label>RR</label><input type="number" step="0.1" min="0" id="rr" value="2"></div>
   <div><label>Risk money ($)</label><input type="number" step="0.01" min="0" id="risk" value="10"></div>
   <div><label>Won / lost ($)</label><input id="amt" disabled></div>
+  <div id="bebox" style="display:none"><label for="bepl">Break even result ($)</label><input type="number" step="any" min="0" inputmode="decimal" id="bepl" placeholder="0 or a small profit, e.g. 2.50"><div class="nc" style="margin-top:4px">Break even is either $0 or a small profit. Leave it empty for exactly 0. If you lost money, choose Loss.</div></div>
  </div>
  <div class="g">
   <div><label for="ep">Entry price</label><input type="number" step="any" inputmode="decimal" id="ep" placeholder="e.g. 2650.50"></div>
@@ -585,7 +586,7 @@ body.expired .view{display:none!important}
  <div class="p gfe"><h2>What PipsMind gives you</h2><div class="gfg"><div class="gft"><i>📊</i><b>Dashboard</b><span>Balance, win rate, weekly recap, plan card and charts.</span></div><div class="gft"><i>➕</i><b>Trade journal</b><span>Log every trade with prices, screenshots, emotions and a conclusion.</span></div><div class="gft"><i>🎯</i><b>Trading plan</b><span>Daily target, loss limit, trade limit, risk, minimum RR and rules.</span></div><div class="gft"><i>🔔</i><b>Session alerts</b><span>Alarm with your chosen sound and rules checklist, even when the app is closed.</span></div><div class="gft"><i>👤</i><b>Multiple accounts</b><span>Separate journals for each trading account.</span></div><div class="gft"><i>📅</i><b>Calendar and metrics</b><span>See every day at a glance and track your consistency.</span></div><div class="gft"><i>🧮</i><b>Calculator</b><span>Pips and profit or loss before you enter a trade.</span></div><div class="gft"><i>🔒</i><b>App lock</b><span>PIN or password every time the app is opened.</span></div><div class="gft"><i>🔗</i><b>Share link</b><span>View-only link that expires in 15 minutes to 2 hours.</span></div><div class="gft"><i>🔎</i><b>Search</b><span>Find pages, trades, accounts and settings fast.</span></div></div></div>
  <div class="gjump" id="gjump"><a href="#guide" data-g="start">Getting started</a><a href="#guide" data-g="trade">Logging a trade</a><a href="#guide" data-g="dash">Dashboard</a><a href="#guide" data-g="plan">Plan</a><a href="#guide" data-g="alert">Alerts</a><a href="#guide" data-g="acc">Accounts</a><a href="#guide" data-g="sec">Security</a><a href="#guide" data-g="tools">Tools</a><a href="#guide" data-g="fix">Troubleshooting</a></div>
  <div class="p gsec" id="g-start"><h2><span>🚀</span> Getting started</h2><p class="hint">Five steps to a journal that works for you.</p><details class="gi"><summary>1. Create your account</summary><div class="gb">Sign up with your email and a password, or continue with Google. Choose a username (3 to 20 letters, numbers or _). Your journal is saved to your account, so you can open it on any phone or computer.</div></details><details class="gi"><summary>2. Set your starting balance and rules</summary><div class="gb">Open <b>Settings → Trading</b>. Type your starting balance and write your trading rules, one per line. Each rule becomes a tick box on every new trade.</div></details><details class="gi"><summary>3. Write your trading plan</summary><div class="gb">Open <b>My plan</b> and fill in your daily target, maximum daily loss, maximum trades, risk per trade, minimum RR, the pairs and sessions you trade, and a reminder to yourself. Press <b>Save plan</b>.</div></details><details class="gi"><summary>4. Log your first trade</summary><div class="gb">Open <b>New trade</b>, fill in the details and press <b>Save trade</b>. See “Logging a trade” below.</div></details><details class="gi"><summary>5. Review</summary><div class="gb">Check the <b>Dashboard</b>, <b>Journal</b>, <b>Calendar</b> and <b>Metrics</b> to learn what works and what does not.</div></details></div>
- <div class="p gsec" id="g-trade"><h2><span>➕</span> Logging a trade</h2><p class="hint">Every box on the New trade page, in plain words.</p><details class="gi"><summary>Date, balance, pair and setup</summary><div class="gb">Pick the date, check the starting balance, choose the pair and, if you like, name your setup (for example “London breakout”).</div></details><details class="gi"><summary>Result, RR and risk money</summary><div class="gb">Choose <b>Profit</b>, <b>Loss</b> or <b>Open</b>. RR is your reward for each 1 you risk (RR 2 means 1 : 2). Risk money is the dollars you risked. The <b>Won / lost</b> box works itself out: a profit is risk × RR, a loss is minus your risk.</div></details><details class="gi"><summary>Entry price, Stop loss and Take profit</summary><div class="gb">Type your three prices. PipsMind works out if it is a buy or a sell and fills in the RR for you. If the prices do not make sense (for example a buy with the stop loss above the entry) a red warning appears. You can still change the RR by hand.</div></details><details class="gi"><summary>Entry type, trend, sessions and news</summary><div class="gb">Record how you entered (Confirmation or Aggressive), the trend, the session you traded and exited in, and whether news was confirmed.</div></details><details class="gi"><summary>Emotional state</summary><div class="gb">Choose how you felt. Over time this shows you which feelings cost you money.</div></details><details class="gi"><summary>Rules checklist</summary><div class="gb">Tick the rules you followed. The count shows how many you kept. Trades you saved earlier keep the rules they were saved with.</div></details><details class="gi"><summary>Screenshots</summary><div class="gb">Add a <b>before</b> and an <b>after</b> screenshot. You can tap to choose a picture or paste one with Ctrl+V on a computer.</div></details><details class="gi"><summary>Notes and conclusion</summary><div class="gb">Notes are free text. The <b>conclusion</b> is required for Profit and Loss trades: write what you learned. It shows at the bottom of the trade.</div></details><details class="gi"><summary>Open trades</summary><div class="gb">Save a trade as <b>Open</b> while it runs. Later press <b>Edit</b> on it, add the after screenshot, choose the result and update it.</div></details><details class="gi"><summary>Edit or delete</summary><div class="gb">In the <b>Journal</b>, every trade card has <b>Edit</b> and <b>Delete</b>. Deleting asks you to confirm.</div></details></div>
+ <div class="p gsec" id="g-trade"><h2><span>➕</span> Logging a trade</h2><p class="hint">Every box on the New trade page, in plain words.</p><details class="gi"><summary>Date, balance, pair and setup</summary><div class="gb">Pick the date, check the starting balance, choose the pair and, if you like, name your setup (for example “London breakout”).</div></details><details class="gi"><summary>Result, RR and risk money</summary><div class="gb">Choose <b>Profit</b>, <b>Loss</b>, <b>Break even</b> or <b>Open</b>. Break even means price came back near your entry, for example after you moved your stop loss to entry or just above it. Break even is either $0 or a small profit: type the small profit, such as 2.50 (leave it empty for exactly $0). If you lost money, choose Loss. The amount counts in your balance, but the trade does not count as a win or a loss.  RR is your reward for each 1 you risk (RR 2 means 1 : 2). Risk money is the dollars you risked. The <b>Won / lost</b> box works itself out: a profit is risk × RR, a loss is minus your risk.</div></details><details class="gi"><summary>Entry price, Stop loss and Take profit</summary><div class="gb">Type your three prices. PipsMind works out if it is a buy or a sell and fills in the RR for you. If the prices do not make sense (for example a buy with the stop loss above the entry) a red warning appears. You can still change the RR by hand.</div></details><details class="gi"><summary>Entry type, trend, sessions and news</summary><div class="gb">Record how you entered (Confirmation or Aggressive), the trend, the session you traded and exited in, and whether news was confirmed.</div></details><details class="gi"><summary>Emotional state</summary><div class="gb">Choose how you felt. Over time this shows you which feelings cost you money.</div></details><details class="gi"><summary>Rules checklist</summary><div class="gb">Tick the rules you followed. The count shows how many you kept. Trades you saved earlier keep the rules they were saved with.</div></details><details class="gi"><summary>Screenshots</summary><div class="gb">Add a <b>before</b> and an <b>after</b> screenshot. You can tap to choose a picture or paste one with Ctrl+V on a computer.</div></details><details class="gi"><summary>Notes and conclusion</summary><div class="gb">Notes are free text. The <b>conclusion</b> is required for Profit and Loss trades: write what you learned. It shows at the bottom of the trade.</div></details><details class="gi"><summary>Open trades</summary><div class="gb">Save a trade as <b>Open</b> while it runs. Later press <b>Edit</b> on it, add the after screenshot, choose the result and update it.</div></details><details class="gi"><summary>Edit or delete</summary><div class="gb">In the <b>Journal</b>, every trade card has <b>Edit</b> and <b>Delete</b>. Deleting asks you to confirm.</div></details></div>
  <div class="p gsec" id="g-dash"><h2><span>📊</span> Dashboard and reports</h2><p class="hint">Your numbers at a glance.</p><details class="gi"><summary>Summary cards</summary><div class="gb">Balance, profit and loss, win rate and trade counts, worked out from your journal.</div></details><details class="gi"><summary>Weekly recap</summary><div class="gb">Every month is split into four weeks. Each week shows wins, losses and profit or loss, so you can see good and bad weeks.</div></details><details class="gi"><summary>Plan card</summary><div class="gb">Your plan stays on the Dashboard with today’s progress: today’s profit or loss, trades used, and your rules checklist.</div></details><details class="gi"><summary>Charts</summary><div class="gb"><b>Wins vs losses</b> and <b>Account balance by day</b> show how your account is moving.</div></details><details class="gi"><summary>Rearrange the Dashboard</summary><div class="gb">Press <b>Edit layout</b>, drag the blocks into the order you like, then press <b>Done</b>. <b>Reset to default</b> brings the original order back.</div></details><details class="gi"><summary>Calendar and Metrics</summary><div class="gb">The <b>Calendar</b> colours each day green or red; tap a day to see its trades. <b>Metrics</b> shows performance numbers and your consistency rule.</div></details></div>
  <div class="p gsec" id="g-plan"><h2><span>🎯</span> Trading plan and rules</h2><p class="hint">Protect your account from your own mistakes.</p><details class="gi"><summary>What the plan holds</summary><div class="gb">Daily profit target, maximum daily loss, maximum trades per day, risk per trade (%), minimum RR, the pairs and sessions you trade, and a reminder to yourself. Each trading account keeps its own plan.</div></details><details class="gi"><summary>Pairs and sessions</summary><div class="gb">Type pairs and then sessions, for example <code>xauusd eurusd london ny</code>. They turn into capital letters by themselves.</div></details><details class="gi"><summary>Warnings</summary><div class="gb">When your daily target or loss limit is reached, or all your trades are used, PipsMind warns you. If you still add another trade, it asks you <b>three times</b> before saving. This is on purpose: it is your own rule.</div></details><details class="gi"><summary>Rules checklist</summary><div class="gb">Edit the rules from the plan page with <b>Edit rules</b>. They show on the plan page, on the Dashboard and in your session alert pop-up.</div></details><details class="gi"><summary>After a stop loss</summary><div class="gb">When you save a Loss trade, PipsMind reminds you to step away, re-analyse calmly, wait for a clear structure, avoid revenge trading and stick to your plan. Patience and discipline protect your account.</div></details><details class="gi"><summary>Clear plan</summary><div class="gb"><b>Clear plan</b> removes the plan from the Dashboard after you confirm.</div></details></div>
  <div class="p gsec" id="g-alert"><h2><span>🔔</span> Session alerts and alarms</h2><p class="hint">Be ready before the market opens.</p><details class="gi"><summary>Set an alert</summary><div class="gb">On the <b>My plan</b> page, open Session alerts. Add an alert, choose a name, a time and a sound, tick <b>weekdays only</b> if you like, and press <b>Save alerts</b>. Tap ▶ to hear a sound first.</div></details><details class="gi"><summary>When it rings</summary><div class="gb">A pop-up shows your rules checklist and the alarm plays until you dismiss it.</div></details><details class="gi"><summary>Alarm when the app is closed (Android app)</summary><div class="gb">Install the Android app and allow notifications when asked. The alarm then rings at your alert times even when the app is closed. Keep the phone volume up and Do Not Disturb off. On Xiaomi, Samsung or Huawei phones, set PipsMind battery use to <b>Unrestricted</b>, otherwise the phone may stop it.</div></details><details class="gi"><summary>Test it</summary><div class="gb">In the Android app, press <b>🔔 Test alarm</b> on the alerts section to hear your chosen sound.</div></details><details class="gi"><summary>Good to know</summary><div class="gb">The website rings only while the page is open. Alarms on the phone follow the account you opened last.</div></details></div>
@@ -751,7 +752,7 @@ body.expired .view{display:none!important}
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><label id="dshow" style="display:none;margin:6px 0 0;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="dshowc" style="width:auto;margin-right:6px">Show what I type</label><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
 <div id="supm" role="menu" aria-label="Contact options"><a role="menuitem" href="mailto:info@pipsmind.com?subject=PipsMind%20support"><svg class="gml" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg><span><b>Email us</b><small>info@pipsmind.com</small></span></a><a role="menuitem" href="https://whatsapp.com/channel/0029VbEZhH25a23zS1A6hQ3r" target="_blank" rel="noopener"><svg class="wam" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span><b>WhatsApp channel</b><small>Join for updates</small></span></a></div>
 <a id="sup" href="mailto:info@pipsmind.com?subject=PipsMind%20support" aria-label="Contact support" title="Contact support: info@pipsmind.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/><path d="M18 17v1a3 3 0 0 1-3 3h-3"/></svg><span>Contact support</span></a>
-<div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div></div>
+<div id="splash" aria-hidden="true"><div class="sl">Pips<i>Mind</i></div><div class="sp"></div><div class="sm" id="spm">Opening shared journal…</div></div>
 <div id="shield" role="alert"><div>Hidden for privacy</div><small>Return to this tab to keep viewing the shared journal.</small></div>
 <div id="lb"><img alt="Screenshot"><div id="lbt"><span id="lbs"></span><button class="btn" id="lbd" type="button">⬇ Download</button><button class="btn gh" id="lbx" type="button">✕ Close</button></div><div id="lbz"><button class="btn gh" id="lbzo" type="button" aria-label="Zoom out">−</button><span id="lbp">100%</span><button class="btn gh" id="lbzi" type="button" aria-label="Zoom in">＋</button><button class="btn gh" id="lbzf" type="button">Fit</button></div></div>
 <script>
@@ -848,7 +849,7 @@ function cl(v){return v>0?"pos":v<0?"neg":""}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rid(){return Math.random().toString(36).slice(2,9)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
+function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):t.res==="BE"?num(t.be):0}
 var TT=null;
 function toast(t,bad){var e=$("toast");if(!e)return;clearTimeout(TT);if(!t){if(/…$/.test(e.textContent))e.className="";return}
   e.textContent=t;e.className="on"+(bad?" bad":"");toastPlace(e);TT=setTimeout(function(){e.className=""},bad?6500:3500)}
@@ -1095,8 +1096,8 @@ function srender(q){
   function m(x){return x.toLowerCase().indexOf(q)>=0}
   add("Pages and settings",SPAGES.filter(function(p){return m(p.t+" "+p.k+" "+p.d)}).slice(0,8));
   if(typeof ACCS!=="undefined")add("Trading accounts",ACCS.filter(function(a){return m(a.name+" account")}).map(function(a){return{i:"👤",t:a.name,d:a.id===ACC?"Open now":"Switch to this account",acc:a.id}}));
-  var tr=S.trades.filter(function(t){var r=t.res==="P"?"profit win won":t.res==="L"?"loss lost":"open";return m([t.pair,t.setup,t.note,t.concl,t.date,r,t.sess,t.trend,t.entry,t.news].join(" "))}).sort(function(a,b){return a.date<b.date?1:-1}).slice(0,12);
-  add("Trades",tr.map(function(t){var v=amt(t);return{i:t.res==="P"?"✅":t.res==="L"?"❌":"⏳",t:(t.pair||"Trade")+" · "+t.date,d:(t.res==="O"?"Open":sg(v))+(t.concl?" · "+t.concl:t.note?" · "+t.note:""),day:t.date}}));
+  var tr=S.trades.filter(function(t){var r=t.res==="P"?"profit win won":t.res==="L"?"loss lost":t.res==="BE"?"break even be breakeven":"open";return m([t.pair,t.setup,t.note,t.concl,t.date,r,t.sess,t.trend,t.entry,t.news].join(" "))}).sort(function(a,b){return a.date<b.date?1:-1}).slice(0,12);
+  add("Trades",tr.map(function(t){var v=amt(t);return{i:t.res==="P"?"✅":t.res==="L"?"❌":t.res==="BE"?"➖":"⏳",t:(t.pair||"Trade")+" · "+t.date,d:(t.res==="O"?"Open":sg(v))+(t.concl?" · "+t.concl:t.note?" · "+t.note:""),day:t.date}}));
   $("sres").innerHTML=n?out:'<div class="se">No results for “'+esc(q)+'”. Try a pair, a date, “profit”, “settings” or “plan”.</div>';
 }
 $("sbtn").onclick=sopen;$("sx").onclick=sclose;
@@ -1616,12 +1617,12 @@ function startViewer(){
   protectViewer();
   document.body.classList.add("viewer");
   $("auth").style.display="none";
-  if(VLOCK)return;
+  if(VLOCK){pmReady();return}
   var p=document.querySelector(".tt p");if(p)p.innerHTML='Read-only view · Created by <b>Abdi Trades</b>';
   var unVs=[],tmr=null,exp=0,nm="Journal",V={},got={},KEYS=["owner","expires","accName","start","trades"];
   function expire(){
     unVs.forEach(function(f){try{f()}catch(e){}});unVs=[];clearInterval(tmr);
-    S={start:100,trades:[]};document.body.classList.add("expired");render();
+    S={start:100,trades:[]};document.body.classList.add("expired");render();pmReady();
     var vx2=$("vbx");if(vx2){vx2.parentNode.querySelector("b").textContent="Link expired";vx2.textContent="This link has expired or is no longer available. Ask the owner for a new link."}msg("This link has expired or is no longer available. Ask the owner for a new link.");
   }
   function tick(){var l=exp-srv();if(SOK&&l<=0){expire();return}if(!window.VSHOWN&&SOK){window.VSHOWN=1;document.body.classList.add("vshow");setTimeout(function(){document.body.classList.remove("vshow")},7000)}var vx=$("vbx");if(vx)vx.textContent="\u201C"+nm+"\u201D \u00B7 expires in "+leftTxt(l)+" \u00B7 opens used "+Math.min(VOPEN,MAXOPEN)+" of "+MAXOPEN}
@@ -1631,7 +1632,7 @@ function startViewer(){
     exp=V.expires;nm=V.accName||"Journal";
     var tr=V.trades||{};S.start=V.start==null?100:V.start;
     S.trades=Object.keys(tr).map(function(k){return Object.assign({id:k},tr[k])});
-    render();tick();clearInterval(tmr);tmr=setInterval(tick,30000);
+    render();pmReady();tick();clearInterval(tmr);tmr=setInterval(tick,30000);
   }
   KEYS.forEach(function(k){unVs.push(onValue(ref(db,"public/"+VIEWER+"/"+k),function(sn){V[k]=sn.val();got[k]=true;applyV()},function(){expire()}))});
 }
@@ -1686,11 +1687,11 @@ function chip(c,t){return '<span class="chip '+c+'">'+esc(t)+'</span>'}
 function it(l,v,c){return '<div class="it"><small class="'+(c||"")+'">'+l+'</small>'+v+'</div>'}
 function dayList(d){return S.trades.filter(function(t){return t.date===d}).sort(function(a,b){return (a.ts||0)-(b.ts||0)||(a.id<b.id?-1:1)})}
 function tradeCard(t,n){
-  var a=amt(t),lab=t.res==="P"?"Profit":t.res==="L"?"Loss":"Open",tr=TC[t.trend]||["c-gy",""],rc=t.res==="L"?"kr":t.res==="P"?"kw":"";
+  var a=amt(t),lab=t.res==="P"?"Profit":t.res==="L"?"Loss":t.res==="BE"?"Break even":"Open",tr=TC[t.trend]||["c-gy",""],rc=t.res==="L"?"kr":t.res==="P"?"kw":"";
   var cs=t.comments?Object.keys(t.comments).map(function(k){return Object.assign({id:k},t.comments[k])}).sort(function(x,y){return x.at-y.at}):[];
   var th=(t.before||t.after)?'<div class="th">'+(t.before?'<figure><figcaption>Before trading</figcaption><img src="'+esc(t.before.url)+'" alt="Before trading" data-z="1" data-n="before"></figure>':'')+(t.after?'<figure><figcaption>After trading</figcaption><img src="'+esc(t.after.url)+'" alt="After trading" data-z="1" data-n="after"></figure>':'')+'</div>':'';
   return '<div class="sep s'+(n%5)+'"><span>Trade '+n+'</span><i></i></div><div class="t r'+t.res+'" data-id="'+t.id+'"><div class="th1">'+(t.setup?'<b class="stp">'+esc(t.setup)+'</b>':'')+'<span class="bd '+t.res+'">'+lab+'</span>'+chip("c-gd",t.pair||"XAUUSD")+'<span class="acts"><button class="btn gh sm" data-e="1">Edit</button> <button class="btn gh sm" data-x="1">Delete</button></span></div>'+
-  '<div class="kcs"><div class="kc"><small>RR</small><b>1 : '+esc(t.rr)+'</b></div><div class="kc ko"><small>Risk money</small><b>'+money(num(t.risk))+'</b></div><div class="kc '+rc+'"><small>'+(t.res==="L"?"Lost":t.res==="P"?"Won":"Result")+'</small><b>'+(t.res==="O"?"Open":sg(a))+'</b></div></div>'+
+  '<div class="kcs"><div class="kc"><small>RR</small><b>1 : '+esc(t.rr)+'</b></div><div class="kc ko"><small>Risk money</small><b>'+money(num(t.risk))+'</b></div><div class="kc '+rc+'"><small>'+(t.res==="L"?"Lost":t.res==="P"?"Won":"Result")+'</small><b>'+(t.res==="O"?"Open":t.res==="BE"?"Break even "+sg(a):sg(a))+'</b></div></div>'+
   ((t.ep!=null||t.sl!=null||t.tp!=null)?'<div class="kcs"><div class="kc"><small>Entry</small><b>'+(t.ep==null?"–":esc(t.ep))+'</b></div><div class="kc kr"><small>Stop loss</small><b>'+(t.sl==null?"–":esc(t.sl))+'</b></div><div class="kc kw"><small>Take profit</small><b>'+(t.tp==null?"–":esc(t.tp))+'</b></div></div>':'')+'<div class="its">'+it("Entry type",chip(EC[t.entry]||"c-gy",t.entry),EC[t.entry]||"c-gy")+it("Trend",chip(tr[0],tr[1]+t.trend),tr[0])+it("Session traded",chip(SC[t.sess]||"c-gy",t.sess),SC[t.sess]||"c-gy")+it("Exit session",chip(SC[t.exit]||"c-gy",t.exit),SC[t.exit]||"c-gy")+it("News",chip(NC[t.news]||"c-gy",t.news),NC[t.news]||"c-gy")+emoIt(t)+rulesIt(t)+'</div>'+ckRow(t)+
   (t.note?'<div class="nt"><small>Notes</small>'+esc(t.note)+'</div>':'')+(t.concl?'<div class="nt" style="border-left:4px solid var(--gold)"><small>Conclusion</small>'+esc(t.concl)+'</div>':'')+
   '<div class="mr">'+th+'<div class="cm"><div class="cmh">💬 Comments <span class="cmn">'+cs.length+'</span></div><div class="cml">'+(cs.length?cs.map(function(c){return '<div class="cmi">'+esc(c.text)+'<small>'+esc(new Date(c.at).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+'<button class="lk" data-cdel="'+esc(c.id)+'">Delete</button></small></div>'}).join(""):'<div class="nc">No comments yet. Add what you learned or what to improve.</div>')+'</div><div class="cmf"><input class="cin" data-ci="'+t.id+'" placeholder="Add a comment…" maxlength="500"><button class="btn sm" data-cadd="1">Post</button></div></div></div></div>';
@@ -1704,7 +1705,7 @@ function niceTicks(mn,mx,n){
 function drawEq(c){
   var el=$("eq"),pts=[{d:"Start",v:num(S.start)}].concat(c.days.map(function(x){return{d:x.date,v:x.close}}));
   if(pts.length<2){el.innerHTML='<div class="empty">Save your first closed trade to see the balance curve.</div>';return}
-  var W=Math.max(el.clientWidth||560,300),H=240,L=64,R=18,T=16,B=38,vs=pts.map(function(p){return p.v}),tk=niceTicks(Math.min.apply(null,vs),Math.max.apply(null,vs),5),lo=tk[0],hi=tk[tk.length-1],st=tk[1]-tk[0];
+  var W=Math.max(el.clientWidth||560,300),H=256,L=64,R=18,T=36,B=38,vs=pts.map(function(p){return p.v}),tk=niceTicks(Math.min.apply(null,vs),Math.max.apply(null,vs),5),lo=tk[0],hi=tk[tk.length-1],st=tk[1]-tk[0];
   function X(i){return L+i*(W-L-R)/(pts.length-1)}
   function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B)}
   function fm(v){return "$"+v.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:st<1?2:0})}
@@ -1717,7 +1718,7 @@ function drawEq(c){
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="display:block;max-width:100%"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a227" stop-opacity=".35"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></linearGradient></defs>'+g+
     '<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--mute)"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="var(--mute)"/>'+
     '<path d="'+area+'" fill="url(#eg)"/><polyline fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" points="'+line+'"/>'+dots+
-    '<text x="'+lx+'" y="'+(ly-10)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">'+money(last.v)+'</text></svg>';
+    '<text x="'+lx+'" y="'+Math.max(ly-12,15)+'" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">'+money(last.v)+'</text></svg>';
 }
 var RM=(function(){var d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
 function renderRecap(c){
@@ -1729,7 +1730,7 @@ function renderRecap(c){
   var all=S.trades.filter(function(t){return t.date&&t.date.indexOf(pre)===0});
   function stat(a,b){
     var ts=all.filter(function(t){var d=+t.date.slice(8,10);return d>=a&&d<=b}),cs=ts.filter(function(t){return t.res!=="O"});
-    var w=cs.filter(function(t){return t.res==="P"}).length,l=cs.length-w,net=cs.reduce(function(s,t){return s+amt(t)},0);
+    var w=cs.filter(function(t){return t.res==="P"}).length,l=cs.filter(function(t){return t.res==="L"}).length,net=cs.reduce(function(s,t){return s+amt(t)},0);
     var rr=cs.length?cs.reduce(function(s,t){return s+num(t.rr)},0)/cs.length:0;
     var ad=cs.length?cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/cs.length:0;
     var best=null,worst=null;cs.forEach(function(t){var v=amt(t);if(!best||v>amt(best))best=t;if(!worst||v<amt(worst))worst=t});
@@ -1738,13 +1739,13 @@ function renderRecap(c){
   var wk=ranges.map(function(r){return stat(r[0],r[1])}),mo=stat(1,dim);
   var bw=-1;wk.forEach(function(x,i){if(x.n&&(bw<0||x.net>wk[bw].net))bw=i});
   var h='<div class="rh"><h2>Weekly recap</h2><div class="rn"><button class="btn gh sm" data-rm="-1" aria-label="Previous month">‹</button><b>'+esc(mn)+'</b><button class="btn gh sm" data-rm="1" aria-label="Next month">›</button>'+(isNow?'':'<button class="btn gh sm" data-rm="0">Today</button>')+'</div></div>';
-  h+='<div class="rsum"><div><small>Month P/L</small><b class="'+cl(mo.net)+'">'+sg(mo.net)+'</b></div><div><small>Trades</small><b>'+mo.n+'</b></div><div><small>Wins / Losses</small><b><span class="pos">'+mo.w+'</span> / <span class="neg">'+mo.l+'</span></b></div><div><small>Win rate</small><b>'+(mo.n?Math.round(mo.w/mo.n*100):0)+'%</b></div><div><small>Avg RR</small><b>'+mo.rr.toFixed(2)+'</b></div><div><small>Best week</small><b>'+(bw>=0?'Week '+(bw+1):'—')+'</b></div></div>';
+  h+='<div class="rsum"><div><small>Month P/L</small><b class="'+cl(mo.net)+'">'+sg(mo.net)+'</b></div><div><small>Trades</small><b>'+mo.n+'</b></div><div><small>Wins / Losses</small><b><span class="pos">'+mo.w+'</span> / <span class="neg">'+mo.l+'</span></b></div><div><small>Win rate</small><b>'+(mo.w+mo.l?Math.round(mo.w/(mo.w+mo.l)*100):0)+'%</b></div><div><small>Avg RR</small><b>'+mo.rr.toFixed(2)+'</b></div><div><small>Best week</small><b>'+(bw>=0?'Week '+(bw+1):'—')+'</b></div></div>';
   h+='<div class="rwk">'+wk.map(function(x,i){
     var a=ranges[i][0],b=ranges[i][1],lab=new Date(y,m,a).toLocaleDateString(undefined,{month:"short",day:"numeric"})+" – "+new Date(y,m,b).toLocaleDateString(undefined,{month:"short",day:"numeric"});
-    var cur=tday>=a&&tday<=b,wr=x.n?Math.round(x.w/x.n*100):0;
+    var cur=tday>=a&&tday<=b,wr=x.w+x.l?Math.round(x.w/(x.w+x.l)*100):0;
     var o='<div class="rw'+(cur?' cur':'')+(x.n?'':' em')+(x.n&&x.net>0?' up':x.n&&x.net<0?' dn':'')+'"><div class="wt"><b>Week '+(i+1)+(cur?' · now':'')+'</b><span>'+esc(lab)+'</span></div>';
     if(!x.n&&!x.open)return o+'<div class="pl" style="color:var(--mute)">—</div><div class="rno">No trades this week</div></div>';
-    o+='<div class="pl '+cl(x.net)+'">'+sg(x.net)+'</div><div class="rbar">'+(x.n?'<i style="width:'+wr+'%;background:var(--win)"></i><i style="width:'+(100-wr)+'%;background:var(--loss)"></i>':'')+'</div>';
+    o+='<div class="pl '+cl(x.net)+'">'+sg(x.net)+'</div><div class="rbar">'+(x.w+x.l?'<i style="width:'+wr+'%;background:var(--win)"></i><i style="width:'+(100-wr)+'%;background:var(--loss)"></i>':'')+'</div>';
     o+='<div class="rst"><span>Trades<b>'+x.n+'</b></span><span>Win rate<b>'+wr+'%</b></span><span>Wins<b class="pos">'+x.w+'</b></span><span>Losses<b class="neg">'+x.l+'</b></span><span>Avg RR<b>'+x.rr.toFixed(2)+'</b></span><span>Rules<b>'+Math.round(x.ad*100)+'%</b></span></div>';
     if(x.best&&x.worst)o+='<div class="rbw">Best <b class="pos">'+sg(amt(x.best))+'</b> · Worst <b class="'+(amt(x.worst)<0?'neg':'')+'">'+sg(amt(x.worst))+'</b>'+(x.open?' · '+x.open+' open':'')+'</div>';
     else if(x.open)o+='<div class="rbw">'+x.open+' open trade'+(x.open>1?'s':'')+'</div>';
@@ -1753,16 +1754,16 @@ function renderRecap(c){
 }
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rm]");if(!b)return;var v=+b.dataset.rm,d=new Date();if(v===0){RM={y:d.getFullYear(),m:d.getMonth()}}else{var n=new Date(RM.y,RM.m+v,1);RM={y:n.getFullYear(),m:n.getMonth()}}renderRecap()});
 function render(){
-  var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.length-w,n=c.cs.length;
+  var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.filter(function(t){return t.res==="L"}).length,be=c.cs.length-w-l,n=c.cs.length,dn=w+l;
   var net=c.bal-num(S.start),open=S.trades.length-n;
   var avg=n?c.cs.reduce(function(s,t){return s+num(t.rr)},0)/n:0,rl=n?c.cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/n:0;
-  var cd=[["Account balance",money(c.bal),"k",""],["Net profit / loss",sg(net),"",cl(net)],["Total trades",n,"",""],["Win trades",w,"","pos"],["Loss trades",l,"","neg"],["Win rate",(n?Math.round(w/n*100):0)+"%","",""],["Average RR",avg.toFixed(2),"",""],["Rules followed",Math.round(rl*100)+"%","",""],["Open trades",open,"",""]];
+  var cd=[["Account balance",money(c.bal),"k",""],["Net profit / loss",sg(net),"",cl(net)],["Total trades",n,"",""],["Win trades",w,"","pos"],["Loss trades",l,"","neg"],["Break even",be,"",""],["Win rate",(dn?Math.round(w/dn*100):0)+"%","",""],["Average RR",avg.toFixed(2),"",""],["Rules followed",Math.round(rl*100)+"%","",""],["Open trades",open,"",""]];
   $("cards").innerHTML=cd.map(function(x){return '<div class="c '+x[2]+'"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b></div>'}).join("");
-  var C=2*Math.PI*40,wl=n?C*w/n:0;
-  $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(n?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(n?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(n?Math.round(w/n*100):0)+'%</text></svg>';
+  var C=2*Math.PI*40,wl=dn?C*w/dn:0;
+  $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(dn?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(dn?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(dn?Math.round(w/dn*100):0)+'%</text></svg>';
   lastC=c;drawEq(c);
   var vis=S.trades.filter(function(t){return (JF==="all"||t.res===JF)&&(!JD||t.date===JD)});
-  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
+  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["BE","Break even"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
   ds.forEach(function(d){
     var di=c.map[d],ts=dayList(d).filter(function(t){return JF==="all"||t.res===JF}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
@@ -1799,8 +1800,9 @@ function pxCalc(){
 function lossCoach(){
   ask({t:"🛑 Stop loss hit. Be wise.",m:"A loss is part of trading. What you do next decides your account.\n\n1. Step away. Take a break before you look at the chart again.\n2. Re-analyse calmly. Was it a valid setup, or did you break a rule?\n3. Wait for a clear structure. No clear structure means no trade.\n4. Do not chase it back. Revenge trading and bigger lots are how accounts are lost.\n5. Stick to your plan: risk only what it allows and respect your daily loss limit.\n\nThe best thing you can do is be patient, stay disciplined and follow your plan. Your edge shows over many trades, not one.",ok:"I will stay disciplined",single:true},function(){})
 }
-function conclReq(){var r=$("conclr");if(r)r.style.display=D.res==="O"?"none":""}
-function preview(){conclReq();var t={res:D.res,risk:$("risk").value,rr:$("rr").value};$("amt").value=D.res==="O"?"Open trade":sg(amt(t))}
+function conclReq(){var r=$("conclr");if(r)r.style.display=(D.res==="O"||D.res==="BE")?"none":""}
+function preview(){conclReq();var t={res:D.res,risk:$("risk").value,rr:$("rr").value,be:Math.max(0,num($("bepl").value))};$("bebox").style.display=D.res==="BE"?"":"none";$("amt").value=D.res==="O"?"Open trade":D.res==="BE"?"Break even · "+sg(amt(t)):sg(amt(t))}
+$("bepl").addEventListener("input",preview);
 function shrink(f,max,cap,q0,qmin){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){
   var sc=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),q=q0,d;
   function draw(){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.drawImage(im,0,0,w,h);return c}
@@ -1823,7 +1825,7 @@ async function take(n,f){
 }
 function reset(){
   edit=null;D={res:"P",rules:false,rl:fresh(),before:null,after:null};
-  $("date").value=today();$("ep").value="";$("sl").value="";$("tp").value="";$("eprr").textContent="";$("rr").value=2;$("risk").value=10;$("note").value="";$("concl").value="";$("concle").textContent="";$("concl").style.borderColor="";$("ft").textContent="New trade";$("save").textContent="Save trade";
+  $("date").value=today();$("bepl").value="";$("ep").value="";$("sl").value="";$("tp").value="";$("eprr").textContent="";$("rr").value=2;$("risk").value=10;$("note").value="";$("concl").value="";$("concle").textContent="";$("concl").style.borderColor="";$("ft").textContent="New trade";$("save").textContent="Save trade";
   seg("res","P");renderChk();slot("before");slot("after");preview();$("setup").value="";$("pair").value="XAUUSD";$("emo").value="";tno();
 }
 $("res").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.res=b.dataset.v;seg("res",D.res);preview()};
@@ -1861,12 +1863,13 @@ function keepImg(x){return x?{url:x.url,hd:!!x.hd}:null}
 $("save").onclick=function(){
   if(!$("date").value){msg("Choose a date.");return}
   var ce=$("concle");ce.textContent="";$("concl").style.borderColor="";
-  if(D.res!=="O"&&!$("concl").value.trim()){ce.textContent="Please write your conclusion before saving a "+(D.res==="P"?"profit":"loss")+" trade.";$("concl").style.borderColor="var(--loss)";$("concl").focus();msg("Add your conclusion to save this trade.");return}
+  if(D.res==="BE"&&num($("bepl").value)<0){var bn=$("bepl");bn.style.borderColor="var(--loss)";bn.focus();msg("Break even cannot be a loss. Enter 0 or a small profit, or choose Loss.");return}
+  if((D.res==="P"||D.res==="L")&&!$("concl").value.trim()){ce.textContent="Please write your conclusion before saving a "+(D.res==="P"?"profit":"loss")+" trade.";$("concl").style.borderColor="var(--loss)";$("concl").focus();msg("Add your conclusion to save this trade.");return}
   var pw=!edit&&planWarn($("date").value);
   if(pw&&!PBYP){planWarn3(pw,function(){PBYP=true;$("save").onclick()});return}
   PBYP=false;
   var old=edit?(S.trades.filter(function(x){return x.id===edit})[0]||{}):{};
-  var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),pair:$("pair").value,date:$("date").value,res:D.res,rr:num($("rr").value),risk:num($("risk").value),ep:$("ep").value===""?null:num($("ep").value),sl:$("sl").value===""?null:num($("sl").value),tp:$("tp").value===""?null:num($("tp").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,emo:$("emo").value,rules:D.rules,rl:D.rl,note:$("note").value.trim(),before:keepImg(D.before),after:keepImg(D.after),concl:$("concl").value.trim().slice(0,500)};
+  var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),pair:$("pair").value,date:$("date").value,res:D.res,be:D.res==="BE"?Math.max(0,num($("bepl").value)):null,rr:num($("rr").value),risk:num($("risk").value),ep:$("ep").value===""?null:num($("ep").value),sl:$("sl").value===""?null:num($("sl").value),tp:$("tp").value===""?null:num($("tp").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,emo:$("emo").value,rules:D.rules,rl:D.rl,note:$("note").value.trim(),before:keepImg(D.before),after:keepImg(D.after),concl:$("concl").value.trim().slice(0,500)};
   if(!uid)return;
   var ops=[set(ref(db,base()+"/trades/"+t.id),t)];
   ["before","after"].forEach(function(n){
@@ -1890,7 +1893,7 @@ function jclick(e){
   if(e.target.dataset.x){ask({t:"Delete this trade?",m:"This cannot be undone.",ok:"Delete",danger:true},function(v){if(v)Promise.all([remove(ref(db,base()+"/trades/"+id)),remove(ref(db,base()+"/shots/"+id))]).then(function(){msg("✓ Trade deleted.")}).catch(err)});return}
   if(e.target.dataset.e){
     var t=S.trades.filter(function(x){return x.id===id})[0];edit=id;D={res:t.res,rules:t.rules,rl:mergeRl(rlOf(t)||RULES.map(function(r){return{t:r,y:!!t.rules}})),before:t.before||null,after:t.after||null};
-    $("date").value=t.date;$("ep").value=t.ep==null?"":t.ep;$("sl").value=t.sl==null?"":t.sl;$("tp").value=t.tp==null?"":t.tp;$("eprr").textContent="";$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("concl").value=t.concl||"";$("setup").value=t.setup||"";$("pair").value=t.pair||"XAUUSD";
+    $("date").value=t.date;$("bepl").value=t.be==null?"":t.be;$("ep").value=t.ep==null?"":t.ep;$("sl").value=t.sl==null?"":t.sl;$("tp").value=t.tp==null?"":t.tp;$("eprr").textContent="";$("rr").value=t.rr;$("risk").value=t.risk;$("note").value=t.note||"";$("concl").value=t.concl||"";$("setup").value=t.setup||"";$("pair").value=t.pair||"XAUUSD";
     ["entry","trend","sess","exit","news"].forEach(function(k){$(k).value=t[k]});$("emo").value=t.emo||"";
     $("ft").textContent="Edit trade (add the after screenshot and result)";$("save").textContent="Update trade";
     seg("res",D.res);renderChk();slot("before");slot("after");preview();tno();go("new");
@@ -2071,14 +2074,14 @@ $("cal").onclick=function(e){
 function renderMet(c){
   var cs=c.cs.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),W=cs.filter(function(t){return t.res==="P"}),L=cs.filter(function(t){return t.res==="L"});
   var gw=W.reduce(function(s,t){return s+amt(t)},0),gl=-L.reduce(function(s,t){return s+amt(t)},0),am=cs.map(amt);
-  var sw=0,sl=0,cw=0,cL=0;cs.forEach(function(t){if(t.res==="P"){cw++;cL=0}else{cL++;cw=0}sw=Math.max(sw,cw);sl=Math.max(sl,cL)});
+  var sw=0,sl=0,cw=0,cL=0;cs.forEach(function(t){if(t.res==="P"){cw++;cL=0}else if(t.res==="L"){cL++;cw=0}sw=Math.max(sw,cw);sl=Math.max(sl,cL)});
   var pk=num(S.start),dd=0,bal=pk;c.days.forEach(function(d){bal=d.close;pk=Math.max(pk,bal);dd=Math.max(dd,pk-bal)});
   var kp=[["Profit factor",gl?(gw/gl).toFixed(2):gw?"∞":"0"],["Average win",money(W.length?gw/W.length:0)],["Average loss",money(L.length?-gl/L.length:0)],["Best trade",sg(am.length?Math.max.apply(null,am):0)],["Worst trade",sg(am.length?Math.min.apply(null,am):0)],["Longest win streak",sw],["Longest loss streak",sl],["Max drawdown",money(dd)]];
   var h='<div class="cards">'+kp.map(function(x){return '<div class="c"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+"</div>";
   function grp(title,fn){
     var o={};cs.forEach(function(t){var k=fn(t);(o[k]=o[k]||[]).push(t)});
     var ks=Object.keys(o);if(!ks.length)return"";
-    return '<div class="p sc" style="margin-bottom:12px"><h2>'+title+'</h2><table class="m"><tr><th>Group</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net P/L</th></tr>'+ks.map(function(k){var a=o[k],w=a.filter(function(t){return t.res==="P"}).length,n=a.reduce(function(s,t){return s+amt(t)},0);return '<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+w+'</td><td>'+(a.length-w)+'</td><td>'+Math.round(w/a.length*100)+'%</td><td class="'+cl(n)+'">'+sg(n)+'</td></tr>'}).join("")+'</table></div>';
+    return '<div class="p sc" style="margin-bottom:12px"><h2>'+title+'</h2><table class="m"><tr><th>Group</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Net P/L</th></tr>'+ks.map(function(k){var a=o[k],w=a.filter(function(t){return t.res==="P"}).length,lz=a.filter(function(t){return t.res==="L"}).length,n=a.reduce(function(s,t){return s+amt(t)},0);return '<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+w+'</td><td>'+lz+'</td><td>'+(w+lz?Math.round(w/(w+lz)*100):0)+'%</td><td class="'+cl(n)+'">'+sg(n)+'</td></tr>'}).join("")+'</table></div>';
   }
   h+=grp("By pair",function(t){return t.pair||"XAUUSD"})+grp("By entry type",function(t){return t.entry})+grp("By trend",function(t){return t.trend})+grp("By session traded",function(t){return t.sess})+grp("By exit session",function(t){return t.exit})+grp("By news",function(t){return t.news})+grp("By emotional state",function(t){return t.emo||"Not set"})+grp("By rules followed",function(t){return t.rules?"✓ All rules followed":"✗ Some rules missed"})+grp("By day of week",function(t){return DN[new Date(t.date+"T00:00:00").getDay()]});
   $("met").innerHTML=cs.length?h:h+'<div class="empty">Close a few trades to see your breakdowns.</div>';
@@ -2259,7 +2262,7 @@ else{
   /* Sign-up checkbox: paste the CHECKBOX-type reCAPTCHA Key ID below */
   var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null,rcId2=null;
   function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}try{if(rcId2!==null)grecaptcha.enterprise.reset(rcId2)}catch(e){}}
-  if(CHECK_KEY.indexOf("PASTE")!==0){var rcT=0;(function rcW(){
+  if(CHECK_KEY.indexOf("PASTE")!==0&&!VIEWER){var rcT=0;(function rcW(){
     if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY});setTimeout(fitAuth,400);setTimeout(fitAuth,1500)}catch(e){console.warn("Checkbox not shown",e)}})}
     else{if(rcT===8&&!document.querySelector('script[src*="recaptcha/enterprise.js"]')){var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/enterprise.js?render=explicit";sc.async=true;document.head.appendChild(sc)}
       if(rcT++<60)setTimeout(rcW,250)}})()}
