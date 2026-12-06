@@ -484,6 +484,7 @@ body.expired .view{display:none!important}
    <div class="pfb"><label for="ploss">🛑 Max daily loss ($)</label><input type="number" step="0.01" id="ploss" placeholder="e.g. 100"></div>
    <div class="pfb"><label for="ptr">🔢 Max trades per day</label><input type="number" step="1" id="ptr" placeholder="e.g. 3"></div>
    <div class="pfb"><label for="prisk">⚖️ Risk per trade (%)</label><input type="number" step="0.01" id="prisk" placeholder="e.g. 1"></div>
+   <div class="pfb"><label for="prr">📐 Minimum RR (1 : x)</label><input type="number" step="0.1" id="prr" placeholder="e.g. 2"></div>
    <div class="pfb wide"><label for="ppairs">💱 Pairs / sessions I trade <span style="color:var(--loss)">(required)</span></label><input id="ppairs" maxlength="90" autocapitalize="characters" style="text-transform:uppercase" placeholder="Type pairs, then sessions: xauusd eurusd london ny"></div>
    <div class="pfb wide"><label for="pnote">📝 My reminder to self</label><textarea id="pnote" rows="3" maxlength="300" placeholder="e.g. Wait for confirmation. No revenge trades. Stop after the target."></textarea></div>
   </div>
@@ -852,7 +853,7 @@ function addAcc(){
   });
 }
 function fillPlan(){renderPlanPage();
-  var P=PLAN||{};[["pgoal","goal"],["ploss","loss"],["ptr","trades"],["prisk","risk"],["ppairs","pairs"],["pnote","note"]].forEach(function(x){var e=$(x[0]);if(e&&document.activeElement!==e)e.value=P[x[1]]==null?"":P[x[1]]});
+  var P=PLAN||{};[["pgoal","goal"],["ploss","loss"],["ptr","trades"],["prisk","risk"],["prr","rr"],["ppairs","pairs"],["pnote","note"]].forEach(function(x){var e=$(x[0]);if(e&&document.activeElement!==e)e.value=P[x[1]]==null?"":P[x[1]]});
 }
 function planState(k,c){
   var P=PLAN;if(!P)return null;var di=c&&c.map[k],pl=di?di.pl:0,nt=S.trades.filter(function(t){return t.date===k}).length;
@@ -880,7 +881,7 @@ function planWarn3(txt,done){
 function renderPlanCard(c){
   var el=$("plancard");if(!el)return;
   var P=PLAN;planAlert(c);
-  if(!P||!(P.goal||P.loss||P.trades||P.risk||P.pairs||P.note)){el.innerHTML='<div class="ph"><h2>My trading plan</h2><a class="btn sm" href="#plan">Set my plan</a></div><p class="hint" style="margin:0">Write your daily target, loss limit and a reminder to yourself. It stays here so you remember it before every trade.</p>';return}
+  if(!P||!(P.goal||P.loss||P.trades||P.risk||P.rr||P.pairs||P.note)){el.innerHTML='<div class="ph"><h2>My trading plan</h2><a class="btn sm" href="#plan">Set my plan</a></div><p class="hint" style="margin:0">Write your daily target, loss limit and a reminder to yourself. It stays here so you remember it before every trade.</p>';return}
   var d=new Date(),k=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),di=c.map[k],pl=di?di.pl:0,nt=S.trades.filter(function(t){return t.date===k}).length;
   var goal=num(P.goal),ml=num(P.loss),mt=num(P.trades),hit=goal>0&&pl>=goal,lim=ml>0&&pl<=-ml,over=mt>0&&nt>=mt;
   var ch=function(l,v,cls){return '<div class="'+(cls||"")+'"><small>'+l+'</small><b>'+v+'</b></div>'};
@@ -889,6 +890,7 @@ function renderPlanCard(c){
   if(ml)h+=ch("Max daily loss",money(ml),lim?"bad":"");
   if(mt)h+=ch("Trades today",nt+" / "+mt,over?"bad":"");
   if(num(P.risk))h+=ch("Risk per trade",num(P.risk)+"%");
+  if(num(P.rr))h+=ch("Minimum RR","1 : "+num(P.rr));
   h+=ch("Today P/L",sg(pl),pl>0?"ok":pl<0?"bad":"");
   h+='</div>';
   if(P.pairs)h+='<p class="hint" style="margin:8px 0 0">Trading: <b>'+esc(String(P.pairs).toUpperCase())+'</b></p>';
@@ -916,7 +918,7 @@ $("psave").onclick=function(){
   if(!uid){$("pst").textContent="Sign in first.";return}
   if(!$("ppairs").value.trim()){$("pst").style.color="var(--loss)";$("pst").textContent="Please enter the pair / session you trade (e.g. XAUUSD · LONDON) before saving.";$("ppairs").style.borderColor="var(--loss)";$("ppairs").focus();return}
   $("ppairs").style.borderColor="";$("pst").style.color="";$("pst").textContent="Saving…";
-  var o={goal:num($("pgoal").value)||null,loss:num($("ploss").value)||null,trades:num($("ptr").value)||null,risk:num($("prisk").value)||null,pairs:fmtPairs($("ppairs").value,false).slice(0,80)||null,note:$("pnote").value.trim().slice(0,300)||null};
+  var o={goal:num($("pgoal").value)||null,loss:num($("ploss").value)||null,trades:num($("ptr").value)||null,risk:num($("prisk").value)||null,rr:num($("prr").value)||null,pairs:fmtPairs($("ppairs").value,false).slice(0,80)||null,note:$("pnote").value.trim().slice(0,300)||null};
   set(ref(db,base()+"/settings/plan"),o).then(function(){$("pst").style.color="var(--win)";$("pst").textContent="✓ Plan saved. It now shows on your Dashboard.";msg("✓ Plan saved.")}).catch(function(e){$("pst").style.color="var(--loss)";$("pst").textContent="Could not save: "+(e&&e.message?e.message:e)});
 };
 $("pclr").onclick=function(){if(!uid)return;ask({t:"Clear your plan?",m:"Your plan will be removed from the Dashboard.",ok:"Clear",danger:true},function(v){if(v)remove(ref(db,base()+"/settings/plan")).then(function(){$("pst").textContent="Plan cleared.";msg("✓ Plan cleared.")}).catch(err)})};
@@ -1050,13 +1052,14 @@ $("dash").addEventListener("click",function(e){
 /* ---- plan overview + rules inside the plan page ---- */
 function renderPlanPage(){
   var el=$("plsum");if(!el)return;renderRulesBox();
-  var P=PLAN,has=P&&(P.goal||P.loss||P.trades||P.risk||P.pairs||P.note);
+  var P=PLAN,has=P&&(P.goal||P.loss||P.trades||P.risk||P.rr||P.pairs||P.note);
   if(!has){el.innerHTML='<p class="hint" style="margin:0">No plan yet. Fill in your targets below and press Save plan.</p>';return}
   var st=lastC?planState(todayKey(),lastC):null,t=function(l,v,w){return '<div'+(w?' class="wd"':'')+'><small>'+l+'</small><b>'+v+'</b></div>'},h='<div class="pkt">';
   if(num(P.goal))h+=t("🎯 Daily target",money(num(P.goal)));
   if(num(P.loss))h+=t("🛑 Max daily loss",money(num(P.loss)));
   if(num(P.trades))h+=t("🔢 Max trades",num(P.trades)+" / day");
   if(num(P.risk))h+=t("⚖️ Risk per trade",num(P.risk)+"%");
+  if(num(P.rr))h+=t("📐 Minimum RR","1 : "+num(P.rr));
   if(st){h+=t("📈 Today P/L",'<span class="'+(st.pl>0?"pos":st.pl<0?"neg":"")+'">'+sg(st.pl)+'</span>');h+=t("🧾 Trades today",st.nt+(st.mt?" / "+st.mt:""))}
   if(P.pairs)h+=t("💱 Trading",esc(String(P.pairs).toUpperCase()),1);
   h+='</div>';
