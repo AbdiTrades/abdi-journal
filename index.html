@@ -91,6 +91,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 #sal label.rk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;cursor:pointer;font-size:14px;line-height:1.35}#sal label.rk input{width:20px;height:20px;margin:1px 0 0;flex:none}#sal label.rk.ck{background:var(--winbg);border-color:var(--win)}
 #sal .pn{margin:10px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-line;font-size:13px}
 #sal .sbt{display:flex;gap:8px;margin-top:12px}#sal .sbt .btn{flex:1}
+.plx{margin-bottom:14px}.plh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.plh h2{margin:0}
+.pfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pfb{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}.pfb.wide{grid-column:1/-1}
+.pfb label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 5px}.pfb input,.pfb textarea{margin:0;background:var(--card);width:100%}
+.pkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pkt div{background:linear-gradient(135deg,var(--navy),#16335c);color:#fff;border-radius:10px;padding:10px 12px;min-width:0}.pkt small{display:block;color:#c9d3e3;font-size:11px;margin-bottom:2px}.pkt b{font:700 17px Georgia,serif;word-break:break-word}.pkt .pos{color:#5fd49a}.pkt .neg{color:#ff8f87}.pkt .wd{grid-column:1/-1}.pkt .wd b{font-size:14px;font-family:Inter,system-ui,sans-serif}
+.rkr{display:flex;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:var(--bg);font-size:14px;line-height:1.35}.rkr i{font-style:normal;width:22px;height:22px;border-radius:6px;background:var(--win);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.prl2{margin-top:10px}.prl2 small{display:block;color:var(--mute);font-size:11px;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}.prc{display:flex;flex-wrap:wrap;gap:6px}.prc span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:12px}.prc span:before{content:"✔ ";color:var(--win);font-weight:700}
+@media(max-width:420px){.pfg{grid-template-columns:1fr}}
+.alr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px;background:var(--bg)}.alr input[type=text]{flex:1 1 140px;margin:0;min-width:0}.alr input[type=time]{flex:0 0 118px;margin:0}.alr select{flex:1 1 120px;margin:0;min-width:0}
+.alr label.tg2{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);white-space:nowrap}.alr label.tg2 input{width:auto;margin:0}.alr .btn{padding:6px 10px}
+.dfoot .mtools .btn{background:var(--navy);color:#fff;width:auto;margin:0;padding:8px 12px;font-size:12px;border:0}.dfoot .mtools .btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}#medt{display:flex;gap:6px}#nav.medit a[data-mi]{font-size:13.5px;padding-right:6px!important}#nav.medit .mh button,#nav.medit .mh span{width:26px}
+.mtools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}.mtools button{font-size:12px;padding:6px 10px}
+#nav.medit a[data-mi]{display:flex;align-items:center;gap:6px;outline:1px dashed var(--gold);outline-offset:-2px;margin-bottom:3px;user-select:none;-webkit-user-select:none}#nav.medit a[data-mi].dragging{opacity:.5;background:var(--bg)}
+.mh{margin-left:auto;display:flex;gap:4px;flex:none}.mh button,.mh span{background:var(--navy);color:#fff;border:0;border-radius:6px;width:30px;height:28px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}.mh span{touch-action:none;cursor:grab;background:var(--gold);color:#14213d}
 a.btn{text-decoration:none;display:inline-block}#lock{position:fixed;inset:0;z-index:210;background:linear-gradient(160deg,#0b1f3a,#16335c);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}#lock.on{display:flex}
 #lock h2{font:700 24px Georgia,serif;margin:10px 0 4px;color:#fff}#lock p{color:#c9d3e3;margin:0 0 16px;font-size:14px}#lock input{max-width:220px;text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#14213d;margin:0 auto 10px}#lock .le{color:#ff8f87;min-height:18px;font-size:13px;margin-bottom:8px}#lock a{color:#e0b84a;font-size:13px;cursor:pointer;margin-top:14px;display:inline-block;text-decoration:underline}#lock .btn{min-width:160px}
 .pcd .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.pcd .ph h2{margin:0}
@@ -415,7 +428,7 @@ body.expired .view{display:none!important}
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
 <nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="#" id="exapp" style="display:none">🚪&nbsp; Exit app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a></nav>
-<div class="dfoot"><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
+<div class="dfoot"><div class="mtools"><button type="button" class="btn gh sm" id="medit">✏️ Edit menu</button><span id="medt" style="display:none"><button type="button" class="btn sm" id="mdone">Done</button> <button type="button" class="btn gh sm" id="mrst">Reset</button></span></div><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="msg"></div>
 <section id="v-dashboard" class="view"><div class="dtools"><button class="btn gh sm" id="dedit" type="button">✏️ Edit layout</button><span id="dedt" style="display:none"><button class="btn sm" id="ddone" type="button">Done</button> <button class="btn gh sm" id="drst" type="button">Reset to default</button></span></div>
@@ -464,20 +477,27 @@ body.expired .view{display:none!important}
  <div class="p"><h2>Trading accounts</h2><p class="hint">Add, switch or remove the trading accounts in your journal. Removing an account deletes its trades and settings for good, and asks for your app lock PIN first.</p><div id="alist"></div><button class="btn" id="aadd2">＋ Add trading account</button><div class="nc" id="ast2" style="margin-top:8px;min-height:16px"></div></div>
  <div class="p dz" style="margin-top:14px"><h2>Delete my PipsMind account</h2><p class="hint">This permanently deletes your login (<b id="dme"></b>), every trading account, trade, screenshot and share link. It cannot be undone. You will confirm with your app lock PIN and re-enter your sign-in.</p><button class="btn dg" id="ddel">Delete my account</button><div class="nc" id="dst" style="margin-top:8px;min-height:16px"></div></div>
 </section><section id="v-plan" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">My trading plan</h2>
- <div class="p"><p class="hint">Write the plan you promised yourself. It is shown on your Dashboard with today’s progress, so you remember it before every trade. Each trading account keeps its own plan.</p>
-  <div class="g"><div><label for="pgoal">Daily profit target ($)</label><input type="number" step="0.01" id="pgoal" placeholder="e.g. 200"></div>
-  <div><label for="ploss">Max daily loss ($)</label><input type="number" step="0.01" id="ploss" placeholder="e.g. 100"></div>
-  <div><label for="ptr">Max trades per day</label><input type="number" step="1" id="ptr" placeholder="e.g. 3"></div>
-  <div><label for="prisk">Risk per trade (%)</label><input type="number" step="0.01" id="prisk" placeholder="e.g. 1"></div></div>
-  <div style="margin:10px 0"><label for="ppairs">Pairs / sessions I trade <span style="color:var(--loss)">(required)</span></label><input id="ppairs" maxlength="90" autocapitalize="characters" style="text-transform:uppercase" placeholder="Type pairs, then sessions: xauusd eurusd london ny"></div>
-  <div style="margin-bottom:10px"><label for="pnote">My reminder to self</label><textarea id="pnote" rows="4" maxlength="300" placeholder="e.g. Wait for confirmation. No revenge trades. Stop after the target."></textarea></div>
-  <button class="btn" id="psave">Save plan</button> <button class="btn gh" id="pclr">Clear plan</button>
+ <div class="p plx"><div class="plh"><h2>Plan overview</h2></div><div id="plsum"></div></div>
+ <div class="p plx"><div class="plh"><h2>Edit plan</h2></div><p class="hint">Write the plan you promised yourself. It shows on your Dashboard with today’s progress. Each trading account keeps its own plan.</p>
+  <div class="pfg">
+   <div class="pfb"><label for="pgoal">🎯 Daily profit target ($)</label><input type="number" step="0.01" id="pgoal" placeholder="e.g. 200"></div>
+   <div class="pfb"><label for="ploss">🛑 Max daily loss ($)</label><input type="number" step="0.01" id="ploss" placeholder="e.g. 100"></div>
+   <div class="pfb"><label for="ptr">🔢 Max trades per day</label><input type="number" step="1" id="ptr" placeholder="e.g. 3"></div>
+   <div class="pfb"><label for="prisk">⚖️ Risk per trade (%)</label><input type="number" step="0.01" id="prisk" placeholder="e.g. 1"></div>
+   <div class="pfb wide"><label for="ppairs">💱 Pairs / sessions I trade <span style="color:var(--loss)">(required)</span></label><input id="ppairs" maxlength="90" autocapitalize="characters" style="text-transform:uppercase" placeholder="Type pairs, then sessions: xauusd eurusd london ny"></div>
+   <div class="pfb wide"><label for="pnote">📝 My reminder to self</label><textarea id="pnote" rows="3" maxlength="300" placeholder="e.g. Wait for confirmation. No revenge trades. Stop after the target."></textarea></div>
+  </div>
+  <div style="margin-top:12px"><button class="btn" id="psave">Save plan</button> <button class="btn gh" id="pclr">Clear plan</button></div>
   <div class="nc" id="pst" style="margin-top:8px;min-height:16px"></div></div>
- <div class="p" style="margin-top:14px"><h2>Session alerts</h2>
-  <p class="hint">Set the times you trade. When the time arrives, PipsMind pops up your rules checklist so you read it before you take a trade. Alerts show while PipsMind is open on your device.</p>
+ <div class="p plx"><div class="plh"><h2>Rules checklist</h2><button class="btn gh sm" id="pred" type="button">✏️ Edit rules</button></div><p class="hint">The rules you follow before every trade. They also appear on your Dashboard and in the session alert.</p>
+  <div id="prl"></div>
+  <div id="pedw" style="display:none"><label for="pta" style="font-size:12px;font-weight:700;color:var(--mute)">One rule per line (up to 12)</label><textarea id="pta" rows="7" maxlength="1000"></textarea>
+   <div style="margin-top:8px"><button class="btn" id="prsv" type="button">Save rules</button> <button class="btn gh" id="prdf" type="button">Use default rules</button> <button class="btn gh" id="prcn" type="button">Cancel</button></div><div class="nc" id="prst" style="margin-top:6px;min-height:16px"></div></div></div>
+ <div class="p plx"><div class="plh"><h2>Session alerts</h2></div>
+  <p class="hint">Set the times you trade. At each time PipsMind rings your chosen sound and shows your rules checklist. Tap ▶ to hear a sound. In the Android app the alarm also rings when the app is closed: allow notifications when asked, and keep the phone’s volume up.</p>
   <div id="alist2"></div>
-  <label class="tg2" style="display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="alwk" style="width:auto;margin:0"> Weekdays only (Mon–Fri)</label>
-  <button class="btn gh" id="aladd" type="button">＋ Add alert time</button> <button class="btn" id="alsave" type="button">Save alerts</button>
+  <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="alwk" style="width:auto;margin:0"> Weekdays only (Mon–Fri)</label>
+  <button class="btn gh" id="aladd" type="button">＋ Add alert</button> <button class="btn" id="alsave" type="button">Save alerts</button> <button class="btn gh" id="altest" type="button" style="display:none">🔔 Test alarm</button>
   <div class="nc" id="alst" style="margin-top:8px;min-height:16px"></div></div>
  <p class="hint" style="margin-top:12px">Your subscription: <b>Free</b>, no payment needed. Questions? <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p>
 </section><section id="v-settings" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button><h2 style="font:700 22px Georgia,serif;margin:4px 0 12px">Settings</h2>
@@ -656,7 +676,7 @@ body.expired .view{display:none!important}
 <div id="lpwb"><input id="lpw" type="password" autocomplete="off" autocapitalize="off" placeholder="Enter your lock password"><button class="btn" id="lpwgo" type="button">Unlock</button></div>
 <div id="lpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x" class="sm" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="sm go" aria-label="Unlock">✓</button></div>
 <a id="lout">Forgot PIN? Sign out</a><div class="lkf">Locked for your privacy · Abdi Trades</div></div></div>
-<div id="sal" role="dialog" aria-modal="true" aria-labelledby="salt"><div class="sb"><h2 id="salt"></h2><p class="st" id="sals"></p><div id="salr"></div><div class="pn" id="salp" style="display:none"></div><div class="sbt"><button class="btn gh" id="salz" type="button">Snooze 10 min</button><button class="btn" id="salok" type="button">I'm ready</button></div></div></div>
+<div id="sal" role="dialog" aria-modal="true" aria-labelledby="salt"><div class="sb"><h2 id="salt"></h2><p class="st" id="sals"></p><div id="salr"></div><div class="pn" id="salp" style="display:none"></div><button type="button" class="btn gh sm" id="salsnd" style="display:none;margin-bottom:6px">🔊 Tap to turn on sound</button><div class="sbt"><button class="btn gh" id="salz" type="button">Snooze 10 min</button><button class="btn" id="salok" type="button">I'm ready</button></div></div></div>
 <div id="srch" role="dialog" aria-modal="true" aria-label="Search"><div class="sb"><div class="sh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sin" type="search" placeholder="Search pages, trades, accounts, settings…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" id="sx" type="button">Close</button></div><div id="sres"></div></div></div>
 <div id="dlpop" role="dialog" aria-label="Get the app"><div class="db"><h3>Get the PipsMind app</h3><p id="dlpt">Faster to open, full screen, and it keeps you signed in. Free for Android.</p><div class="dbb"><a class="go" id="dlgo" href="downloads/PipsMind.apk" download="PipsMind.apk">⬇ Download app</a><button class="no" id="dlno" type="button">Maybe later</button><button class="hv" id="dlhv" type="button">I already have it</button></div></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><label id="dshow" style="display:none;margin:6px 0 0;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="dshowc" style="width:auto;margin-right:6px">Show what I type</label><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
@@ -766,7 +786,7 @@ function msg(t){$("msg").textContent=t;
   if(!t||t==="Saved to your account."){if(!t)toast("");return}
   toast(t,/^Error|Could not|Wrong|fail|Too many|not accepted|Stopped|cannot|must be|did not match|Please |Choose a date|Add your|not available|Nothing was|Allow /i.test(t))}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
-function drawer(o){$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
+function drawer(o){if(!o&&$("nav")&&$("nav").classList.contains("medit")){navEdit(false);navSave()}$("dr").classList.toggle("on",o);$("bd").classList.toggle("on",o);$("mb").setAttribute("aria-expanded",String(o))}
 function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.style.zoom="";if(innerWidth<900)return;var h=b.offsetHeight,mx=innerHeight-56,z=Math.min(1.2,Math.max(.75,mx/h));if(Math.abs(z-1)>.01)b.style.zoom=z.toFixed(3)}
 window.addEventListener("resize",fitAuth);window.addEventListener("load",function(){setTimeout(fitAuth,300);setTimeout(fitAuth,1500)});
 function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"Create your account":rs?"Enter your email and we\u2019ll send you a reset link.":"Sign in to see your trades on any device.";$("aerr").textContent="";fitAuth()}
@@ -807,7 +827,7 @@ function sub(){
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
-  ALR={wk:true,items:[]};unAl2=onValue(ref(db,base()+"/settings/alerts"),function(sn){var v=sn.val();var it=v&&v.items?(Array.isArray(v.items)?v.items:Object.keys(v.items).map(function(k){return v.items[k]})):[];ALR={wk:v?v.wk!==false:true,items:it};if(document.activeElement&&/alist2|alwk/.test((document.activeElement.closest("#alist2")||{}).id||""))return;alRows()},err);
+  ALR={wk:true,items:[]};ALOAD=false;unAl2=onValue(ref(db,base()+"/settings/alerts"),function(sn){var v=sn.val();var it=v&&v.items?(Array.isArray(v.items)?v.items:Object.keys(v.items).map(function(k){return v.items[k]})):[];ALR={wk:v?v.wk!==false:true,items:it};ALOAD=true;pushAlarms();if(document.activeElement&&/alist2|alwk/.test((document.activeElement.closest("#alist2")||{}).id||""))return;alRows()},err);
   PLAN=null;unPl=onValue(ref(db,base()+"/settings/plan"),function(sn){PLAN=sn.val()||null;fillPlan();if(lastC)renderPlanCard(lastC)},err);
 }
 function switchAcc(id,quiet){
@@ -831,7 +851,7 @@ function addAcc(){
     set(ref(db,"users/"+uid+"/accountList/"+id),{name:n,at:Date.now()}).then(function(){switchAcc(id,true);go("settings");msg("Account “"+n+"” created. Set its starting balance and rules in Settings.")}).catch(err);
   });
 }
-function fillPlan(){
+function fillPlan(){renderPlanPage();
   var P=PLAN||{};[["pgoal","goal"],["ploss","loss"],["ptr","trades"],["prisk","risk"],["ppairs","pairs"],["pnote","note"]].forEach(function(x){var e=$(x[0]);if(e&&document.activeElement!==e)e.value=P[x[1]]==null?"":P[x[1]]});
 }
 function planState(k,c){
@@ -875,6 +895,7 @@ function renderPlanCard(c){
   if(lim)h+='<div class="pwarn neg">Daily loss limit reached. Stop trading for today.</div>';
   else if(hit)h+='<div class="pwarn pos">Daily target reached. Protect your profit and stop.</div>';
   else if(over)h+='<div class="pwarn neg">You have used all your trades for today.</div>';
+  if(RULES&&RULES.length)h+='<div class="prl2"><small>My rules</small><div class="prc">'+RULES.map(function(r){return '<span>'+esc(r)+'</span>'}).join("")+'</div></div>';
   if(P.note)h+='<div class="pnote">'+esc(P.note)+'</div>';
   el.innerHTML=h;
 }
@@ -1026,34 +1047,97 @@ $("dash").addEventListener("click",function(e){
   function end(){if(!cur)return;cur.classList.remove("dragging");cur=null;if(lastC)try{drawEq(lastC)}catch(x){}dashSave()}
   $("dash").addEventListener("pointerup",end);$("dash").addEventListener("pointercancel",end);
 })();
+/* ---- plan overview + rules inside the plan page ---- */
+function renderPlanPage(){
+  var el=$("plsum");if(!el)return;renderRulesBox();
+  var P=PLAN,has=P&&(P.goal||P.loss||P.trades||P.risk||P.pairs||P.note);
+  if(!has){el.innerHTML='<p class="hint" style="margin:0">No plan yet. Fill in your targets below and press Save plan.</p>';return}
+  var st=lastC?planState(todayKey(),lastC):null,t=function(l,v,w){return '<div'+(w?' class="wd"':'')+'><small>'+l+'</small><b>'+v+'</b></div>'},h='<div class="pkt">';
+  if(num(P.goal))h+=t("🎯 Daily target",money(num(P.goal)));
+  if(num(P.loss))h+=t("🛑 Max daily loss",money(num(P.loss)));
+  if(num(P.trades))h+=t("🔢 Max trades",num(P.trades)+" / day");
+  if(num(P.risk))h+=t("⚖️ Risk per trade",num(P.risk)+"%");
+  if(st){h+=t("📈 Today P/L",'<span class="'+(st.pl>0?"pos":st.pl<0?"neg":"")+'">'+sg(st.pl)+'</span>');h+=t("🧾 Trades today",st.nt+(st.mt?" / "+st.mt:""))}
+  if(P.pairs)h+=t("💱 Trading",esc(String(P.pairs).toUpperCase()),1);
+  h+='</div>';
+  if(P.note)h+='<div class="pnote">'+esc(P.note)+'</div>';
+  el.innerHTML=h;
+}
+function renderRulesBox(){var el=$("prl");if(!el)return;el.innerHTML=RULES.map(function(r){return '<div class="rkr"><i>✓</i><span>'+esc(r)+'</span></div>'}).join("")}
+function rulesEdit(on){$("pedw").style.display=on?"":"none";$("prl").style.display=on?"none":"";$("pred").style.display=on?"none":"";if(on){$("pta").value=RULES.join("\n");$("prst").textContent=""}}
+$("pred").onclick=function(){rulesEdit(true)};$("prcn").onclick=function(){rulesEdit(false)};
+$("prdf").onclick=function(){$("pta").value=DEF_RULES.join("\n");$("prst").style.color="";$("prst").textContent="Default rules filled in. Press Save rules to keep them."};
+$("prsv").onclick=function(){
+  if(!uid)return;
+  var rules=$("pta").value.split("\n").map(function(x){return x.trim().slice(0,80)}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,12);
+  if(!rules.length){$("prst").style.color="var(--loss)";$("prst").textContent="Add at least one rule.";return}
+  $("prst").style.color="";$("prst").textContent="Saving…";
+  set(ref(db,base()+"/settings/rules"),rules).then(function(){sT=false;rulesEdit(false);msg("✓ Rules saved.")}).catch(function(e){$("prst").style.color="var(--loss)";$("prst").textContent="Could not save: "+(e&&e.message?e.message:e)});
+};
 /* ---- session alerts ---- */
 var ALR={wk:true,items:[]},unAl=null,ALK={};
+var SND=[["bell","🔔 Bell"],["chime","🎶 Chime"],["beep","📟 Digital beep"],["clock","⏰ Alarm clock"],["soft","🌙 Soft pulse"],["siren","🚨 Siren"],["none","🔕 Silent (pop-up only)"]];
+var ALOAD=false;
+function pushAlarms(){
+  try{
+    if(!(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")||!ALOAD)return;
+    var it=ALR.items.filter(function(a){return /^\d{2}:\d{2}$/.test(a.t||"")}).map(function(a){return{l:a.l||"Trading session",t:a.t,s:a.s||"bell",on:a.on!==false}});
+    AndroidApp.setAlarms(JSON.stringify({wk:!!ALR.wk,items:it,rules:RULES}));
+  }catch(e){}
+}
 function alRows(){
-  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'"><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button></div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert time”.</div>';
+  var opts=function(sel){return SND.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===(sel||"bell")?" selected":"")+'>'+x[1]+'</option>'}).join("")};
+  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'" style="flex:1 1 140px"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'" style="flex:0 0 118px"><select data-al="s" data-i="'+i+'" style="flex:1 1 150px;margin:0" aria-label="Alarm sound">'+opts(a.s)+'</select><button type="button" class="btn gh sm" data-alpv="'+i+'" aria-label="Play sound">▶</button><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button></div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert”.</div>';
   $("alwk").checked=!!ALR.wk;
 }
-$("alist2").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i;if(!ALR.items[i])return;var k=t.dataset.al;ALR.items[i][k]=k==="on"?t.checked:t.value});
-$("alist2").addEventListener("click",function(e){var b=e.target.closest("[data-aldel]");if(b){ALR.items.splice(+b.dataset.aldel,1);alRows()}});
+$("alist2").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i;if(!ALR.items[i]||!t.dataset.al)return;var k=t.dataset.al;ALR.items[i][k]=k==="on"?t.checked:t.value;if(k==="s")ringPreview(t.value)});
+$("alist2").addEventListener("click",function(e){var d=e.target.closest("[data-aldel]");if(d){ALR.items.splice(+d.dataset.aldel,1);alRows();return}var p=e.target.closest("[data-alpv]");if(p){var it=ALR.items[+p.dataset.alpv];ringPreview(it&&it.s||"bell")}});
 $("alwk").onchange=function(){ALR.wk=this.checked};
-$("aladd").onclick=function(){if(ALR.items.length>=8){$("alst").textContent="You can set up to 8 alerts.";return}ALR.items.push({id:"a"+Date.now().toString(36),l:"",t:"",on:true});alRows()};
+$("aladd").onclick=function(){if(ALR.items.length>=8){$("alst").textContent="You can set up to 8 alerts.";return}ALR.items.push({id:"a"+Date.now().toString(36),l:"",t:"",s:"bell",on:true});alRows()};
 $("alsave").onclick=function(){
   if(!uid)return;
   var items=ALR.items.filter(function(a){return a.t});
   for(var i=0;i<items.length;i++)if(!/^\d{2}:\d{2}$/.test(items[i].t)){$("alst").style.color="var(--loss)";$("alst").textContent="Pick a valid time for each alert.";return}
-  items=items.map(function(a){return{id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,on:a.on!==false}});
+  items=items.map(function(a){return{id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,s:a.s||"bell",on:a.on!==false}});
   $("alst").style.color="";$("alst").textContent="Saving…";
   set(ref(db,base()+"/settings/alerts"),{wk:!!ALR.wk,items:items}).then(function(){$("alst").style.color="var(--win)";$("alst").textContent="✓ Alerts saved.";msg("✓ Session alerts saved.")}).catch(function(e){$("alst").style.color="var(--loss)";$("alst").textContent="Could not save: "+(e&&e.message?e.message:e)});
 };
+/* ---- alarm sounds (synthesised, no files needed) ---- */
+var AC=null,RING=null;
+function acx(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
+["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){acx()},{passive:true})});
+function tone(f,t0,d,type,vol,f2){var c=AC,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.linearRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+0.05)}
+function cycle(id){
+  var c=acx();if(!c)return 2;var t=c.currentTime+0.05,i;
+  switch(id){
+    case"bell":tone(880,t,1.6,"sine",.5);tone(1760,t,1,"sine",.2);tone(2640,t,.6,"sine",.1);return 2.2;
+    case"chime":[523.25,659.25,783.99,1046.5].forEach(function(f,k){tone(f,t+k*.28,1.1,"sine",.4)});return 2.6;
+    case"beep":for(i=0;i<3;i++)tone(1000,t+i*.25,.14,"square",.22);return 1.4;
+    case"clock":for(i=0;i<8;i++)tone(i%2?740:988,t+i*.12,.1,"square",.2);return 1.8;
+    case"soft":tone(523.25,t,.9,"triangle",.5);tone(659.25,t+.5,1.1,"triangle",.45);return 2.2;
+    case"siren":for(i=0;i<4;i++)tone(i%2?1000:600,t+i*.6,.6,"sawtooth",.26,i%2?600:1000);return 2.8;
+  }
+  return 1;
+}
+function ringStop(){if(RING){clearTimeout(RING);RING=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function ringStart(id,max){
+  ringStop();if(!id||id==="none")return;var n=0;
+  (function go(){if(n++>=(max||22)){ringStop();return}var d=cycle(id);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}RING=setTimeout(go,(d+.5)*1000)})();
+}
+function ringPreview(id){ringStop();if(id&&id!=="none")cycle(id)}
+(function(){var b=$("altest");if(b&&window.AndroidApp&&typeof AndroidApp.testAlarm==="function"){b.style.display="";b.onclick=function(){var it=ALR.items[0];try{AndroidApp.testAlarm(it&&it.s||"bell")}catch(e){}}}})();
 var SALQ=[],SALN=null;
 function alShow(a,late){
   SALN=a;$("salt").textContent="⏰ "+a.l;$("sals").textContent=late?"Your alert time was "+a.t+". Read your rules before you trade.":"It's "+a.t+". Read your rules before you trade.";
   $("salr").innerHTML=RULES.map(function(r,i){return '<label class="rk"><input type="checkbox" data-rk="'+i+'"><span>'+esc(r)+'</span></label>'}).join("");
   var pn=PLAN&&PLAN.note;$("salp").style.display=pn?"":"none";$("salp").textContent=pn||"";
   $("sal").classList.add("on");
+  ringStart(a.s||"bell",late?4:22);
+  if((a.s||"bell")!=="none"&&AC&&AC.state!=="running")$("sals").textContent+=" Tap the screen to hear the alarm.";
 }
 $("salr").addEventListener("change",function(e){var l=e.target.closest("label.rk");if(l)l.classList.toggle("ck",e.target.checked)});
-$("salok").onclick=function(){$("sal").classList.remove("on");SALN=null};
-$("salz").onclick=function(){var a=SALN;$("sal").classList.remove("on");SALN=null;if(a)setTimeout(function(){SALQ.push(a)},10*60*1000)};
+$("salok").onclick=function(){ringStop();$("sal").classList.remove("on");SALN=null};
+$("salz").onclick=function(){var a=SALN;ringStop();$("sal").classList.remove("on");SALN=null;if(a)setTimeout(function(){SALQ.push(a)},10*60*1000)};
 function alTick(){
   if(VIEWER||!uid||!ALR.items.length||$("sal").classList.contains("on")||$("lock").classList.contains("on")||$("dlg").classList.contains("on")||document.documentElement.classList.contains("pmin"))return;
   if(SALQ.length){alShow(SALQ.shift(),false);return}
@@ -1069,6 +1153,47 @@ function alTick(){
   }
 }
 setInterval(alTick,15000);document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(alTick,600)});
+/* ---- movable menu ---- */
+var NAVD=null;
+function navKey(a){var h=a.getAttribute("href");return h&&h!=="#"?h:(a.id||(a.hasAttribute("data-terms")?"terms":"x"))}
+function navLinks(){return [].slice.call($("nav").querySelectorAll("a"))}
+navLinks().forEach(function(a){a.dataset.mi=navKey(a)});NAVD=navLinks().map(function(a){return a.dataset.mi});
+function navOrder(){return navLinks().map(function(a){return a.dataset.mi})}
+function applyNav(o){var n=$("nav"),map={};navLinks().forEach(function(a){map[a.dataset.mi]=a});var seen={},list=[];(Array.isArray(o)?o:[]).concat(NAVD).forEach(function(k){if(map[k]&&!seen[k]){seen[k]=1;list.push(k)}});list.forEach(function(k){n.appendChild(map[k])})}
+function navSave(){var o=navOrder();try{localStorage.setItem("pm_nav_"+uid,JSON.stringify(o))}catch(e){}if(uid)set(ref(db,"users/"+uid+"/profile/navOrder"),o).catch(function(){})}
+function navLoad(){
+  var o=null;try{o=JSON.parse(localStorage.getItem("pm_nav_"+uid)||"null")}catch(e){}if(o)applyNav(o);
+  get(ref(db,"users/"+uid+"/profile/navOrder")).then(function(sn){var v=sn.val();if(Array.isArray(v)){applyNav(v);try{localStorage.setItem("pm_nav_"+uid,JSON.stringify(v))}catch(e){}}}).catch(function(){});
+}
+function navEdit(on){
+  var n=$("nav");n.classList.toggle("medit",on);$("medit").style.display=on?"none":"";$("medt").style.display=on?"":"none";
+  [].forEach.call(n.querySelectorAll(".mh"),function(x){x.remove()});
+  if(!on)return;
+  navLinks().forEach(function(a){var h=document.createElement("span");h.className="mh";h.innerHTML='<button type="button" data-mmv="-1" aria-label="Move up">▲</button><button type="button" data-mmv="1" aria-label="Move down">▼</button><span class="mg" aria-label="Drag to move">⠿</span>';a.appendChild(h)});
+}
+$("medit").onclick=function(){navEdit(true)};
+$("mdone").onclick=function(){navEdit(false);navSave();msg("✓ Menu order saved.")};
+$("mrst").onclick=function(){ask({t:"Reset menu?",m:"Put the menu back in its original order.",ok:"Reset"},function(v){if(!v)return;applyNav(NAVD);try{localStorage.removeItem("pm_nav_"+uid)}catch(e){}if(uid)remove(ref(db,"users/"+uid+"/profile/navOrder")).catch(function(){});navEdit(true);msg("✓ Menu reset to default.")})};
+$("nav").addEventListener("click",function(e){
+  if(!$("nav").classList.contains("medit"))return;
+  e.preventDefault();e.stopPropagation();
+  var b=e.target.closest("button[data-mmv]");if(!b)return;
+  var a=b.closest("a"),v=+b.dataset.mmv,p=a.parentNode;
+  if(v<0&&a.previousElementSibling)p.insertBefore(a,a.previousElementSibling);else if(v>0&&a.nextElementSibling)p.insertBefore(a.nextElementSibling,a);
+  navSave();
+},true);
+(function(){
+  var cur=null;
+  $("nav").addEventListener("pointerdown",function(e){var g=e.target.closest(".mg");if(!g)return;cur=g.closest("a");cur.classList.add("dragging");try{g.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  $("nav").addEventListener("pointermove",function(e){
+    if(!cur)return;var y=e.clientY,n=$("nav"),nr=n.getBoundingClientRect();
+    if(y<nr.top+40)n.scrollTop-=10;else if(y>nr.bottom-40)n.scrollTop+=10;
+    var t=null;navLinks().forEach(function(k){if(k===cur||k.offsetParent===null)return;var r=k.getBoundingClientRect();if(y>=r.top&&y<=r.bottom)t=k});
+    if(!t)return;var r=t.getBoundingClientRect(),after=y>r.top+r.height/2,ref2=after?t.nextElementSibling:t;if(ref2!==cur)t.parentNode.insertBefore(cur,ref2);
+  });
+  function end(){if(!cur)return;cur.classList.remove("dragging");cur=null;navSave()}
+  $("nav").addEventListener("pointerup",end);$("nav").addEventListener("pointercancel",end);
+})();
 /* ---- change email ---- */
 function emUI(){if($("emnow"))$("emnow").textContent=EM||""}
 $("emchg").onclick=function(){
@@ -1084,9 +1209,9 @@ $("emchg").onclick=function(){
       if(pw===null)return;
       st.style.color="";st.textContent="Checking your password…";
       reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw)).then(function(){
-        st.textContent="Sending the verification link…";return verifyBeforeUpdateEmail(u,ne);
+        st.textContent="Sending the verification link…";return verifyBeforeUpdateEmail(u,ne,{url:"https://pipsmind.com/#signin",handleCodeInApp:false});
       }).then(function(){
-        st.style.color="var(--win)";st.textContent="✓ Link sent to "+ne+". Open it to finish. Your email changes to "+ne+" after you verify, and until then you keep signing in with "+u.email+".";
+        st.style.color="var(--win)";st.textContent="✓ Verification email sent to "+ne+" (check Spam too). Open the link in it to confirm. Your sign-in email changes to "+ne+" only after you confirm; until then keep using "+u.email+".";
         msg("✓ Verification link sent to "+ne+".");
       }).catch(function(e){
         var c=e&&e.code?e.code:"";st.style.color="var(--loss)";
@@ -1395,7 +1520,7 @@ function syncRules(){
 function applyRules(v){
   var a=v?(Array.isArray(v)?v:Object.keys(v).map(function(k){return v[k]})):null;
   RULES=a&&a.length?a.map(String):DEF_RULES.slice();
-  if(!sT)$("srules").value=RULES.join("\n");
+  if(!sT)$("srules").value=RULES.join("\n");renderRulesBox();pushAlarms();
   syncRules();renderChk();render();
 }
 function rulesIt(t){
@@ -1501,7 +1626,7 @@ function render(){
   var keep={};[].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(i.value)keep[i.dataset.ci]=i.value});
   $("journal").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
-  renderPlanCard(c);renderRecap(c);renderCal(c);renderMet(c);
+  renderPlanCard(c);renderPlanPage();renderRecap(c);renderCal(c);renderMet(c);
   if(!balT&&$("cbal")){$("cbal").value=c.bal.toFixed(2);syncMon();calcAll()}
   if($("ktot")){kBump();if(!kT)kFill();calcCons()}
 }
@@ -2088,8 +2213,8 @@ else{
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     if(!u)document.documentElement.classList.remove("pmin");else setTimeout(pmReady,3500);
-    if(!u){DELMODE=false;lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
-    uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
+    if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;lockClear();uid=null;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
+    uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
     unSh=onValue(ref(db,"users/"+uid+"/shares"),function(sn){SHARES=sn.val()||{};renderShare();cleanShares()},err);
