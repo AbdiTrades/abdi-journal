@@ -113,7 +113,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 .btn.wab2{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#14213d;border:1.5px solid #25D366;text-decoration:none}.gwa{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;border-color:#25D366}.gwa .gci .wam{width:38px;height:38px}
 #supm{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);z-index:36;display:none;flex-direction:column;gap:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.35);min-width:230px}#supm.on{display:flex}
 #supm a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}#supm a:hover{background:var(--bg)}#supm svg{width:28px;height:28px;flex:none}#supm span{display:flex;flex-direction:column;line-height:1.25}#supm b{font:700 14px system-ui,sans-serif}#supm small{color:var(--mute);font-size:12px}
-body.viewer #supm{display:none!important}
+#vbar{display:none;animation:vbin .35s ease}@keyframes vbin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}body.viewer.vshow #vbar,body.viewer.expired #vbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#0b1f3a;color:#fff;border:1px solid #e0b84a;box-shadow:0 4px 14px rgba(0,0,0,.25)}body.viewer.expired #vbar{background:#7a1a14;border-color:#ff9b93}.vbi{font-size:20px;flex:none}.vbt{display:flex;flex-direction:column;line-height:1.3;min-width:0}.vbt b{font:700 14px system-ui,sans-serif;color:#e0b84a}.vbt span{font-size:12.5px;color:#d8e0ee;word-break:break-word}
+body.viewer .dbk[data-b=plan],body.viewer #plancard,body.viewer #supm,body.viewer .dtools,body.viewer #dedit,body.viewer #dedt{display:none!important}
+.shc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--bg)}.shh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.shi{width:38px;height:38px;border-radius:10px;background:rgba(47,111,219,.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}.shn{flex:1;min-width:0;display:flex;flex-direction:column}.shn b{font:700 15px Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shn small{color:var(--mute);font-size:12px}.shx{flex:none;font-size:12px;font-weight:700;color:#2f6fdb;background:rgba(47,111,219,.12);border-radius:20px;padding:4px 10px;white-space:nowrap}
+.shc .shu{width:100%;margin:0 0 10px;font-size:13px;text-overflow:ellipsis}.sha{display:flex;gap:8px;flex-wrap:wrap}.sha .btn{flex:1 1 auto;min-width:96px;margin:0}.sha .btn.shoff{color:var(--loss)!important;border-color:var(--loss)}
+@media(max-width:480px){.shh{flex-wrap:wrap}.shx{order:3}.sha .btn{flex:1 1 100%}}
 .pfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pfb{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}.pfb.wide{grid-column:1/-1}
 .pfb label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:0 0 5px}.pfb input,.pfb textarea{margin:0;background:var(--card);width:100%}
 .pkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.pkt div{background:linear-gradient(135deg,var(--navy),#16335c);color:#fff;border-radius:10px;padding:10px 12px;min-width:0}.pkt small{display:block;color:#c9d3e3;font-size:11px;margin-bottom:2px}.pkt b{font:700 17px Georgia,serif;word-break:break-word}.pkt .pos{color:#5fd49a}.pkt .neg{color:#ff8f87}.pkt div.pos{background:linear-gradient(135deg,#0f5c3a,#1b7a4b)}.pkt div.neg{background:linear-gradient(135deg,#7a1f1a,#b3261e)}.pkt .wd{grid-column:1/-1}.pkt .wd b{font-size:14px;font-family:Inter,system-ui,sans-serif}
@@ -343,7 +347,7 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 #land .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #land .note{font-size:12px;color:#9fb0c6;margin-top:12px}
 #land .mock{background:#fff;color:#14213d;border-radius:16px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.45);border-top:4px solid var(--gold)}
-#land .mock .mh{display:flex;justify-content:space-between;font-size:11px;color:#667085;margin-bottom:10px}
+#land .mock .mh{display:flex;justify-content:space-between;align-items:center;margin-left:0;gap:8px;font-size:11px;color:#667085;margin-bottom:10px}#land .mock .mh span{background:transparent;color:#667085;width:auto;height:auto;border-radius:0;font-size:11px;font-weight:600;cursor:default;white-space:nowrap;display:inline}
 #land .mock .st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
 #land .mock .st div{background:#eef2f7;border-radius:9px;padding:8px}
 #land .mock small{display:block;font-size:10px;color:#667085}#land .mock b{font:700 17px Georgia,serif}
@@ -453,6 +457,7 @@ body.expired .view{display:none!important}
 <nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="#" id="exapp" style="display:none">🚪&nbsp; Exit app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a><a href="#guide">📖&nbsp; Guide</a></nav>
 <div class="dfoot"><div class="mtools"><button type="button" class="btn gh sm" id="medit">✏️ Edit menu</button><span id="medt" style="display:none"><button type="button" class="btn sm" id="mdone">Done</button> <button type="button" class="btn gh sm" id="mrst">Reset</button></span></div><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
+<div id="vbar" role="status" aria-live="polite"><span class="vbi">👁</span><div class="vbt"><b>View only</b><span id="vbx"></span></div></div>
 <div id="msg"></div>
 <section id="v-dashboard" class="view"><div class="dtools"><button class="btn gh sm" id="dedit" type="button">✏️ Edit layout</button><span id="dedt" style="display:none"><button class="btn sm" id="ddone" type="button">Done</button> <button class="btn gh sm" id="drst" type="button">Reset to default</button></span></div>
 <div id="dash">
@@ -1493,9 +1498,9 @@ function renderShare(){
   var m=shareMap(),ks=Object.keys(m).filter(function(k){return m[k]&&m[k].expires&&!isExp(m[k].expires)}).sort(function(a,b){return (m[b].at||0)-(m[a].at||0)});
   if(document.activeElement&&document.activeElement.className==="shu")return;
   $("shlist").innerHTML=ks.length?ks.map(function(k){var x=m[k],u=shareUrl(k);
-    return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px"><div style="margin-bottom:6px"><b>'+(x.label?"For "+esc(x.label):"Share link")+'</b> · <span class="hint">expires in '+leftTxt(x.expires-srv())+'</span></div>'+
-    '<input class="shu" readonly data-shu="'+k+'" value="'+esc(u)+'" style="width:100%;margin-bottom:8px">'+
-    '<button class="btn sm" data-shc="'+k+'">Copy link</button> <button class="btn gh sm" data-shs="'+k+'">Share…</button> <button class="btn gh sm" data-shx="'+k+'" style="color:var(--loss)">Turn off now</button></div>'}).join(""):
+    return '<div class="shc"><div class="shh"><span class="shi">🔗</span><div class="shn"><b>'+(x.label?"For "+esc(x.label):"Share link")+'</b><small>View only · dashboard and journal</small></div><span class="shx">⏱ '+leftTxt(x.expires-srv())+' left</span></div>'+
+    '<input class="shu" readonly data-shu="'+k+'" value="'+esc(u)+'">'+
+    '<div class="sha"><button class="btn sm" data-shc="'+k+'">📋 Copy link</button><button class="btn gh sm" data-shs="'+k+'">📤 Share</button><button class="btn gh sm shoff" data-shx="'+k+'">Turn off</button></div></div>'}).join(""):
     '<div class="hint">No active links.</div>';
 }
 function createLink(){
@@ -1544,9 +1549,9 @@ function copyLink(tok){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok).catch(fb);else fb();
 }
 function shareLink(tok){
-  var u=shareUrl(tok),m=shareMap()[tok],msgTxt="View my trading journal (read only, link works for a limited time): "+u;
+  var u=shareUrl(tok),m=shareMap()[tok],msgTxt="📈 My trading journal on PipsMind (view only)\n\n"+u+"\n\nThis link stops working "+(m&&m.expires?"in about "+leftTxt(m.expires-srv()):"soon")+". Trade smart. Think precisely.";
   if(window.AndroidApp&&typeof window.AndroidApp.shareText==="function"){window.AndroidApp.shareText(msgTxt);return}
-  if(navigator.share){navigator.share({title:"My trading journal",text:"Read-only, link works for a limited time",url:u}).catch(function(){});return}
+  if(navigator.share){navigator.share({title:"My trading journal",text:"My trading journal on PipsMind (view only). The link expires soon.",url:u}).catch(function(){});return}
   copyLink(tok);
 }
 $("shon1").onclick=createLink;
@@ -1617,9 +1622,9 @@ function startViewer(){
   function expire(){
     unVs.forEach(function(f){try{f()}catch(e){}});unVs=[];clearInterval(tmr);
     S={start:100,trades:[]};document.body.classList.add("expired");render();
-    msg("This link has expired or is no longer available. Ask the owner for a new link.");
+    var vx2=$("vbx");if(vx2){vx2.parentNode.querySelector("b").textContent="Link expired";vx2.textContent="This link has expired or is no longer available. Ask the owner for a new link."}msg("This link has expired or is no longer available. Ask the owner for a new link.");
   }
-  function tick(){var l=exp-srv();if(SOK&&l<=0){expire();return}msg("Read-only view of \u201C"+nm+"\u201D. This link expires in "+leftTxt(l)+". Opens used: "+Math.min(VOPEN,MAXOPEN)+" of "+MAXOPEN+".")}
+  function tick(){var l=exp-srv();if(SOK&&l<=0){expire();return}if(!window.VSHOWN&&SOK){window.VSHOWN=1;document.body.classList.add("vshow");setTimeout(function(){document.body.classList.remove("vshow")},7000)}var vx=$("vbx");if(vx)vx.textContent="\u201C"+nm+"\u201D \u00B7 expires in "+leftTxt(l)+" \u00B7 opens used "+Math.min(VOPEN,MAXOPEN)+" of "+MAXOPEN}
   function applyV(){
     if(KEYS.some(function(k){return !got[k]}))return;
     if(!V.owner||!(V.expires>0)||isExp(V.expires)){expire();return}
