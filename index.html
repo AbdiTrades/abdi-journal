@@ -415,7 +415,7 @@ html.pmin #splash .sl{font:700 30px Georgia,serif}html.pmin #splash .sl i{font-s
 html.pmin #splash .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#e0b84a;animation:spl .8s linear infinite}
 html.pmin #auth,html.pmin #land{display:none!important}
 @keyframes spl{to{transform:rotate(360deg)}}
-#msg{font-size:12px;color:var(--mute);margin:4px 0 10px}
+#msg{display:none}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:min(92vw,430px);background:#0b1f3a;color:#fff;border:1px solid #e0b84a;border-radius:12px;padding:11px 16px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#7a1a14;border-color:#ff9b93}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer #dlapp,body.viewer .dfoot .btn{display:none!important}
@@ -837,8 +837,23 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function amt(t){return t.res==="P"?num(t.risk)*num(t.rr):t.res==="L"?-num(t.risk):0}
 var TT=null;
 function toast(t,bad){var e=$("toast");if(!e)return;clearTimeout(TT);if(!t){if(/…$/.test(e.textContent))e.className="";return}
-  e.textContent=t;e.className="on"+(bad?" bad":"");TT=setTimeout(function(){e.className=""},bad?6500:3500)}
-function msg(t){$("msg").textContent=t;
+  e.textContent=t;e.className="on"+(bad?" bad":"");toastPlace(e);TT=setTimeout(function(){e.className=""},bad?6500:3500)}
+/* show the message next to the control the person just used */
+var LASTT=null,LASTTS=0;
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(x){var t=x.target&&x.target.closest&&x.target.closest("button,a,.btn,[data-v],input,select,label,summary");if(t&&!t.closest("#dlg")&&!t.closest("#toast")){LASTT=t;LASTTS=Date.now()}},true)});
+function toastPlace(e){
+  try{
+    e.style.top="";e.style.left="";e.style.bottom="";
+    if(!LASTT||Date.now()-LASTTS>9000||!document.body.contains(LASTT)||document.getElementById("dlg").classList.contains("on"))return;
+    var r=LASTT.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+    if(r.width===0||r.bottom<0||r.top>vh)return;
+    var w=e.offsetWidth,h=e.offsetHeight,cx=Math.min(Math.max(r.left+r.width/2,w/2+8),vw-w/2-8),y=r.bottom+10;
+    if(y+h>vh-8)y=r.top-h-10;
+    if(y<8)return;
+    e.style.left=cx+"px";e.style.top=y+"px";e.style.bottom="auto";
+  }catch(x){}
+}
+function msg(t){
   if(!t||t==="Saved to your account."){if(!t)toast("");return}
   toast(t,/^Error|Could not|Wrong|fail|Too many|not accepted|Stopped|cannot|must be|did not match|Please |Choose a date|Add your|not available|Nothing was|Allow /i.test(t))}
 function err(e){msg("Error: "+(e&&e.message?e.message:e))}
