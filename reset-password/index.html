@@ -77,7 +77,9 @@ function why(e){
 }
 if(!code){bad("This page is opened from the link in your email. Request a reset from the login page.")}
 else if(mode==="resetPassword"){
-  verifyPasswordResetCode(auth,code).then(function(email){
+    verifyPasswordResetCode(auth,code).then(function(email){
+    try{var pr=JSON.parse(localStorage.getItem("pm_reset")||"null");
+      if(pr&&pr.e===String(email).toLowerCase()&&Date.now()-pr.t>15*60*1000){bad("This reset link has expired (links last 15 minutes). Please request a new one from the login page.");return}}catch(x){}
     $("em").textContent=email;show("form");$("p1").focus();
   }).catch(function(e){bad(why(e))});
   $("f").addEventListener("submit",function(ev){
