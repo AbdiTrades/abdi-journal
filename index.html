@@ -150,7 +150,7 @@ textarea{resize:vertical;min-height:50px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:10px}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:transparent;border:0;padding:7px 14px;cursor:pointer;font-weight:700}
-.seg .on.P,.seg .on.ok{background:var(--winbg);color:var(--win)}.seg .on.L,.seg .on.no{background:var(--lossbg);color:var(--loss)}.seg .on.O{background:var(--open)}.seg .on.BE{background:rgba(47,111,219,.16);color:#2f6fdb}
+.seg .on.P,.seg .on.ok{background:var(--winbg);color:var(--win)}.seg .on.L,.seg .on.no{background:var(--lossbg);color:var(--loss)}.resel{font-weight:700}.resel[data-r=P]{background:var(--winbg);color:var(--win)}.resel[data-r=L]{background:var(--lossbg);color:var(--loss)}.resel[data-r=BE]{background:rgba(47,111,219,.16);color:#2f6fdb}.resel[data-r=O]{background:var(--open)}.seg .on.O{background:var(--open)}.seg .on.BE{background:rgba(47,111,219,.16);color:#2f6fdb}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .slot{border:2px dashed var(--line);border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);cursor:pointer;overflow:hidden;position:relative;margin:0;font-size:13px}
 .slot.act{border-color:var(--gold)}.slot img{width:100%;max-height:220px;object-fit:contain;display:block}
@@ -476,7 +476,7 @@ body.expired .view{display:none!important}
   <div><label>Setup name (optional)</label><input id="setup" maxlength="40" placeholder="e.g. London breakout"></div>
  </div>
  <div class="g">
-  <div><label>Result (choose)</label><div class="seg" id="res"><button data-v="P" class="P">Profit</button><button data-v="L" class="L">Loss</button><button data-v="BE" class="BE">Break even</button><button data-v="O" class="O">Open</button></div></div>
+  <div><label>Result (choose)</label><select id="res" class="resel"><option value="P">Profit</option><option value="L">Loss</option><option value="BE">Break even</option><option value="O">Open</option></select></div>
   <div><label>RR</label><input type="number" step="0.1" min="0" id="rr" value="2"></div>
   <div><label>Risk money ($)</label><input type="number" step="0.01" min="0" id="risk" value="10"></div>
   <div><label>Won / lost ($)</label><input id="amt" disabled></div>
@@ -1731,7 +1731,7 @@ function renderRecap(c){
   function stat(a,b){
     var ts=all.filter(function(t){var d=+t.date.slice(8,10);return d>=a&&d<=b}),cs=ts.filter(function(t){return t.res!=="O"});
     var w=cs.filter(function(t){return t.res==="P"}).length,l=cs.filter(function(t){return t.res==="L"}).length,net=cs.reduce(function(s,t){return s+amt(t)},0);
-    var rr=cs.length?cs.reduce(function(s,t){return s+num(t.rr)},0)/cs.length:0;
+    var dc=cs.filter(function(t){return t.res!=="BE"}),rr=dc.length?dc.reduce(function(s,t){return s+num(t.rr)},0)/dc.length:0;
     var ad=cs.length?cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/cs.length:0;
     var best=null,worst=null;cs.forEach(function(t){var v=amt(t);if(!best||v>amt(best))best=t;if(!worst||v<amt(worst))worst=t});
     return{ts:ts,n:cs.length,open:ts.length-cs.length,w:w,l:l,net:net,rr:rr,ad:ad,best:best,worst:worst}
@@ -1756,7 +1756,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 function render(){
   var c=calc(),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.filter(function(t){return t.res==="L"}).length,be=c.cs.length-w-l,n=c.cs.length,dn=w+l;
   var net=c.bal-num(S.start),open=S.trades.length-n;
-  var avg=n?c.cs.reduce(function(s,t){return s+num(t.rr)},0)/n:0,rl=n?c.cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/n:0;
+  var avg=dn?c.cs.filter(function(t){return t.res!=="BE"}).reduce(function(s,t){return s+num(t.rr)},0)/dn:0,rl=n?c.cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/n:0;
   var cd=[["Account balance",money(c.bal),"k",""],["Net profit / loss",sg(net),"",cl(net)],["Total trades",n,"",""],["Win trades",w,"","pos"],["Loss trades",l,"","neg"],["Break even",be,"",""],["Win rate",(dn?Math.round(w/dn*100):0)+"%","",""],["Average RR",avg.toFixed(2),"",""],["Rules followed",Math.round(rl*100)+"%","",""],["Open trades",open,"",""]];
   $("cards").innerHTML=cd.map(function(x){return '<div class="c '+x[2]+'"><small>'+x[0]+'</small><b class="'+x[3]+'">'+x[1]+'</b></div>'}).join("");
   var C=2*Math.PI*40,wl=dn?C*w/dn:0;
@@ -1784,7 +1784,7 @@ function slot(n){
   s.querySelector("span").style.display=im?"none":"";
   if(im){var i=document.createElement("img");i.src=im.url;i.alt=n+" screenshot";s.appendChild(i)}
 }
-function seg(id,v){[].forEach.call($(id).children,function(b){b.classList.toggle("on",b.dataset.v===String(v))})}
+function seg(id,v){var el=$(id);if(el&&el.tagName==="SELECT"){el.value=String(v);el.setAttribute("data-r",String(v));return}[].forEach.call($(id).children,function(b){b.classList.toggle("on",b.dataset.v===String(v))})}
 function tno(){var d=$("date").value;if(!d){$("tno").textContent="";return}var l=dayList(d),i=edit?l.findIndex(function(t){return t.id===edit}):-1;$("tno").textContent=i>=0?"Trade "+(i+1)+" of this day":"This will be Trade "+(l.length+1)+" of this day"}
 function newForDay(d){reset();$("date").value=d;tno();go("new")}
 function pxCalc(){
@@ -1828,7 +1828,7 @@ function reset(){
   $("date").value=today();$("bepl").value="";$("ep").value="";$("sl").value="";$("tp").value="";$("eprr").textContent="";$("rr").value=2;$("risk").value=10;$("note").value="";$("concl").value="";$("concle").textContent="";$("concl").style.borderColor="";$("ft").textContent="New trade";$("save").textContent="Save trade";
   seg("res","P");renderChk();slot("before");slot("after");preview();$("setup").value="";$("pair").value="XAUUSD";$("emo").value="";tno();
 }
-$("res").onclick=function(e){var b=e.target.closest("button");if(!b)return;D.res=b.dataset.v;seg("res",D.res);preview()};
+$("res").onchange=function(){D.res=this.value;seg("res",D.res);preview()};
 $("chk").onchange=function(e){var i=e.target;if(i.dataset.i==null||!D.rl[+i.dataset.i])return;D.rl[+i.dataset.i].y=i.checked;ckSync()};
 $("rr").oninput=$("risk").oninput=preview;
 $("date").onchange=$("date").oninput=tno;
@@ -2073,10 +2073,10 @@ $("cal").onclick=function(e){
 };
 function renderMet(c){
   var cs=c.cs.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}),W=cs.filter(function(t){return t.res==="P"}),L=cs.filter(function(t){return t.res==="L"});
-  var gw=W.reduce(function(s,t){return s+amt(t)},0),gl=-L.reduce(function(s,t){return s+amt(t)},0),am=cs.map(amt);
+  var gw=cs.reduce(function(s,t){return s+Math.max(0,amt(t))},0),gwp=W.reduce(function(s,t){return s+amt(t)},0),gl=-L.reduce(function(s,t){return s+amt(t)},0),am=cs.map(amt);
   var sw=0,sl=0,cw=0,cL=0;cs.forEach(function(t){if(t.res==="P"){cw++;cL=0}else if(t.res==="L"){cL++;cw=0}sw=Math.max(sw,cw);sl=Math.max(sl,cL)});
   var pk=num(S.start),dd=0,bal=pk;c.days.forEach(function(d){bal=d.close;pk=Math.max(pk,bal);dd=Math.max(dd,pk-bal)});
-  var kp=[["Profit factor",gl?(gw/gl).toFixed(2):gw?"∞":"0"],["Average win",money(W.length?gw/W.length:0)],["Average loss",money(L.length?-gl/L.length:0)],["Best trade",sg(am.length?Math.max.apply(null,am):0)],["Worst trade",sg(am.length?Math.min.apply(null,am):0)],["Longest win streak",sw],["Longest loss streak",sl],["Max drawdown",money(dd)]];
+  var kp=[["Profit factor",gl?(gw/gl).toFixed(2):gw?"∞":"0"],["Average win",money(W.length?gwp/W.length:0)],["Average loss",money(L.length?-gl/L.length:0)],["Best trade",sg(am.length?Math.max.apply(null,am):0)],["Worst trade",sg(am.length?Math.min.apply(null,am):0)],["Longest win streak",sw],["Longest loss streak",sl],["Max drawdown",money(dd)]];
   var h='<div class="cards">'+kp.map(function(x){return '<div class="c"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+"</div>";
   function grp(title,fn){
     var o={};cs.forEach(function(t){var k=fn(t);(o[k]=o[k]||[]).push(t)});
