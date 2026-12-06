@@ -1092,7 +1092,7 @@ function dashEdit(on){
   [].forEach.call(d.querySelectorAll(".dgh"),function(x){x.remove()});
   if(!on)return;
   [].forEach.call(d.children,function(b){
-    var h=document.createElement("div");h.className="dgh";h.innerHTML='<span class="dgn">⠿ '+esc(DBN[b.dataset.b]||b.dataset.b)+'</span><button type="button" data-mv="-1" aria-label="Move up">▲</button><button type="button" data-mv="1" aria-label="Move down">▼</button>';
+    var h=document.createElement("div");h.className="dgh";h.innerHTML='<span class="dgn">⠿ '+esc(DBN[b.dataset.b]||b.dataset.b)+' · hold and drag</span>';
     b.insertBefore(h,b.firstChild);
   });
 }
@@ -1246,7 +1246,7 @@ function navEdit(on){
   var n=$("nav");n.classList.toggle("medit",on);$("medit").style.display=on?"none":"";$("medt").style.display=on?"":"none";
   [].forEach.call(n.querySelectorAll(".mh"),function(x){x.remove()});
   if(!on)return;
-  navLinks().forEach(function(a){var h=document.createElement("span");h.className="mh";h.innerHTML='<button type="button" data-mmv="-1" aria-label="Move up">▲</button><button type="button" data-mmv="1" aria-label="Move down">▼</button><span class="mg" aria-label="Drag to move">⠿</span>';a.appendChild(h)});
+  navLinks().forEach(function(a){var h=document.createElement("span");h.className="mh";h.innerHTML='<span class="mg" aria-label="Drag to move">⠿</span>';a.appendChild(h)});
 }
 $("medit").onclick=function(){navEdit(true)};
 $("mdone").onclick=function(){navEdit(false);navSave();msg("✓ Menu order saved.")};
