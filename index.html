@@ -3,6 +3,7 @@
 <head>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://trading-journal-d2c59-default-rtdb.firebaseio.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
+<script>try{if(window.AndroidApp||/; wv\)/.test(navigator.userAgent))document.documentElement.className+=" pmapp"}catch(e){}</script>
 <script>try{if(!/[?&]view=/.test(location.search)){var pc=" pmin";if(localStorage.getItem("pm_lock"))pc+=" pmlk";document.documentElement.className+=pc;setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -408,6 +409,7 @@ body.lbopen #sup{display:none}
 @media(min-width:761px){#land .lmenu{display:none!important}}
 /* quick start: keep the login/welcome screens hidden while a saved sign-in is being restored */
 #splash{display:none}
+html.pmapp #dlapp,html.pmapp #la,html.pmapp .lm a[data-scroll=la],html.pmapp #lmenu a[data-scroll=la],html.pmapp #dlpop{display:none!important}
 html.pmin #splash{position:fixed;inset:0;z-index:200;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 html.pmin #splash .sl{font:700 30px Georgia,serif}html.pmin #splash .sl i{font-style:normal;color:#e0b84a}
 html.pmin #splash .sp{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#e0b84a;animation:spl .8s linear infinite}
