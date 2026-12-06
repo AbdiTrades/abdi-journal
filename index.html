@@ -1247,7 +1247,14 @@ $("nav").addEventListener("click",function(e){
   $("nav").addEventListener("pointerup",end);$("nav").addEventListener("pointercancel",end);
 })();
 /* ---- change email ---- */
-function emUI(){if($("emnow"))$("emnow").textContent=EM||""}
+var EMLAST=null;
+function emUI(){
+  if($("emnow"))$("emnow").textContent=EM||"";
+  if(EMLAST!==null&&EM&&EM!==EMLAST){var st=$("emst");if(st){st.textContent="";st.style.color=""}var pn=null;try{pn=localStorage.getItem("pm_emnew");localStorage.removeItem("pm_emnew")}catch(x){}
+    if(pn)setTimeout(function(){msg("✓ Email changed to "+EM);ask({t:"✓ Email changed",m:"Your sign-in email is now "+EM+". Use it the next time you log in.",ok:"Done",single:true},function(){})},300)}
+  if(EM)EMLAST=EM;
+}
+window.addEventListener("hashchange",function(){if(location.hash!=="#settings"){var st=$("emst");if(st&&st.style.color==="var(--win)"){st.textContent="";st.style.color=""}}});
 $("emchg").onclick=function(){
   var u=auth.currentUser,st=$("emst");if(!u||!uid)return;
   var hasPw=u.providerData.some(function(p){return p.providerId==="password"});
@@ -1286,7 +1293,7 @@ function emWatch(){
   var ne;try{ne=localStorage.getItem("pm_emnew")}catch(x){}
   var u=auth&&auth.currentUser;if(!ne||!u||EMBUSY)return;
   EMBUSY=true;
-  u.reload().then(function(){EMBUSY=false;if(String(u.email||"").toLowerCase()===ne)emDone(u.email)}).catch(function(e){
+  u.reload().then(function(){EMBUSY=false;if(String(u.email||"").toLowerCase()===ne||(EMLAST&&String(u.email||"")!==EMLAST&&String(u.email||"").toLowerCase()===ne))emDone(u.email)}).catch(function(e){
     EMBUSY=false;
     if(e&&/token-expired|user-disabled|requires-recent|invalid-user-token/.test(e.code||"")){
       try{localStorage.removeItem("pm_emnew")}catch(x){}
