@@ -215,7 +215,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 #auth{overflow-y:auto;align-items:flex-start}#auth .ab{margin:auto}#f-up #su{width:100%;margin:6px 0 0}
 @media (min-width:900px){#auth{padding:24px}#auth .ab{max-width:440px;padding:22px 28px}#auth .ab input{padding-top:7px;padding-bottom:7px;min-height:0;margin-bottom:6px}#auth .ab .thr{position:absolute;top:14px;right:16px;margin:0}#auth .ab{padding-top:20px}#auth .ab label{margin-top:2px}#auth #aerr:empty{display:none}#auth #asub{margin-bottom:10px}#auth .ab h2{margin-bottom:4px}#auth .ab label{margin-top:4px}}
 @media (max-width:899px){#f-up .fgrid{display:block}}
-@media (max-width:380px){#rcbox,#rcbox2{transform:scale(.82);transform-origin:0 0;height:64px}}
+@media (max-width:380px){#rcbox,#rcbox2,#rcbox3{transform:scale(.82);transform-origin:0 0;height:64px}}
 
 #auth.in{background:linear-gradient(135deg,#0b1f3a,#1d3557)}
 #auth.up{background:linear-gradient(135deg,#0c3b2c,#1b7a4b)}
@@ -768,6 +768,7 @@ body.expired .view{display:none!important}
 <div class="gf"><label for="gp1">Password (6+ characters, include a special one like @ or !)</label><div class="pwr"><input id="gp1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="gp1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div><div class="gstr" id="gstr" data-s="0"><i></i><i></i><i></i><i></i><span id="gstl"></span></div></div>
 <div class="gf"><label for="gp2">Confirm password</label><div class="pwr"><input id="gp2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="gp2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div></div>
 <label class="gtc"><input type="checkbox" id="gtc"><span>I agree to the <a href="#" data-terms>Terms &amp; Conditions</a></span></label>
+<div id="rcbox3" style="margin:12px 0;min-height:0"></div>
 <button class="btn" id="gcont" type="button">Continue</button>
 <button class="btn gh" id="gback" type="button">← Back</button>
 </div></div>
@@ -867,7 +868,7 @@ lkUI();if(LK&&!VIEWER_)lockShow();else document.documentElement.classList.remove
 })();
 </script>
 <script type="module">
-import { firebaseConfig } from "./firebase-config.js?v=2";
+import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, verifyBeforeUpdateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential, verifyPasswordResetCode, confirmPasswordReset, applyActionCode } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -2344,10 +2345,10 @@ else{
   var RECAPTCHA_KEY="6LeRlD4uAAAAABa95L77qXp0CQrN_bRicHxUzWD6";
   if(RECAPTCHA_KEY.indexOf("PASTE")!==0){try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn("App Check not started",e)}}
   /* Sign-up checkbox: paste the CHECKBOX-type reCAPTCHA Key ID below */
-  var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null,rcId2=null;
-  function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}try{if(rcId2!==null)grecaptcha.enterprise.reset(rcId2)}catch(e){}}
+  var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null,rcId2=null,rcId3=null;
+  function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}try{if(rcId2!==null)grecaptcha.enterprise.reset(rcId2)}catch(e){}try{if(rcId3!==null)grecaptcha.enterprise.reset(rcId3)}catch(e){}}
   if(CHECK_KEY.indexOf("PASTE")!==0&&!VIEWER){var rcT=0;(function rcW(){
-    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY});setTimeout(fitAuth,400);setTimeout(fitAuth,1500)}catch(e){console.warn("Checkbox not shown",e)}})}
+    if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY});rcId3=grecaptcha.enterprise.render("rcbox3",{sitekey:CHECK_KEY});setTimeout(fitAuth,400);setTimeout(fitAuth,1500)}catch(e){console.warn("Checkbox not shown",e)}})}
     else{if(rcT===8&&!document.querySelector('script[src*="recaptcha/enterprise.js"]')){var sc=document.createElement("script");sc.src="https://www.google.com/recaptcha/enterprise.js?render=explicit";sc.async=true;document.head.appendChild(sc)}
       if(rcT++<60)setTimeout(rcW,250)}})()}
   auth=getAuth(app);db=getDatabase(app);try{setPersistence(auth,browserLocalPersistence).catch(function(){})}catch(e){}
@@ -2397,6 +2398,7 @@ else{
     if(!/[^A-Za-z0-9\s]/.test(pv)){gbad("gp1","Add a special character to your password, like @ ! # $ % or &.");return}
     if(pv!==$("gp2").value){gbad("gp2","The two passwords do not match.");return}
     if(!$("gtc").checked){$("gserr").textContent="Please agree to the Terms & Conditions to continue.";return}
+    if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok3="";try{rcTok3=grecaptcha.enterprise.getResponse(rcId3)}catch(e){}if(!rcTok3){$("gserr").textContent="Please tick \u201cI\u2019m not a robot\u201d first.";return}}
     var btn=$("gcont");btn.disabled=true;btn.textContent="Opening Google…";GPEND=true;
     signInWithPopup(auth,new GoogleAuthProvider()).then(function(c){
       var usr=c.user,hasPw=usr.providerData.some(function(p){return p.providerId==="password"});
@@ -2412,7 +2414,7 @@ else{
       else if(res==="had")msg("This email already has a password, so your existing password still works.");
       else msg("Could not save a password ("+String(res).slice(5)+"). You are signed in with Google. To add a password later, use Forgot password on the sign-in page.");
     }).catch(function(e){
-      GPEND=false;btn.disabled=false;btn.textContent="Continue";
+      GPEND=false;btn.disabled=false;btn.textContent="Continue";rcReset();
       var c=e&&e.code?e.code:"";
       $("gserr").textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue to try again.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet. Add "+location.hostname+" under Firebase, Authentication, Settings, Authorized domains.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again.";
     });
