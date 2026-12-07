@@ -451,26 +451,6 @@ body.expired .view{display:none!important}
 </style>
 </head>
 <body>
-<div id="rfs" role="status" aria-live="polite" hidden><style>#rfs{position:fixed;inset:0;z-index:2147483000;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:14px/1.4 system-ui,sans-serif;text-align:center;transition:opacity .3s}#rfs[hidden]{display:none}#rfs i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#c9a227;animation:rfspin .8s linear infinite;margin-bottom:8px}#rfs b{font:700 24px Georgia,serif}#rfs span{opacity:.75}@keyframes rfspin{to{transform:rotate(360deg)}}</style><i></i><b>PipsMind</b><span>Refreshing your journal…</span></div>
-<script>
-(function(){
-  var el=document.getElementById("rfs");
-  function hide(){el.style.opacity="0";setTimeout(function(){el.hidden=true;el.style.opacity=""},300)}
-  window.pmRefresh=function(go){
-    el.hidden=false;
-    try{localStorage.setItem("pm_rf",Date.now())}catch(e){}
-    setTimeout(go,350);
-    setTimeout(hide,12000);
-  };
-  var t=0;try{t=+localStorage.getItem("pm_rf");localStorage.removeItem("pm_rf")}catch(e){}
-  if(t&&Date.now()-t<20000){
-    el.hidden=false;
-    var done=function(){setTimeout(hide,600)};
-    window.addEventListener("load",done);
-    setTimeout(hide,8000);
-  }
-})();
-</script>
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" id="sbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
@@ -603,7 +583,6 @@ body.expired .view{display:none!important}
  </section>
 <section id="v-guide" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
  <div class="ghero"><h2>Guide and features</h2><p>Everything PipsMind can do, and how to use it.</p></div>
- <div class="p"><iframe src="https://www.youtube-nocookie.com/embed/fRQV4ABh_xc" title="PipsMind video guide" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe><p class="hint" style="margin:8px 0 0"><a href="https://youtu.be/fRQV4ABh_xc" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
  <div class="p gfe"><h2>What PipsMind gives you</h2><div class="gfg"><div class="gft"><i>📊</i><b>Dashboard</b><span>Balance, win rate, weekly recap, plan card and charts.</span></div><div class="gft"><i>➕</i><b>Trade journal</b><span>Log every trade with prices, screenshots, emotions and a conclusion.</span></div><div class="gft"><i>🎯</i><b>Trading plan</b><span>Daily target, loss limit, trade limit, risk, minimum RR and rules.</span></div><div class="gft"><i>🔔</i><b>Session alerts</b><span>Alarm with your chosen sound and rules checklist, even when the app is closed.</span></div><div class="gft"><i>👤</i><b>Multiple accounts</b><span>Separate journals for each trading account.</span></div><div class="gft"><i>📅</i><b>Calendar and metrics</b><span>See every day at a glance and track your consistency.</span></div><div class="gft"><i>🧮</i><b>Calculator</b><span>Pips and profit or loss before you enter a trade.</span></div><div class="gft"><i>🔒</i><b>App lock</b><span>PIN or password every time the app is opened.</span></div><div class="gft"><i>🔗</i><b>Share link</b><span>View-only link that expires in 15 minutes to 2 hours.</span></div><div class="gft"><i>🔎</i><b>Search</b><span>Find pages, trades, accounts and settings fast.</span></div></div></div>
  <div class="gjump" id="gjump"><a href="#guide" data-g="start">Getting started</a><a href="#guide" data-g="trade">Logging a trade</a><a href="#guide" data-g="dash">Dashboard</a><a href="#guide" data-g="plan">Plan</a><a href="#guide" data-g="alert">Alerts</a><a href="#guide" data-g="acc">Accounts</a><a href="#guide" data-g="sec">Security</a><a href="#guide" data-g="tools">Tools</a><a href="#guide" data-g="fix">Troubleshooting</a></div>
  <div class="p gsec" id="g-start"><h2><span>🚀</span> Getting started</h2><p class="hint">Five steps to a journal that works for you.</p><details class="gi"><summary>1. Create your account</summary><div class="gb">Sign up with your email and a password, or continue with Google. Choose a username (3 to 20 letters, numbers or _). Your journal is saved to your account, so you can open it on any phone or computer.</div></details><details class="gi"><summary>2. Set your starting balance and rules</summary><div class="gb">Open <b>Settings → Trading</b>. Type your starting balance and write your trading rules, one per line. Each rule becomes a tick box on every new trade.</div></details><details class="gi"><summary>3. Write your trading plan</summary><div class="gb">Open <b>My plan</b> and fill in your daily target, maximum daily loss, maximum trades, risk per trade, minimum RR, the pairs and sessions you trade, and a reminder to yourself. Press <b>Save plan</b>.</div></details><details class="gi"><summary>4. Log your first trade</summary><div class="gb">Open <b>New trade</b>, fill in the details and press <b>Save trade</b>. See “Logging a trade” below.</div></details><details class="gi"><summary>5. Review</summary><div class="gb">Check the <b>Dashboard</b>, <b>Journal</b>, <b>Calendar</b> and <b>Metrics</b> to learn what works and what does not.</div></details></div>
@@ -2238,7 +2217,7 @@ document.addEventListener("click",function(e){
 });
 try{if(window.AndroidApp){var gu=document.getElementById("ggu");if(gu){gu.style.display="none";if(gu.nextElementSibling)gu.nextElementSibling.style.display="none"}}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
-try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{drawer(false)}catch(_){}if(!navigator.onLine){try{msg("No internet connection. Connect and try again.")}catch(_){}return}pmRefresh(function(){AndroidApp.refresh()})})}}}catch(e){}
+try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{msg("Refreshing\u2026")}catch(_){}try{drawer(false)}catch(_){}AndroidApp.refresh()})}}}catch(e){}
 try{if(window.AndroidApp&&typeof AndroidApp.exitApp==="function"){var ex=document.getElementById("exapp");if(ex){ex.style.display="";ex.addEventListener("click",function(e){e.preventDefault();try{drawer(false)}catch(_){}ask({t:"Exit PipsMind?",m:"The app will close and take you back to your phone screen. Your journal stays saved.",ok:"Exit"},function(v){if(v)AndroidApp.exitApp()})})}}}catch(e){}
 /* silent auto-update: fetch the newest page in the background and reload when it changed */
 (function(){
