@@ -426,7 +426,7 @@ html.pmin #splash .sp{width:28px;height:28px;border-radius:50%;border:3px solid 
 html.pmin #auth,html.pmin #land{display:none!important}#splash .sm{display:none;color:#c9d3e3;font:600 14px system-ui,sans-serif}html.pmv #splash .sm{display:block}
 @keyframes spl{to{transform:rotate(360deg)}}
 #msg{display:none}
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:min(92vw,430px);background:#0b1f3a;color:#fff;border:1px solid #e0b84a;border-radius:12px;padding:11px 16px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:max-content;max-width:min(92vw,430px);background:#0b1f3a;color:#fff;border:1px solid #e0b84a;border-radius:12px;padding:11px 16px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#7a1a14;border-color:#ff9b93}
 body.viewer #nav a:not([href="#dashboard"]):not([href="#journal"]),body.viewer .acts,body.viewer .cm,body.viewer .df2,body.viewer #acc,body.viewer #who,body.viewer #so,body.viewer #dlapp,body.viewer .dfoot .btn{display:none!important}
 body.viewer .th img{cursor:zoom-in}
@@ -448,14 +448,41 @@ body.expired .view{display:none!important}
 .btn.gh[data-m],.btn.gh[data-rm="1"],.btn.gh[data-rm="-1"]{background:#16335c;color:#fff;border-color:var(--gold);font-weight:700}
 .btn.gh[data-m]:hover,.btn.gh[data-rm="1"]:hover,.btn.gh[data-rm="-1"]:hover{background:#1f4580;color:#fff;border-color:var(--gold);filter:none}
 .btn.gh.bkb:active,.btn.gh#bk:active,.btn.gh[data-cx]:active,.btn.gh[data-m]:active,.btn.gh[data-rm="1"]:active,.btn.gh[data-rm="-1"]:active{transform:translateY(1px)}
+
+.snav button i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none}
+.snav button i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snav .lo{font-weight:700;border-radius:999px;padding-left:16px;padding-right:18px;transition:background .15s,color .15s}
+.snav .lo:hover,.snav .lo:active{background:var(--loss);color:#fff}
+.dfoot #so{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:10px}
+.dfoot #so svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.tvid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b1f3a center/cover no-repeat;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.tvid .tpl{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(11,31,58,.12),rgba(11,31,58,.62))}
+.tvid .tpb{width:76px;height:76px;border-radius:50%;background:#e0b84a;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:transform .15s}
+.tvid .tpl:hover .tpb,.tvid .tpl:focus-visible .tpb{transform:scale(1.07)}
+.tvid .tpb svg{width:34px;height:34px;margin-left:5px;fill:#0b1f3a}
+.tvid .tcap{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font:700 14px system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:left;pointer-events:none}
+.tvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tbtn .btn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.gtut{margin-bottom:14px}.gtut .gtag{display:inline-block;font:800 10.5px system-ui,sans-serif;letter-spacing:1.2px;color:#0b1f3a;background:#e0b84a;border-radius:999px;padding:4px 10px;margin-bottom:6px}
+.gtut h2{margin:0 0 2px}.gtut .hint{margin:0 0 10px}
+/* ---- email link page ---- */
+#act{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px;background:linear-gradient(135deg,#0b1f3a,#1d3557)}
+#act .acb{margin:auto;width:100%;max-width:420px;background:var(--card);color:var(--ink);border-radius:16px;padding:24px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
+#act h2{margin:6px 0 6px}#act p{color:var(--mute);margin:0 0 14px;font-size:14px;line-height:1.45}
+#act .aic{width:54px;height:54px;border-radius:50%;margin:0 auto 6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid var(--line)}
+#act .aic.ok{background:var(--win);color:#fff;border-color:var(--win)}#act .aic.bad{background:var(--loss);color:#fff;border-color:var(--loss);font-weight:700}
+#act label{display:block;text-align:left;font-size:13px;margin:8px 0 4px}#act .btn{width:100%;margin-top:10px}
+#act #acerr{color:var(--loss);font-size:13px;font-weight:600;min-height:18px;margin-bottom:4px}
+#act .acsp{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:10px auto;animation:acs .9s linear infinite}@keyframes acs{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" id="sbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
 <div id="bd"></div>
 <aside id="dr" aria-label="Menu"><div class="dh2"><b>Menu</b><button id="mx" aria-label="Close menu">✕</button></div>
-<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="#" id="exapp" style="display:none">🚪&nbsp; Exit app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a><a href="#guide">📖&nbsp; Guide</a></nav>
-<div class="dfoot"><div class="mtools"><button type="button" class="btn gh sm" id="medit">✏️ Edit menu</button><span id="medt" style="display:none"><button type="button" class="btn sm" id="mdone">Done</button> <button type="button" class="btn gh sm" id="mrst">Reset</button></span></div><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so">Log out</button><p>By <b>Abdi Trades</b></p></div></aside>
+<nav id="nav"><a href="#dashboard">📊&nbsp; Dashboard</a><a href="#new">➕&nbsp; New trade</a><a href="#journal">📓&nbsp; Journal</a><a href="#metrics">📐&nbsp; Metrics</a><a href="#calculator">🧮&nbsp; Calculator</a><a href="#settings">⚙️&nbsp; Settings</a><a href="#accounts">👤&nbsp; Accounts</a><a href="#plan">🎯&nbsp; My plan</a><a href="#calendar">📅&nbsp; Calendar</a><a href="#" id="rfapp" style="display:none">🔄&nbsp; Refresh app</a><a href="downloads/PipsMind.apk" download="PipsMind.apk" id="dlapp">📲&nbsp; Download Android app</a><a href="#" data-terms>📄&nbsp; Terms &amp; Conditions</a><a href="#guide">📖&nbsp; Guide</a><a href="#tutorial">▶&nbsp; Watch the tutorial</a></nav>
+<div class="dfoot"><div class="mtools"><button type="button" class="btn gh sm" id="medit">✏️ Edit menu</button><span id="medt" style="display:none"><button type="button" class="btn sm" id="mdone">Done</button> <button type="button" class="btn gh sm" id="mrst">Reset</button></span></div><div class="throw"><span>Theme · tap the sun for Sand</span><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button></div><button class="btn" id="so"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Log out</span></button><p>By <b>Abdi Trades</b></p></div></aside>
 <div class="wrap">
 <div id="vbar" role="status" aria-live="polite"><span class="vbi">👁</span><div class="vbt"><b>View only</b><span id="vbx"></span></div></div>
 <div id="msg"></div>
@@ -540,7 +567,7 @@ body.expired .view{display:none!important}
  <div class="sethd"><h2>Settings</h2></div>
  <div class="p spro"><div class="sav" id="sav">?</div><div class="spi"><b id="spn">—</b><span id="spe"></span></div><div class="spb"><button class="btn gh sm" id="spun" type="button">✏️ Change username</button></div></div>
  <div class="sset">
-  <nav class="snav" id="snav"><button type="button" class="on" data-st="acct"><i>👤</i><span>Account</span></button><button type="button" data-st="sec"><i>🛡️</i><span>Security</span></button><button type="button" data-st="trd"><i>📈</i><span>Trading</span></button><button type="button" data-st="shr"><i>🔗</i><span>Sharing</span></button><button type="button" class="lo" id="snlo"><i>⏻</i><span>Logout</span></button></nav>
+  <nav class="snav" id="snav"><button type="button" class="on" data-st="acct"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></i><span>Account</span></button><button type="button" data-st="sec"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></i><span>Security</span></button><button type="button" data-st="trd"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Trading</span></button><button type="button" data-st="shr"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></i><span>Sharing</span></button><button type="button" class="lo" id="snlo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></i><span>Log out</span></button></nav>
   <div class="spanes">
   <div class="spane on" data-sp="acct">
    <div class="p"><h2>Basic information</h2>
@@ -581,8 +608,14 @@ body.expired .view{display:none!important}
   </div>
  </div>
  </section>
+<section id="v-tutorial" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
+ <div class="ghero"><h2>▶ Watch the tutorial</h2><p>A quick video that shows you how to use PipsMind.</p></div>
+ <div class="p gtut"><span class="gtag">VIDEO TUTORIAL</span><div class="tvid" style="background-image:url(https://i.ytimg.com/vi/fRQV4ABh_xc/hqdefault.jpg)"><button type="button" class="tpl" aria-label="Play the PipsMind tutorial"><span class="tpb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="tcap">PipsMind tutorial · tap to play</span></button></div><div class="tbtn"><a class="btn" href="https://youtu.be/fRQV4ABh_xc" target="_blank" rel="noopener noreferrer">▶ Open on YouTube</a><a class="btn gh" href="#guide">📖 Read the guide</a></div><p class="hint" style="margin:10px 0 0">If the video does not play here, tap “Open on YouTube”.</p></div>
+ <div class="p gfe"><h2>Features to explore</h2><p class="hint" style="margin:0 0 10px">Everything you can do in PipsMind. Open the guide for step-by-step help with each one.</p><div class="gfg"><div class="gft"><i>📊</i><b>Dashboard</b><span>Balance, win rate, weekly recap, plan card and charts.</span></div><div class="gft"><i>➕</i><b>Trade journal</b><span>Log every trade with prices, screenshots, emotions and a conclusion.</span></div><div class="gft"><i>🎯</i><b>Trading plan</b><span>Daily target, loss limit, trade limit, risk, minimum RR and rules.</span></div><div class="gft"><i>🔔</i><b>Session alerts</b><span>Alarm with your chosen sound and rules checklist, even when the app is closed.</span></div><div class="gft"><i>👤</i><b>Multiple accounts</b><span>Separate journals for each trading account.</span></div><div class="gft"><i>📅</i><b>Calendar and metrics</b><span>See every day at a glance and track your consistency.</span></div><div class="gft"><i>🧮</i><b>Calculator</b><span>Pips and profit or loss before you enter a trade.</span></div><div class="gft"><i>🔒</i><b>App lock</b><span>PIN or password every time the app is opened.</span></div><div class="gft"><i>🔗</i><b>Share link</b><span>View-only link that expires in 15 minutes to 2 hours.</span></div><div class="gft"><i>🔎</i><b>Search</b><span>Find pages, trades, accounts and settings fast.</span></div></div><div class="tbtn"><a class="btn gh" href="#guide">📖 Open the full guide</a></div></div>
+</section>
 <section id="v-guide" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
  <div class="ghero"><h2>Guide and features</h2><p>Everything PipsMind can do, and how to use it.</p></div>
+ <div class="p gtut"><span class="gtag">VIDEO TUTORIAL</span><h2>Watch the tutorial</h2><p class="hint">See PipsMind in action, step by step.</p><div class="tvid" style="background-image:url(https://i.ytimg.com/vi/fRQV4ABh_xc/hqdefault.jpg)"><button type="button" class="tpl" aria-label="Play the PipsMind tutorial"><span class="tpb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="tcap">PipsMind tutorial · tap to play</span></button></div><div class="tbtn"><a class="btn" href="https://youtu.be/fRQV4ABh_xc" target="_blank" rel="noopener noreferrer">▶ Open on YouTube</a></div></div>
  <div class="p gfe"><h2>What PipsMind gives you</h2><div class="gfg"><div class="gft"><i>📊</i><b>Dashboard</b><span>Balance, win rate, weekly recap, plan card and charts.</span></div><div class="gft"><i>➕</i><b>Trade journal</b><span>Log every trade with prices, screenshots, emotions and a conclusion.</span></div><div class="gft"><i>🎯</i><b>Trading plan</b><span>Daily target, loss limit, trade limit, risk, minimum RR and rules.</span></div><div class="gft"><i>🔔</i><b>Session alerts</b><span>Alarm with your chosen sound and rules checklist, even when the app is closed.</span></div><div class="gft"><i>👤</i><b>Multiple accounts</b><span>Separate journals for each trading account.</span></div><div class="gft"><i>📅</i><b>Calendar and metrics</b><span>See every day at a glance and track your consistency.</span></div><div class="gft"><i>🧮</i><b>Calculator</b><span>Pips and profit or loss before you enter a trade.</span></div><div class="gft"><i>🔒</i><b>App lock</b><span>PIN or password every time the app is opened.</span></div><div class="gft"><i>🔗</i><b>Share link</b><span>View-only link that expires in 15 minutes to 2 hours.</span></div><div class="gft"><i>🔎</i><b>Search</b><span>Find pages, trades, accounts and settings fast.</span></div></div></div>
  <div class="gjump" id="gjump"><a href="#guide" data-g="start">Getting started</a><a href="#guide" data-g="trade">Logging a trade</a><a href="#guide" data-g="dash">Dashboard</a><a href="#guide" data-g="plan">Plan</a><a href="#guide" data-g="alert">Alerts</a><a href="#guide" data-g="acc">Accounts</a><a href="#guide" data-g="sec">Security</a><a href="#guide" data-g="tools">Tools</a><a href="#guide" data-g="fix">Troubleshooting</a></div>
  <div class="p gsec" id="g-start"><h2><span>🚀</span> Getting started</h2><p class="hint">Five steps to a journal that works for you.</p><details class="gi"><summary>1. Create your account</summary><div class="gb">Sign up with your email and a password, or continue with Google. Choose a username (3 to 20 letters, numbers or _). Your journal is saved to your account, so you can open it on any phone or computer.</div></details><details class="gi"><summary>2. Set your starting balance and rules</summary><div class="gb">Open <b>Settings → Trading</b>. Type your starting balance and write your trading rules, one per line. Each rule becomes a tick box on every new trade.</div></details><details class="gi"><summary>3. Write your trading plan</summary><div class="gb">Open <b>My plan</b> and fill in your daily target, maximum daily loss, maximum trades, risk per trade, minimum RR, the pairs and sessions you trade, and a reminder to yourself. Press <b>Save plan</b>.</div></details><details class="gi"><summary>4. Log your first trade</summary><div class="gb">Open <b>New trade</b>, fill in the details and press <b>Save trade</b>. See “Logging a trade” below.</div></details><details class="gi"><summary>5. Review</summary><div class="gb">Check the <b>Dashboard</b>, <b>Journal</b>, <b>Calendar</b> and <b>Metrics</b> to learn what works and what does not.</div></details></div>
@@ -656,7 +689,7 @@ body.expired .view{display:none!important}
  <span class="kick">Trade Smart. Think Precisely.</span>
  <h1>The trading journal that builds <em>discipline</em>, not just records.</h1>
  <p>PipsMind helps you log every trade with before and after screenshots, check yourself against your own rules, and see exactly what is working, so you can stop repeating the same mistakes.</p>
- <div class="cta"><button class="b gd lg2" data-lgo="up">Sign up</button><button class="b ol lg2" data-lgo="in">Log in</button><a class="b ol lg2" href="#lf" data-scroll="lf">Explore features</a></div>
+ <div class="cta"><button class="b gd lg2" data-lgo="up">Sign up</button><button class="b ol lg2" data-lgo="in">Log in</button><a class="b ol lg2" href="#lf" data-scroll="lf">Explore features</a><a class="b ol lg2" href="https://youtu.be/fRQV4ABh_xc" target="_blank" rel="noopener noreferrer">▶ Watch tutorial</a></div>
  <div class="note">Works on your phone, tablet and laptop. Your journal syncs to your account.</div></div>
  <div class="mock" aria-hidden="true"><div class="mh"><b style="font:700 13px Georgia,serif;color:#14213d">Performance</b><span>Sample data</span></div>
   <div class="st"><div><small>Win rate</small><b class="up">68%</b></div><div><small>Rules followed</small><b>85%</b></div><div><small>Net P/L</small><b class="up">+$1,240</b></div></div>
@@ -738,6 +771,7 @@ body.expired .view{display:none!important}
 <button class="btn" id="gcont" type="button">Continue</button>
 <button class="btn gh" id="gback" type="button">← Back</button>
 </div></div>
+<div id="act" role="dialog" aria-modal="true"><div class="acb" id="actc"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="lock"><div class="lkw"><div class="lkb"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e0b84a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="#e0b84a"/></svg></div>
 <div class="lkn">PipsMind</div><div class="lkt">TRADE SMART. THINK PRECISELY.</div>
@@ -836,7 +870,7 @@ lkUI();if(LK&&!VIEWER_)lockShow();else document.documentElement.classList.remove
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, verifyBeforeUpdateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, verifyBeforeUpdateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential, verifyPasswordResetCode, confirmPasswordReset, applyActionCode } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
 var GPEND=false;
@@ -856,18 +890,7 @@ function toast(t,bad){var e=$("toast");if(!e)return;clearTimeout(TT);if(!t){if(/
 /* show the message next to the control the person just used */
 var LASTT=null,LASTTS=0;
 ["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function(x){var t=x.target&&x.target.closest&&x.target.closest("button,a,.btn,[data-v],input,select,label,summary");if(t&&!t.closest("#dlg")&&!t.closest("#toast")){LASTT=t;LASTTS=Date.now()}},true)});
-function toastPlace(e){
-  try{
-    e.style.top="";e.style.left="";e.style.bottom="";
-    if(!LASTT||Date.now()-LASTTS>9000||!document.body.contains(LASTT)||document.getElementById("dlg").classList.contains("on"))return;
-    var r=LASTT.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
-    if(r.width===0||r.bottom<0||r.top>vh)return;
-    var w=e.offsetWidth,h=e.offsetHeight,cx=Math.min(Math.max(r.left+r.width/2,w/2+8),vw-w/2-8),y=r.bottom+10;
-    if(y+h>vh-8)y=r.top-h-10;
-    if(y<8)return;
-    e.style.left=cx+"px";e.style.top=y+"px";e.style.bottom="auto";
-  }catch(x){}
-}
+function toastPlace(e){e.style.top="";e.style.left="";e.style.bottom=""}
 function msg(t){
   if(!t||t==="Saved to your account."){if(!t)toast("");return}
   toast(t,/^Error|Could not|Wrong|fail|Too many|not accepted|Stopped|cannot|must be|did not match|Please |Choose a date|Add your|not available|Nothing was|Allow /i.test(t))}
@@ -1045,7 +1068,7 @@ $("lkoff").onclick=function(){
   $("sppw").onclick=function(){
     var m=auth.currentUser&&auth.currentUser.email;if(!m)return;var st=$("spwst");
     ask({t:"Change password?",m:"We will email a secure link to "+m+". Open it to choose a new password.",ok:"Send link"},function(v){if(!v)return;
-      sendPasswordResetEmail(auth,m).then(function(){st.style.color="var(--win)";st.textContent="✓ Link sent to "+m+". It is valid for a short time."}).catch(function(e){st.style.color="var(--loss)";st.textContent="Could not send the link. Try again shortly."})});
+      sendReset(m).then(function(){st.style.color="var(--win)";st.textContent="✓ Link sent to "+m+". It is valid for a short time."}).catch(function(e){st.style.color="var(--loss)";st.textContent="Could not send the link. Try again shortly."})});
   };
 })();
 function fillSetHead(){try{var n=UN||"",e=(auth.currentUser&&auth.currentUser.email)||EM||"";$("spn").textContent=n?"@"+n:e;$("spe").textContent=e;$("spun2").textContent=n?"@"+n:"Not set";$("sav").textContent=(n||e||"?").charAt(0)}catch(x){}}
@@ -1074,6 +1097,7 @@ var SPAGES=[
  {i:"📋",t:"Rules checklist",d:"Settings · edit your trading rules",h:"settings",k:"rules checklist edit"},
  {i:"🎨",t:"Switch theme (Default / Sand)",d:"Change the colours",f:function(){var b=document.querySelector("[data-theme-toggle]");if(b)b.click()},k:"theme colour color sand dark light default sun"},
  {i:"📖",t:"Guide and features",d:"How to use PipsMind",h:"guide",k:"guide help how to features tutorial learn faq troubleshooting"},
+ {i:"▶",t:"Watch the tutorial",d:"Video: how to use PipsMind",h:"tutorial",k:"tutorial video youtube watch learn how to demo training lesson"},
  {i:"💬",t:"WhatsApp channel",d:"Join our channel for updates",f:function(){window.open("https://whatsapp.com/channel/0029VbEZhH25a23zS1A6hQ3r","_blank","noopener")},k:"whatsapp channel updates news join community"},
  {i:"🎧",t:"Contact support",d:"info@pipsmind.com",f:function(){location.href="mailto:info@pipsmind.com"},k:"support help contact email"},
  {i:"🚪",t:"Sign out",d:"Log out of PipsMind",f:function(){var b=$("so");if(b)b.click()},k:"sign out log out logout exit"}
@@ -2020,12 +2044,13 @@ $("lbzo").onclick=function(e){e.stopPropagation();lbZoom(LZ.z/1.5,innerWidth/2,i
 $("lbzf").onclick=function(e){e.stopPropagation();lbReset()};
 $("lbx").onclick=function(e){e.stopPropagation();lbClose()};
 $("lb").onclick=function(e){if(e.target===this)lbClose()};
-var VIEWS=["dashboard","new","journal","calendar","metrics","calculator","settings","accounts","plan","guide"],CM=new Date(),CDAY=null,JD=null,CVR="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
+var VIEWS=["tutorial","dashboard","new","journal","calendar","metrics","calculator","settings","accounts","plan","guide"],CM=new Date(),CDAY=null,JD=null,CVR="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
 function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
 window.addEventListener("hashchange",route);
 // Used by the Android app's Back button. Returns true when it handled the press.
 window.appBack=function(){
+  var ap=$("act");if(ap&&ap.style.display==="flex"){var ab=$("acin2")||$("acin");if(ab)ab.click();else ap.style.display="none";return true}
   if($("srch").classList.contains("on")){sclose();return true}
   var gs=$("gsu");if(gs&&gs.style.display==="flex"){$("gback").click();return true}
   var lb=$("lb");if(lb&&getComputedStyle(lb).display!=="none"){lbClose();return true}
@@ -2038,6 +2063,13 @@ window.appBack=function(){
   if(v&&v!=="dashboard"){location.hash="#dashboard";return true}
   return false;
 };
+/* ---- tutorial video: loads only when tapped ---- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".tvid .tpl");if(!b)return;
+  var box=b.parentNode;box.dataset.first=box.innerHTML;
+  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/fRQV4ABh_xc?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="PipsMind tutorial" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+});
+window.addEventListener("hashchange",function(){[].forEach.call(document.querySelectorAll(".tvid"),function(b){if(b.querySelector("iframe")&&b.dataset.first){b.innerHTML=b.dataset.first;delete b.dataset.first}})});
 function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
   var y=CM.getFullYear(),m=CM.getMonth(),pre=y+"-"+p2(m+1),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
@@ -2218,7 +2250,7 @@ document.addEventListener("click",function(e){
 try{if(window.AndroidApp){var gu=document.getElementById("ggu");if(gu){gu.style.display="none";if(gu.nextElementSibling)gu.nextElementSibling.style.display="none"}}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
 try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{msg("Refreshing\u2026")}catch(_){}try{drawer(false)}catch(_){}AndroidApp.refresh()})}}}catch(e){}
-try{if(window.AndroidApp&&typeof AndroidApp.exitApp==="function"){var ex=document.getElementById("exapp");if(ex){ex.style.display="";ex.addEventListener("click",function(e){e.preventDefault();try{drawer(false)}catch(_){}ask({t:"Exit PipsMind?",m:"The app will close and take you back to your phone screen. Your journal stays saved.",ok:"Exit"},function(v){if(v)AndroidApp.exitApp()})})}}}catch(e){}
+
 /* silent auto-update: fetch the newest page in the background and reload when it changed */
 (function(){
   if(/[?&]view=/.test(location.search))return;
@@ -2252,6 +2284,58 @@ document.addEventListener("click",function(e){
   if(sc){e.preventDefault();var t=$(sc.dataset.scroll);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
   if(e.target.closest("#gohome")){e.preventDefault();landOn=true;showLand(true);history.replaceState(null,"",location.pathname+location.search)}
 });
+/* ---- pages opened from email links (reset password, confirm email) ---- */
+function actionPage(){
+  var q=new URLSearchParams(location.search),mode=q.get("mode"),code=q.get("oobCode");
+  if(!mode||!code)return;
+  var box=$("act"),c=$("actc");box.style.display="flex";
+  function show(h){c.innerHTML=h}
+  function close(){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}box.style.display="none"}
+  function toSignIn(){
+    var go=function(){close();var l=$("land");if(l)l.style.display="none";try{authView("signin")}catch(e){}};
+    if(auth&&auth.currentUser)signOut(auth).then(go,go);else go();
+  }
+  function bad(t){
+    show('<div class="aic bad">!</div><h2>This link can’t be used</h2><p>'+(t||"It may have expired or already been used. Email links work once and expire after a short time.")+'</p><button class="btn" id="acnew" type="button">Send me a new link</button><button class="btn gh" id="acin2" type="button">Back to sign in</button>');
+    $("acnew").onclick=function(){close();var l=$("land");if(l)l.style.display="none";setTimeout(function(){try{authView("reset")}catch(e){}},60)};
+    $("acin2").onclick=toSignIn;
+  }
+  function ok(title,text,btn){
+    show('<div class="aic ok">✓</div><h2>'+title+'</h2><p>'+text+'</p><button class="btn" id="acin" type="button">'+btn+'</button>');
+    $("acin").onclick=toSignIn;
+  }
+  show('<div class="acsp"></div><h2>Checking your link…</h2>');
+  if(mode==="resetPassword"){
+    verifyPasswordResetCode(auth,code).then(function(email){
+      show('<div class="aic">🔐</div><h2>Choose a new password</h2><p>for <b>'+esc(email)+'</b></p><div id="acerr" role="alert"></div>'+
+        '<label for="ap1">New password (6+ characters, include a special one like @ or !)</label><div class="pwr"><input id="ap1" type="password" autocomplete="new-password">'+'<button type="button" class="eye" data-eye="ap1" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button>'+'</div>'+
+        '<label for="ap2">Confirm new password</label><div class="pwr"><input id="ap2" type="password" autocomplete="new-password">'+'<button type="button" class="eye" data-eye="ap2" aria-label="Show password" aria-pressed="false"><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button>'+'</div>'+
+        '<button class="btn" id="acgo" type="button">Save new password</button>');
+      function go(){
+        var p=$("ap1").value,e=$("acerr");e.textContent="";
+        if(p.length<6){e.textContent="Your password needs at least 6 characters.";$("ap1").focus();return}
+        if(!/[^A-Za-z0-9\s]/.test(p)){e.textContent="Add a special character, like @ ! # $ % or &.";$("ap1").focus();return}
+        if(p!==$("ap2").value){e.textContent="The two passwords do not match.";$("ap2").focus();return}
+        var b=$("acgo");b.disabled=true;b.textContent="Saving…";
+        confirmPasswordReset(auth,code,p).then(function(){ok("Password updated","Your password was changed. You can now sign in with your new password.","Go to sign in")}).catch(function(x){
+          var k=x&&x.code?x.code:"";
+          if(k==="auth/expired-action-code"||k==="auth/invalid-action-code"){bad();return}
+          b.disabled=false;b.textContent="Save new password";
+          e.textContent=k==="auth/weak-password"?"That password is too weak. Try a longer one.":"Could not save the password"+(k?" ("+k.replace("auth/","")+")":"")+". Please try again.";
+        });
+      }
+      $("acgo").onclick=go;["ap1","ap2"].forEach(function(i){$(i).addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();go()}})});
+      $("ap1").focus();
+    }).catch(function(){bad()});
+  }else if(mode==="verifyAndChangeEmail"||mode==="verifyEmail"||mode==="recoverEmail"){
+    applyActionCode(auth,code).then(function(){
+      ok(mode==="recoverEmail"?"Email restored":"Email confirmed",mode==="verifyAndChangeEmail"?"Your email address was updated. Sign in again using your new email.":mode==="recoverEmail"?"Your old email address is back on your account.":"Your email address is confirmed.","Go to sign in");
+    }).catch(function(){bad()});
+  }else{
+    bad("This kind of link isn’t supported. Please open the newest email from PipsMind.");
+  }
+}
+function sendReset(m){return sendPasswordResetEmail(auth,m,{url:location.origin+location.pathname}).catch(function(e){if(e&&/continue-uri/.test(e.code||""))return sendPasswordResetEmail(auth,m);throw e})}
 function aerr(e){$("aerr").textContent=(e&&e.code?e.code.replace("auth/","").replace(/-/g," "):"Something went wrong")+(e&&e.code==="auth/unauthorized-domain"?" — this page runs on \""+location.hostname+"\". Add exactly that to Firebase → Authentication → Settings → Authorized domains (project: "+(firebaseConfig.projectId||"?")+")":"")}
 if(!cfgOk){$("aerr").textContent="Setup needed: paste your Firebase details, including databaseURL, into firebase-config.js."}
 else{
@@ -2268,6 +2352,7 @@ else{
       if(rcT++<60)setTimeout(rcW,250)}})()}
   auth=getAuth(app);db=getDatabase(app);try{setPersistence(auth,browserLocalPersistence).catch(function(){})}catch(e){}
   onValue(ref(db,".info/serverTimeOffset"),function(sn){SO=sn.val()||0;SOK=true;if(uid){renderShare();cleanShares()}});
+  actionPage();
   $("si").onclick=function(){
     if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok2="";try{rcTok2=grecaptcha.enterprise.getResponse(rcId2)}catch(e){}if(!rcTok2){$("aerr").textContent="Please tick “I’m not a robot” first.";return}}
     signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).catch(function(e){aerr(e);rcReset()})};
@@ -2344,7 +2429,7 @@ else{
     var m=$("fe").value.trim();$("aerr").textContent="";
     if(!m||m.indexOf("@")<1||m.indexOf(".")<0){$("aerr").textContent="Enter a valid email address.";return}
     fpBtn("Sending…",true);
-    sendPasswordResetEmail(auth,m).then(function(){
+    sendReset(m).then(function(){
       try{localStorage.setItem("pm_reset",JSON.stringify({e:String(m).toLowerCase(),t:Date.now()}))}catch(x){}
       var ok=$("fpok");ok.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l3 3 5.4-6"/></svg><span>Check your email for a password reset link.</span>';ok.style.display="flex";
       var n=30;clearInterval(fpT);fpBtn("Resend in "+n+"s",true);
