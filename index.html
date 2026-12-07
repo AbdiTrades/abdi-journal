@@ -327,6 +327,9 @@ input,select,textarea{font-size:16px}.btn,.seg button{min-height:40px}
 #cards .c.k{grid-column:span 2}
 .jdb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--card);font-size:13px}
 .cd.sel{outline:2px solid var(--gold);outline-offset:-2px}
+.cd.nt{background:var(--open);color:var(--ink);border-style:dashed}.cd .ntl{font-style:normal;font-size:10px;font-weight:700;color:var(--gold);line-height:1.2}.cd .ntl em{font-style:normal}
+.ntb{border:1px dashed var(--gold);border-radius:12px;padding:12px;margin:0 0 14px;background:var(--card)}.ntb .nth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ntb .ntn{margin:6px 0 8px;white-space:pre-wrap;word-break:break-word}.ntb textarea{min-height:60px}
+@media(max-width:480px){.cd .ntl em{display:none}}
 #caljr{margin-top:0}
 /* landing page */
 #land{position:fixed;inset:0;z-index:30;overflow-y:auto;display:none;background:var(--bg);color:var(--ink);-webkit-overflow-scrolling:touch}
@@ -494,7 +497,7 @@ body.expired .view{display:none!important}
 <div class="dbk" data-b="donut"><div class="p"><h2>Wins vs losses</h2><div id="donut"></div><div class="legend"><span><i style="background:var(--win)"></i>Win trades</span><span><i style="background:var(--loss)"></i>Loss trades</span></div></div></div>
 <div class="dbk" data-b="eq"><div class="p"><h2>Account balance by day</h2><div id="eq"></div></div></div>
 </div>
-</section><section id="v-new" class="view"><div class="p" style="margin-bottom:14px">
+</section><section id="v-new" class="view"><div id="ntnew"></div><div class="p" style="margin-bottom:14px">
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><button class="btn gh sm" id="bk">← Back</button><h2 id="ft" style="margin:0">New trade</h2></div>
  <div class="g">
   <div><label>Date</label><input type="date" id="date"><div class="tno" id="tno"></div></div>
@@ -930,12 +933,13 @@ function renderAcc(){
   renderAccList();
 }
 var PLAN=null,unPl=null;
-var unAl2=null;
-function unsub(){[unT,unS,unC,unR,unPl,unAl2].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=null}
+var unAl2=null,unNT=null;
+function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=unNT=null}
 function pmReady(){document.documentElement.classList.remove("pmin")}
 function sub(){
   unsub();TLOAD=false;
   unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();pmReady()},err);
+  unNT=onValue(ref(db,base()+"/notrade"),function(sn){S.nt=sn.val()||{};render()},err);
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
@@ -944,7 +948,7 @@ function sub(){
 }
 function switchAcc(id,quiet){
   ACC=id;try{localStorage.setItem("xj_acc_"+uid,id)}catch(e){}
-  edit=null;JD=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;
+  edit=null;JD=null;kT=false;balT=false;sT=false;S.trades=[];S.cons=null;S.start=100;S.nt={};
   applyRules(null);reset();renderAcc();$("aname").value=accName(ACC);sub();render();renderShare();
   if(!quiet)msg("Switched to "+accName(id)+".");
 }
@@ -1788,10 +1792,11 @@ function render(){
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(dn?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(dn?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(dn?Math.round(w/dn*100):0)+'%</text></svg>';
   lastC=c;drawEq(c);
   var vis=S.trades.filter(function(t){return (JF==="all"||t.res===JF)&&(!JD||t.date===JD)});
-  var ds=Object.keys(vis.reduce(function(o,t){o[t.date]=1;return o},{})).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["BE","Break even"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
+  var dsO=vis.reduce(function(o,t){o[t.date]=1;return o},{});if(JF==="all")Object.keys(NT()).forEach(function(k){if((!JD||k===JD)&&!S.trades.some(function(t){return t.date===k}))dsO[k]=1});var ds=Object.keys(dsO).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["BE","Break even"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
   ds.forEach(function(d){
     var di=c.map[d],ts=dayList(d).filter(function(t){return JF==="all"||t.res===JF}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    if(!dayList(d).length&&NT()[d]){h+='<div class="day" id="d-'+d+'"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">No trade</span></div>'+ntCard(d,NT()[d])+'<div class="df2"><button class="btn gh sm" data-add="'+d+'">＋ Add a trade for this day</button></div></div>';return}
     h+='<div class="day" id="d-'+d+'"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">'+ts.length+' trade'+(ts.length===1?"":"s")+'</span>'+(di?'<span class="dm">Initial <b>'+money(di.init)+'</b></span><span class="dm">Day <b class="'+(di.pl>0?"gp":di.pl<0?"gl":"")+'">'+sg(di.pl)+'</b></span><span class="dm">Closing <b>'+money(di.close)+'</b></span>':'<span class="dm">Open trades only</span>')+'</div>';
     var all=dayList(d);ts.forEach(function(t){h+=tradeCard(t,all.indexOf(t)+1)});
     h+='<div class="df2"><button class="btn gh sm" data-add="'+d+'">＋ Add another trade for this day</button></div></div>';
@@ -2047,7 +2052,7 @@ $("lbx").onclick=function(e){e.stopPropagation();lbClose()};
 $("lb").onclick=function(e){if(e.target===this)lbClose()};
 var VIEWS=["tutorial","dashboard","new","journal","calendar","metrics","calculator","settings","accounts","plan","guide"],CM=new Date(),CDAY=null,JD=null,CVR="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
+function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(!cm||cm[1]!==NTE)NTE=null;if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
 window.addEventListener("hashchange",route);
 // Used by the Android app's Back button. Returns true when it handled the press.
 window.appBack=function(){
@@ -2075,18 +2080,70 @@ function p2(n){return String(n).padStart(2,"0")}
 function renderCal(c){
   var y=CM.getFullYear(),m=CM.getMonth(),pre=y+"-"+p2(m+1),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
   var md=c.days.filter(function(d){return d.date.indexOf(pre)===0}),mp=md.reduce(function(s,d){return s+d.pl},0),wd=md.filter(function(d){return d.pl>0}).length;
-  var h='<div class="calh"><button class="btn gh sm" data-m="-1">‹ Prev</button><b>'+esc(CM.toLocaleString(undefined,{month:"long",year:"numeric"}))+'</b><button class="btn gh sm" data-m="1">Next ›</button></div><p style="text-align:center;margin:0 0 8px">Month profit / loss <b class="'+cl(mp)+'">'+sg(mp)+'</b> · Trading days '+md.length+' · Winning days '+wd+'</p><div class="cal">'+DN.map(function(d){return '<div class="dw">'+d+'</div>'}).join("");
+  var ntc=Object.keys(NT()).filter(function(k){return k.indexOf(pre)===0&&!S.trades.some(function(t){return t.date===k})}).length;
+  var h='<div class="calh"><button class="btn gh sm" data-m="-1">‹ Prev</button><b>'+esc(CM.toLocaleString(undefined,{month:"long",year:"numeric"}))+'</b><button class="btn gh sm" data-m="1">Next ›</button></div><p style="text-align:center;margin:0 0 8px">Month profit / loss <b class="'+cl(mp)+'">'+sg(mp)+'</b> · Trading days '+md.length+' · Winning days '+wd+(ntc?' · No-trade days '+ntc:'')+'</p><div class="cal">'+DN.map(function(d){return '<div class="dw">'+d+'</div>'}).join("");
   for(var i=0;i<first;i++)h+="<div></div>";
   for(var d=1;d<=dim;d++){
     var k=pre+"-"+p2(d),di=c.map[k],n=S.trades.filter(function(t){return t.date===k}).length;
-    h+='<div class="cd '+(di?(di.pl>0?"w":di.pl<0?"l":""):"")+(k===CDAY?" sel":"")+'" data-d="'+k+'"><span>'+d+'</span>'+(di?'<b>'+sg(di.pl)+'</b>':'')+(n?'<small>'+n+' trade'+(n>1?'s':'')+'</small>':'')+'</div>';
+    h+='<div class="cd '+(di?(di.pl>0?"w":di.pl<0?"l":""):"")+(k===CDAY?" sel":"")+((!n&&NT()[k])?" nt":"")+'" data-d="'+k+'"><span>'+d+'</span>'+(di?'<b>'+sg(di.pl)+'</b>':'')+(n?'<small>'+n+' trade'+(n>1?'s':'')+'</small>':'')+((!n&&NT()[k])?'<i class="ntl">⏸<em> No trade</em></i>':'')+'</div>';
   }
   $("cal").innerHTML=h+"</div>";
   var keep={};[].forEach.call(document.querySelectorAll("#caljr .cmf input"),function(i){if(i.value)keep[i.dataset.ci]=i.value});
   $("calcard").style.display=CDAY?"none":"";
-  $("caljr").innerHTML=dayPanel(c);
+  var afn=document.activeElement;if(!(afn&&afn.hasAttribute&&afn.hasAttribute("data-nt")&&$("caljr").contains(afn)))$("caljr").innerHTML=dayPanel(c);
   [].forEach.call(document.querySelectorAll("#caljr .cmf input"),function(i){if(keep[i.dataset.ci])i.value=keep[i.dataset.ci]});
+  renderNtNew();
 }
+/* ---- No-trade days: log a day with no setup / no trade; shows on the calendar ---- */
+var NTD={},NTE=null,NT_R=["No setup","Didn’t trade","Rest day","Other"];
+function NT(){return S.nt||{}}
+function ntCard(d,nt){
+  return '<div class="ntb"><div class="nth"><b>🚫 No trade day</b><span class="dm">'+esc(nt.reason||"No setup")+'</span></div>'+(nt.note?'<p class="ntn">'+esc(nt.note)+'</p>':'')+(VIEWER?'':'<div class="df2" style="margin-top:8px"><button class="btn gh sm" data-ntedit="'+d+'">Edit</button> <button class="btn gh sm" data-ntdel="'+d+'">Remove</button></div>')+'</div>';
+}
+function ntForm(key,d,editing){
+  var dr=NTD[key]||{},ex=NT()[d]||{},rs=dr.reason||ex.reason||NT_R[0],nv=dr.note!=null?dr.note:(ex.note||"");
+  var ops=NT_R.map(function(r){return '<option'+(r===rs?' selected':'')+'>'+esc(r)+'</option>'}).join("");
+  return '<div class="ntb"><b>'+(editing?'Edit no-trade day':'Didn’t trade or had no setup?')+'</b><p class="hint" style="margin:4px 0 8px">Log it here and it will show on your calendar.</p><div class="g">'+(key==="new"?'<div><label>Date</label><input type="date" data-nt="date" data-k="new" max="'+today()+'" value="'+esc(d)+'"></div>':'')+'<div><label>Reason</label><select data-nt="reason" data-k="'+key+'">'+ops+'</select></div></div><div><label>Note (optional)</label><textarea data-nt="note" data-k="'+key+'" maxlength="300" placeholder="e.g. Price was choppy and I did not see a clean setup.">'+esc(nv)+'</textarea></div><div class="df2" style="margin-top:8px"><button class="btn" data-ntsave="'+key+'" data-dd="'+d+'">Save no-trade day</button>'+(editing?' <button class="btn gh sm" data-ntcancel="1">Cancel</button>':'')+'</div></div>';
+}
+function renderNtNew(){
+  var b=$("ntnew");if(!b)return;
+  if(VIEWER||!uid||edit){b.innerHTML="";return}
+  var af=document.activeElement;if(af&&b.contains(af)&&b.innerHTML)return;
+  var dr=NTD["new"]||{};b.innerHTML=ntForm("new",dr.date||today(),false);
+}
+function ntVal(key,f){var el=document.querySelector('[data-nt="'+f+'"][data-k="'+key+'"]');return el?el.value:null}
+function ntSave(key,d){
+  if(!uid||VIEWER)return;
+  var date=key==="new"?(ntVal("new","date")||today()):d,ex=NT()[date]||{};
+  var reason=ntVal(key,"reason")||ex.reason||NT_R[0],note=String(ntVal(key,"note")!=null?ntVal(key,"note"):(ex.note||"")).trim().slice(0,300);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg("Pick a valid date.");return}
+  if(date>today()){msg("You can only log today or an earlier day.");return}
+  if(S.trades.some(function(t){return t.date===date})){msg("That day already has a trade logged, so it is not a no-trade day.");return}
+  set(ref(db,base()+"/notrade/"+date),{reason:reason,note:note,ts:Date.now()}).then(function(){
+    delete NTD[key];NTE=null;S.nt=S.nt||{};S.nt[date]={reason:reason,note:note};
+    msg("✓ Saved as a no-trade day. It now shows on your calendar.");render();
+  }).catch(err);
+}
+function ntDel(d){
+  if(!uid||VIEWER)return;
+  ask({t:"Remove this no-trade day?",m:"The day will go back to an empty day on your calendar.",ok:"Remove",danger:true},function(v){
+    if(!v)return;
+    remove(ref(db,base()+"/notrade/"+d)).then(function(){if(S.nt)delete S.nt[d];NTE=null;msg("✓ No-trade day removed.");render()}).catch(err);
+  });
+}
+function ntEdit(d){
+  NTE=d;delete NTD[d];
+  if(CDAY===d&&CV==="calendar")render();else go("calendar/"+d);
+}
+function ntIn(e){var el=e.target;if(!el||!el.dataset||!el.dataset.nt)return;var k=el.dataset.k;NTD[k]=NTD[k]||{};NTD[k][el.dataset.nt]=el.value}
+document.addEventListener("input",ntIn);document.addEventListener("change",ntIn);
+document.addEventListener("click",function(e){
+  if(!e.target.closest||VIEWER)return;
+  var sv=e.target.closest("[data-ntsave]");if(sv){ntSave(sv.dataset.ntsave,sv.dataset.dd);return}
+  var dl=e.target.closest("[data-ntdel]");if(dl){ntDel(dl.dataset.ntdel);return}
+  var ed=e.target.closest("[data-ntedit]");if(ed){ntEdit(ed.dataset.ntedit);return}
+  var cn=e.target.closest("[data-ntcancel]");if(cn){NTE=null;render();return}
+});
 function jdBar(){
   if(!JD)return"";
   var wk=new Date(JD+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
@@ -2096,7 +2153,7 @@ function dayPanel(c){
   if(!CDAY)return"";
   var d=CDAY,ts=dayList(d),di=c.map[d],wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
   var h='<div class="df2" style="margin:0 0 10px"><button class="btn" data-cx="1">\u2039 Back to calendar</button></div><div class="day"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">'+ts.length+' trade'+(ts.length===1?"":"s")+'</span>'+(di?'<span class="dm">Initial <b>'+money(di.init)+'</b></span><span class="dm">Day <b class="'+(di.pl>0?"gp":di.pl<0?"gl":"")+'">'+sg(di.pl)+'</b></span><span class="dm">Closing <b>'+money(di.close)+'</b></span>':'')+'</div>';
-  if(!ts.length)h+='<div class="empty">No trades on this day.</div>';
+  if(!ts.length){var ntr=NT()[d];if(ntr&&NTE!==d)h+=ntCard(d,ntr);else h+='<div class="empty">No trades on this day.</div>'+ntForm(d,d,NTE===d)}
   ts.forEach(function(t,i){h+=tradeCard(t,i+1)});
   return h+'<div class="df2"><button class="btn gh sm" data-add="'+d+'">\uFF0B Add trade for this day</button> '+(ts.length?'<button class="btn gh sm" data-oj="'+d+'">Open in Journal \u203A</button> ':'')+'<button class="btn gh sm" data-cx="1">\u2039 Back to calendar</button></div></div>';
 }
