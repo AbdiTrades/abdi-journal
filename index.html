@@ -125,7 +125,7 @@ body.viewer .dbk[data-b=plan],body.viewer #plancard,body.viewer #supm,body.viewe
 .prl2{margin-top:10px}.prl2 small{display:block;color:var(--mute);font-size:11px;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}.prc{display:flex;flex-wrap:wrap;gap:6px}.prc span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:12px}.prc span:before{content:"✔ ";color:var(--win);font-weight:700}
 @media(max-width:420px){.pfg{grid-template-columns:1fr}}
 .alr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px;background:var(--bg)}.alr input[type=text]{flex:1 1 140px;margin:0;min-width:0}.alr input[type=time]{flex:0 0 118px;margin:0}.alr select{flex:1 1 120px;margin:0;min-width:0}
-.alr label.tg2{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);white-space:nowrap}.alr label.tg2 input{width:auto;margin:0}.alr .btn{padding:6px 10px}
+.alr label.tg2{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);white-space:nowrap}.alr label.tg2 input{width:auto;margin:0}.alr .btn{padding:6px 10px}.alr .alcs{flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.alr .alcs b{color:var(--ink);word-break:break-all}
 .dfoot .mtools .btn{background:var(--navy);color:#fff;width:auto;margin:0;padding:8px 12px;font-size:12px;border:0}.dfoot .mtools .btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}#medt{display:flex;gap:6px}#nav.medit a[data-mi]{font-size:13.5px;padding-right:6px!important}#nav.medit .mh button,#nav.medit .mh span{width:26px}
 .mtools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}.mtools button{font-size:12px;padding:6px 10px}
 #nav.medit a[data-mi]{display:flex;align-items:center;gap:6px;outline:1px dashed var(--gold);outline-offset:-2px;margin-bottom:3px;user-select:none;-webkit-user-select:none}#nav.medit a[data-mi].dragging{opacity:.5;background:var(--bg)}
@@ -560,7 +560,7 @@ body.expired .view{display:none!important}
   <div id="pedw" style="display:none"><label for="pta" style="font-size:12px;font-weight:700;color:var(--mute)">One rule per line (up to 12)</label><textarea id="pta" rows="7" maxlength="1000"></textarea>
    <div style="margin-top:8px"><button class="btn" id="prsv" type="button">Save rules</button> <button class="btn gh" id="prdf" type="button">Use default rules</button> <button class="btn gh" id="prcn" type="button">Cancel</button></div><div class="nc" id="prst" style="margin-top:6px;min-height:16px"></div></div></div>
  <div class="p plx"><div class="plh"><h2>Session alerts</h2></div>
-  <p class="hint">Set the times you trade. At each time PipsMind rings your chosen sound and shows your rules checklist. Tap ▶ to hear a sound. In the Android app the alarm also rings when the app is closed: allow notifications when asked, and keep the phone’s volume up.</p>
+  <p class="hint">Set the times you trade. At each time PipsMind rings your chosen sound and shows your rules checklist. Tap ▶ to hear a sound, or choose “🎵 My song” to use a song from your phone, then press Save alerts. In the Android app the alarm also rings when the app is closed: allow notifications when asked, and keep the phone’s volume up.</p>
   <div id="alist2"></div>
   <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="alwk" style="width:auto;margin:0"> Weekdays only (Mon–Fri)</label>
   <button class="btn gh" id="aladd" type="button">＋ Add alert</button> <button class="btn" id="alsave" type="button">Save alerts</button> <button class="btn gh" id="altest" type="button" style="display:none">🔔 Test alarm</button>
@@ -1221,29 +1221,31 @@ $("prsv").onclick=function(){
 };
 /* ---- session alerts ---- */
 var ALR={wk:true,items:[]},unAl=null,ALK={};
-var SND=[["bell","🔔 Bell"],["chime","🎶 Chime"],["beep","📟 Digital beep"],["clock","⏰ Alarm clock"],["soft","🌙 Soft pulse"],["siren","🚨 Siren"],["none","🔕 Silent (pop-up only)"]];
+var SND=[["bell","🔔 Bell"],["chime","🎶 Chime"],["beep","📟 Digital beep"],["clock","⏰ Alarm clock"],["soft","🌙 Soft pulse"],["siren","🚨 Siren"],["custom","🎵 My song (from phone)"],["none","🔕 Silent (pop-up only)"]];
 var ALOAD=false;
 function pushAlarms(){
   try{
     if(!(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")||!ALOAD)return;
-    var it=ALR.items.filter(function(a){return /^\d{2}:\d{2}$/.test(a.t||"")}).map(function(a){return{l:a.l||"Trading session",t:a.t,s:a.s||"bell",on:a.on!==false}});
+    var it=ALR.items.filter(function(a){return /^\d{2}:\d{2}$/.test(a.t||"")}).map(function(a){return{l:a.l||"Trading session",t:a.t,s:(a.s==="custom"?"bell":(a.s||"bell")),on:a.on!==false}});
     AndroidApp.setAlarms(JSON.stringify({wk:!!ALR.wk,items:it,rules:RULES}));
   }catch(e){}
 }
 function alRows(){
   var opts=function(sel){return SND.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===(sel||"bell")?" selected":"")+'>'+x[1]+'</option>'}).join("")};
-  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'" style="flex:1 1 140px"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'" style="flex:0 0 118px"><select data-al="s" data-i="'+i+'" style="flex:1 1 150px;margin:0" aria-label="Alarm sound">'+opts(a.s)+'</select><button type="button" class="btn gh sm" data-alpv="'+i+'" aria-label="Play sound">▶</button><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button></div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert”.</div>';
+  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'" style="flex:1 1 140px"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'" style="flex:0 0 118px"><select data-al="s" data-i="'+i+'" style="flex:1 1 150px;margin:0" aria-label="Alarm sound">'+opts(a.s)+'</select><button type="button" class="btn gh sm" data-alpv="'+i+'" aria-label="Play sound">'+(ALPLAY===i?"⏹":"▶")+'</button><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button>'+(a.s==="custom"?'<div class="alcs">🎵 <b>'+esc(a.cn||"No song chosen yet")+'</b><button type="button" class="btn gh sm" data-alpick="'+i+'">'+(a.cn?"Change song":"Choose song")+'</button></div>':'')+'</div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert”.</div>';
   $("alwk").checked=!!ALR.wk;
 }
-$("alist2").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i;if(!ALR.items[i]||!t.dataset.al)return;var k=t.dataset.al;ALR.items[i][k]=k==="on"?t.checked:t.value;if(k==="s")ringPreview(t.value)});
-$("alist2").addEventListener("click",function(e){var d=e.target.closest("[data-aldel]");if(d){ALR.items.splice(+d.dataset.aldel,1);alRows();return}var p=e.target.closest("[data-alpv]");if(p){var it=ALR.items[+p.dataset.alpv];ringPreview(it&&it.s||"bell")}});
+$("alist2").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i;if(!ALR.items[i]||!t.dataset.al)return;var k=t.dataset.al;ALR.items[i][k]=k==="on"?t.checked:t.value;if(k==="s"){ringStop();ALPLAY=-1;alRows();if(t.value==="custom"&&!ALR.items[i].cn)alPick(i);else alPlay(i)}});
+$("alist2").addEventListener("click",function(e){var d=e.target.closest("[data-aldel]");if(d){var gone=ALR.items.splice(+d.dataset.aldel,1)[0];ringStop();ALPLAY=-1;if(gone&&gone.id)sdel(skey(gone)).catch(function(){});alRows();return}var p=e.target.closest("[data-alpv]");if(p){alPlay(+p.dataset.alpv);return}var pk=e.target.closest("[data-alpick]");if(pk)alPick(+pk.dataset.alpick)});
 $("alwk").onchange=function(){ALR.wk=this.checked};
 $("aladd").onclick=function(){if(ALR.items.length>=8){$("alst").textContent="You can set up to 8 alerts.";return}ALR.items.push({id:"a"+Date.now().toString(36),l:"",t:"",s:"bell",on:true});alRows()};
 $("alsave").onclick=function(){
   if(!uid)return;
   var items=ALR.items.filter(function(a){return a.t});
   for(var i=0;i<items.length;i++)if(!/^\d{2}:\d{2}$/.test(items[i].t)){$("alst").style.color="var(--loss)";$("alst").textContent="Pick a valid time for each alert.";return}
-  items=items.map(function(a){return{id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,s:a.s||"bell",on:a.on!==false}});
+  for(var j=0;j<items.length;j++)if(items[j].s==="custom"&&!items[j].cn){$("alst").style.color="var(--loss)";$("alst").textContent="Choose a song for the alert set to “My song”, or pick another sound.";return}
+  items=items.map(function(a){var o={id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,s:a.s||"bell",on:a.on!==false};if(o.s==="custom")o.cn=String(a.cn||"").slice(0,60);return o});
+  ringStop();ALPLAY=-1;
   $("alst").style.color="";$("alst").textContent="Saving…";
   set(ref(db,base()+"/settings/alerts"),{wk:!!ALR.wk,items:items}).then(function(){$("alst").style.color="var(--win)";$("alst").textContent="✓ Alerts saved.";msg("✓ Session alerts saved.")}).catch(function(e){$("alst").style.color="var(--loss)";$("alst").textContent="Could not save: "+(e&&e.message?e.message:e)});
 };
@@ -1264,25 +1266,92 @@ function cycle(id){
   }
   return 1;
 }
-function ringStop(){if(RING){clearTimeout(RING);RING=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function ringStop(){if(RING){clearTimeout(RING);RING=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}custStop()}
 function ringStart(id,max){
   ringStop();if(!id||id==="none")return;var n=0;
   (function go(){if(n++>=(max||22)){ringStop();return}var d=cycle(id);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}RING=setTimeout(go,(d+.5)*1000)})();
 }
 function ringPreview(id){ringStop();if(id&&id!=="none")cycle(id)}
-(function(){var b=$("altest");if(b&&window.AndroidApp&&typeof AndroidApp.testAlarm==="function"){b.style.display="";b.onclick=function(){var it=ALR.items[0];try{AndroidApp.testAlarm(it&&it.s||"bell")}catch(e){}}}})();
+/* ---- custom alarm song (stored on this device) + ringing preview + test alarm ---- */
+var ALPLAY=-1,ALPICK=-1,CUSTA=null,CUSTT=null,CUSTU=null,CUSTID=0;
+function skey(a){return "al_"+uid+"_"+ACC+"_"+a.id}
+function sdb(){return new Promise(function(res,rej){var r=indexedDB.open("pm_sounds",1);r.onupgradeneeded=function(){r.result.createObjectStore("s")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function sput(k,b){return sdb().then(function(d){return new Promise(function(res,rej){var t=d.transaction("s","readwrite");t.objectStore("s").put(b,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})})}
+function sget(k){return sdb().then(function(d){return new Promise(function(res,rej){var q=d.transaction("s","readonly").objectStore("s").get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){rej(q.error)}})})}
+function sdel(k){return sdb().then(function(d){return new Promise(function(res,rej){var t=d.transaction("s","readwrite");t.objectStore("s").delete(k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})})}
+function custStop(){CUSTID++;if(CUSTT){clearTimeout(CUSTT);CUSTT=null}if(CUSTA){try{CUSTA.pause()}catch(e){}CUSTA=null}if(CUSTU){try{URL.revokeObjectURL(CUSTU)}catch(e){}CUSTU=null}}
+function custPlay(a,secs,cb){
+  custStop();var id=CUSTID;
+  if(!a||!a.id){cb&&cb(false,"missing");return}
+  sget(skey(a)).then(function(blob){
+    if(id!==CUSTID)return;
+    if(!blob){cb&&cb(false,"missing");return}
+    CUSTU=URL.createObjectURL(blob);var au=new Audio(CUSTU);au.loop=true;au.volume=1;CUSTA=au;
+    CUSTT=setTimeout(function(){if(id===CUSTID)custStop()},secs*1000);
+    try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+    var pr=au.play();
+    if(pr&&pr.then)pr.then(function(){cb&&cb(true)},function(){if(id===CUSTID)cb&&cb(false,"blocked")});else cb&&cb(true);
+  }).catch(function(){cb&&cb(false,"missing")});
+}
+function ringItem(a,max,cb){
+  if(a&&a.s==="custom"){
+    ringStop();
+    custPlay(a,(max&&max<10)?15:60,function(ok,why){
+      if(ok){cb&&cb(true);return}
+      if(why==="blocked"){var sl=$("sals");if(sl&&$("sal").classList.contains("on"))sl.textContent+=" Tap the screen to hear your song.";var once=function(){if($("sal").classList.contains("on")&&SALN===a)custPlay(a,(max&&max<10)?15:60)};document.addEventListener("pointerdown",once,{once:true});return}
+      ringStart("bell",max);var sl2=$("sals");if(sl2&&$("sal").classList.contains("on"))sl2.textContent+=" (Your song is not on this device, so the bell is playing.)";
+      cb&&cb(false,why);
+    });
+    return;
+  }
+  ringStart(a&&a.s||"bell",max);cb&&cb(true);
+}
+function alPlayBtn(){[].forEach.call(document.querySelectorAll("[data-alpv]"),function(b){b.textContent=(+b.dataset.alpv===ALPLAY)?"⏹":"▶"})}
+function alPlay(i){
+  var it=ALR.items[i];if(!it)return;
+  if(ALPLAY===i){ringStop();ALPLAY=-1;alPlayBtn();return}
+  ringStop();ALPLAY=-1;
+  var st=$("alst"),s2=it.s||"bell";
+  if(s2==="none"){alPlayBtn();st.style.color="";st.textContent="Silent: only the pop-up shows, with no sound.";return}
+  ALPLAY=i;alPlayBtn();st.style.color="";st.textContent="Ringing… press ⏹ to stop. If you like it, press Save alerts.";
+  var dur=s2==="custom"?15:8;
+  if(s2==="custom"){
+    custPlay(it,dur,function(ok,why){if(!ok){ALPLAY=-1;alPlayBtn();st.style.color="var(--loss)";st.textContent=why==="blocked"?"Tap ▶ again to allow sound.":"This song is not on this device. Press “Change song” to choose it again."}});
+  }else ringStart(s2,3);
+  setTimeout(function(){if(ALPLAY===i){ALPLAY=-1;alPlayBtn();var s3=$("alst");if(s3&&/^Ringing/.test(s3.textContent))s3.textContent=""}},(dur+1)*1000);
+}
+var alf=document.createElement("input");alf.type="file";alf.accept="audio/*,.mp3,.m4a,.wav,.ogg,.oga,.aac,.opus,.flac,.amr,.3gp";alf.style.display="none";document.body.appendChild(alf);
+function alPick(i){ALPICK=i;alf.value="";alf.click()}
+alf.onchange=function(){
+  var f=alf.files&&alf.files[0],i=ALPICK,it=ALR.items[i],st=$("alst");if(!f||!it)return;
+  st.style.color="var(--loss)";
+  if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|wav|ogg|oga|aac|opus|flac|amr|3gp)$/i.test(f.name)){st.textContent="Please choose an audio file such as MP3, M4A or WAV.";return}
+  if(f.size>15*1024*1024){st.textContent="That file is too big. Pick a song under 15 MB.";return}
+  if(!it.id)it.id="a"+Math.random().toString(36).slice(2,8);
+  sput(skey(it),f).then(function(){
+    it.s="custom";it.cn=f.name.slice(0,60);alRows();st.style.color="var(--win)";st.textContent="✓ Song added. Listen with ▶, then press Save alerts.";alPlay(i);
+  }).catch(function(){st.textContent="Could not keep the song on this device. Try a smaller file."});
+};
+(function(){var b=$("altest");if(!b)return;b.style.display="";b.onclick=function(){
+  var it=null;for(var i=0;i<ALR.items.length;i++){if(ALR.items[i].on!==false){it=ALR.items[i];break}}if(!it)it=ALR.items[0];
+  ringStop();ALPLAY=-1;alPlayBtn();
+  if(it&&it.s!=="custom"&&window.AndroidApp&&typeof AndroidApp.testAlarm==="function"){try{AndroidApp.testAlarm(it.s||"bell")}catch(e){}return}
+  var d=new Date(),hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  var a=Object.assign({},it||{l:"Trading session",s:"bell",id:"test"},{l:"Test: "+((it&&it.l)||"Trading session"),t:hm,test:true});
+  alShow(a,false);
+}})();
 var SALQ=[],SALN=null;
 function alShow(a,late){
   SALN=a;$("salt").textContent="⏰ "+a.l;$("sals").textContent=late?"Your alert time was "+a.t+". Read your rules before you trade.":"It's "+a.t+". Read your rules before you trade.";
   $("salr").innerHTML=RULES.map(function(r,i){return '<label class="rk"><input type="checkbox" data-rk="'+i+'"><span>'+esc(r)+'</span></label>'}).join("");
   var pn=PLAN&&PLAN.note;$("salp").style.display=pn?"":"none";$("salp").textContent=pn||"";
   $("sal").classList.add("on");
-  ringStart(a.s||"bell",late?4:22);
-  if((a.s||"bell")!=="none"&&AC&&AC.state!=="running")$("sals").textContent+=" Tap the screen to hear the alarm.";
+  ringItem(a,late?4:22);
+  if((a.s||"bell")!=="none"&&(a.s||"bell")!=="custom"&&AC&&AC.state!=="running")$("sals").textContent+=" Tap the screen to hear the alarm.";
 }
 $("salr").addEventListener("change",function(e){var l=e.target.closest("label.rk");if(l)l.classList.toggle("ck",e.target.checked)});
 $("salok").onclick=function(){ringStop();$("sal").classList.remove("on");SALN=null};
-$("salz").onclick=function(){var a=SALN;ringStop();$("sal").classList.remove("on");SALN=null;if(a)setTimeout(function(){SALQ.push(a)},10*60*1000)};
+$("salz").onclick=function(){var a=SALN;ringStop();$("sal").classList.remove("on");SALN=null;if(a&&!a.test)setTimeout(function(){SALQ.push(a)},10*60*1000)};
 function alTick(){
   if(VIEWER||!uid||!ALR.items.length||$("sal").classList.contains("on")||$("lock").classList.contains("on")||$("dlg").classList.contains("on")||document.documentElement.classList.contains("pmin"))return;
   if(SALQ.length){alShow(SALQ.shift(),false);return}
