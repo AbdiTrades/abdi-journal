@@ -560,7 +560,7 @@ body.expired .view{display:none!important}
   <div id="pedw" style="display:none"><label for="pta" style="font-size:12px;font-weight:700;color:var(--mute)">One rule per line (up to 12)</label><textarea id="pta" rows="7" maxlength="1000"></textarea>
    <div style="margin-top:8px"><button class="btn" id="prsv" type="button">Save rules</button> <button class="btn gh" id="prdf" type="button">Use default rules</button> <button class="btn gh" id="prcn" type="button">Cancel</button></div><div class="nc" id="prst" style="margin-top:6px;min-height:16px"></div></div></div>
  <div class="p plx"><div class="plh"><h2>Session alerts</h2></div>
-  <p class="hint">Set the times you trade. At each time PipsMind rings your chosen sound and shows your rules checklist. Tap ▶ to hear a sound, or choose “🎵 My song” to use a song from your phone, then press Save alerts. In the Android app the alarm also rings when the app is closed: allow notifications when asked, and keep the phone’s volume up.</p>
+  <p class="hint">Set the times you trade. At each time PipsMind rings your chosen sound and shows your rules checklist. Choose how long each alert rings (30 seconds to 5 minutes). Tap ▶ to hear a sound, or choose “🎵 My song” to use a song from your phone, then press Save alerts. In the Android app your song also rings when the app is closed. In the Android app the alarm also rings when the app is closed: allow notifications when asked, and keep the phone’s volume up.</p>
   <div id="alist2"></div>
   <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="alwk" style="width:auto;margin:0"> Weekdays only (Mon–Fri)</label>
   <button class="btn gh" id="aladd" type="button">＋ Add alert</button> <button class="btn" id="alsave" type="button">Save alerts</button> <button class="btn gh" id="altest" type="button" style="display:none">🔔 Test alarm</button>
@@ -943,7 +943,7 @@ function sub(){
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
-  ALR={wk:true,items:[]};ALOAD=false;unAl2=onValue(ref(db,base()+"/settings/alerts"),function(sn){var v=sn.val();var it=v&&v.items?(Array.isArray(v.items)?v.items:Object.keys(v.items).map(function(k){return v.items[k]})):[];ALR={wk:v?v.wk!==false:true,items:it};ALOAD=true;pushAlarms();if(document.activeElement&&/alist2|alwk/.test((document.activeElement.closest("#alist2")||{}).id||""))return;alRows()},err);
+  ALR={wk:true,items:[]};ALOAD=false;unAl2=onValue(ref(db,base()+"/settings/alerts"),function(sn){var v=sn.val();var it=v&&v.items?(Array.isArray(v.items)?v.items:Object.keys(v.items).map(function(k){return v.items[k]})):[];it.forEach(function(a){if(a&&LEG[a.s])a.s=LEG[a.s]});ALR={wk:v?v.wk!==false:true,items:it};ALOAD=true;pushAlarms();if(document.activeElement&&/alist2|alwk/.test((document.activeElement.closest("#alist2")||{}).id||""))return;alRows()},err);
   PLAN=null;unPl=onValue(ref(db,base()+"/settings/plan"),function(sn){PLAN=sn.val()||null;fillPlan();if(lastC)renderPlanCard(lastC)},err);
 }
 function switchAcc(id,quiet){
@@ -1221,30 +1221,35 @@ $("prsv").onclick=function(){
 };
 /* ---- session alerts ---- */
 var ALR={wk:true,items:[]},unAl=null,ALK={};
-var SND=[["bell","🔔 Bell"],["chime","🎶 Chime"],["beep","📟 Digital beep"],["clock","⏰ Alarm clock"],["soft","🌙 Soft pulse"],["siren","🚨 Siren"],["custom","🎵 My song (from phone)"],["none","🔕 Silent (pop-up only)"]];
+var SND=[["filled","💰 Order filled (ka-ching)"],["exec","✅ Trade executed"],["tp","📈 Take profit"],["sl","📉 Stop loss hit"],["exbell","🔔 Market open bell"],["priceal","🚨 Price alert"],["marimba","🎹 Marimba roll"],["glass","✨ Crystal chime"],["radar","📡 Radar ping"],["horizon","🌅 Sunrise bells"],["pulse","💎 Digital pulse"],["custom","🎵 My song (from phone)"],["none","🔕 Silent (pop-up only)"]];
+var DSND="exbell",LEG={bell:"exbell",chime:"glass",beep:"exec",clock:"priceal",soft:"horizon",siren:"priceal"};
+var RTO=[[30,"30 sec"],[60,"1 min"],[120,"2 min"],[300,"5 min"]];
+function ringSecs(a){var d=+(a&&a.d);return d===30||d===60||d===120||d===300?d:60}
 var ALOAD=false;
 function pushAlarms(){
   try{
     if(!(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")||!ALOAD)return;
-    var it=ALR.items.filter(function(a){return /^\d{2}:\d{2}$/.test(a.t||"")}).map(function(a){return{l:a.l||"Trading session",t:a.t,s:(a.s==="custom"?"bell":(a.s||"bell")),on:a.on!==false}});
+    var ns=typeof AndroidApp.beginSound==="function";
+    var it=ALR.items.filter(function(a){return /^\d{2}:\d{2}$/.test(a.t||"")}).map(function(a){return{l:a.l||"Trading session",t:a.t,s:((a.s==="custom"&&!ns)?DSND:(a.s||DSND)),sid:a.id||"",d:ringSecs(a),on:a.on!==false}});
+    if(ns)pushSounds();
     AndroidApp.setAlarms(JSON.stringify({wk:!!ALR.wk,items:it,rules:RULES}));
   }catch(e){}
 }
 function alRows(){
-  var opts=function(sel){return SND.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===(sel||"bell")?" selected":"")+'>'+x[1]+'</option>'}).join("")};
-  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'" style="flex:1 1 140px"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'" style="flex:0 0 118px"><select data-al="s" data-i="'+i+'" style="flex:1 1 150px;margin:0" aria-label="Alarm sound">'+opts(a.s)+'</select><button type="button" class="btn gh sm" data-alpv="'+i+'" aria-label="Play sound">'+(ALPLAY===i?"⏹":"▶")+'</button><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button>'+(a.s==="custom"?'<div class="alcs">🎵 <b>'+esc(a.cn||"No song chosen yet")+'</b><button type="button" class="btn gh sm" data-alpick="'+i+'">'+(a.cn?"Change song":"Choose song")+'</button></div>':'')+'</div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert”.</div>';
+  var opts=function(sel){return SND.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===(sel||DSND)?" selected":"")+'>'+x[1]+'</option>'}).join("")};
+  $("alist2").innerHTML=ALR.items.map(function(a,i){return '<div class="alr"><input type="text" maxlength="30" placeholder="e.g. London open" value="'+esc(a.l||"")+'" data-al="l" data-i="'+i+'" style="flex:1 1 140px"><input type="time" value="'+esc(a.t||"")+'" data-al="t" data-i="'+i+'" style="flex:0 0 118px"><select data-al="s" data-i="'+i+'" style="flex:1 1 150px;margin:0" aria-label="Alarm sound">'+opts(a.s)+'</select><select data-al="d" data-i="'+i+'" style="flex:0 0 96px;margin:0" aria-label="Ring time">'+RTO.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===ringSecs(a)?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select><button type="button" class="btn gh sm" data-alpv="'+i+'" aria-label="Play sound">'+(ALPLAY===i?"⏹":"▶")+'</button><label class="tg2"><input type="checkbox" '+(a.on!==false?"checked":"")+' data-al="on" data-i="'+i+'"> On</label><button type="button" class="btn gh sm" data-aldel="'+i+'" aria-label="Delete alert" style="color:var(--loss)">✕</button>'+(a.s==="custom"?'<div class="alcs">🎵 <b>'+esc(a.cn||"No song chosen yet")+'</b><button type="button" class="btn gh sm" data-alpick="'+i+'">'+(a.cn?"Change song":"Choose song")+'</button></div>':'')+'</div>'}).join("")||'<div class="nc" style="margin-bottom:8px">No alerts yet. Tap “Add alert”.</div>';
   $("alwk").checked=!!ALR.wk;
 }
 $("alist2").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i;if(!ALR.items[i]||!t.dataset.al)return;var k=t.dataset.al;ALR.items[i][k]=k==="on"?t.checked:t.value;if(k==="s"){ringStop();ALPLAY=-1;alRows();if(t.value==="custom"&&!ALR.items[i].cn)alPick(i);else alPlay(i)}});
-$("alist2").addEventListener("click",function(e){var d=e.target.closest("[data-aldel]");if(d){var gone=ALR.items.splice(+d.dataset.aldel,1)[0];ringStop();ALPLAY=-1;if(gone&&gone.id)sdel(skey(gone)).catch(function(){});alRows();return}var p=e.target.closest("[data-alpv]");if(p){alPlay(+p.dataset.alpv);return}var pk=e.target.closest("[data-alpick]");if(pk)alPick(+pk.dataset.alpick)});
+$("alist2").addEventListener("click",function(e){var d=e.target.closest("[data-aldel]");if(d){var gone=ALR.items.splice(+d.dataset.aldel,1)[0];ringStop();ALPLAY=-1;if(gone&&gone.id){sdel(skey(gone)).catch(function(){});try{window.AndroidApp&&typeof AndroidApp.removeSound==="function"&&AndroidApp.removeSound(gone.id)}catch(e){}}alRows();return}var p=e.target.closest("[data-alpv]");if(p){alPlay(+p.dataset.alpv);return}var pk=e.target.closest("[data-alpick]");if(pk)alPick(+pk.dataset.alpick)});
 $("alwk").onchange=function(){ALR.wk=this.checked};
-$("aladd").onclick=function(){if(ALR.items.length>=8){$("alst").textContent="You can set up to 8 alerts.";return}ALR.items.push({id:"a"+Date.now().toString(36),l:"",t:"",s:"bell",on:true});alRows()};
+$("aladd").onclick=function(){if(ALR.items.length>=8){$("alst").textContent="You can set up to 8 alerts.";return}ALR.items.push({id:"a"+Date.now().toString(36),l:"",t:"",s:DSND,on:true});alRows()};
 $("alsave").onclick=function(){
   if(!uid)return;
   var items=ALR.items.filter(function(a){return a.t});
   for(var i=0;i<items.length;i++)if(!/^\d{2}:\d{2}$/.test(items[i].t)){$("alst").style.color="var(--loss)";$("alst").textContent="Pick a valid time for each alert.";return}
   for(var j=0;j<items.length;j++)if(items[j].s==="custom"&&!items[j].cn){$("alst").style.color="var(--loss)";$("alst").textContent="Choose a song for the alert set to “My song”, or pick another sound.";return}
-  items=items.map(function(a){var o={id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,s:a.s||"bell",on:a.on!==false};if(o.s==="custom")o.cn=String(a.cn||"").slice(0,60);return o});
+  items=items.map(function(a){var o={id:a.id||("a"+Math.random().toString(36).slice(2,8)),l:String(a.l||"").trim().slice(0,30)||"Trading session",t:a.t,s:a.s||DSND,d:ringSecs(a),on:a.on!==false};if(o.s==="custom")o.cn=String(a.cn||"").slice(0,60);return o});
   ringStop();ALPLAY=-1;
   $("alst").style.color="";$("alst").textContent="Saving…";
   set(ref(db,base()+"/settings/alerts"),{wk:!!ALR.wk,items:items}).then(function(){$("alst").style.color="var(--win)";$("alst").textContent="✓ Alerts saved.";msg("✓ Session alerts saved.")}).catch(function(e){$("alst").style.color="var(--loss)";$("alst").textContent="Could not save: "+(e&&e.message?e.message:e)});
@@ -1253,23 +1258,32 @@ $("alsave").onclick=function(){
 var AC=null,RING=null;
 function acx(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC}
 ["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){acx()},{passive:true})});
-function tone(f,t0,d,type,vol,f2){var c=AC,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.linearRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d+0.05)}
-function cycle(id){
-  var c=acx();if(!c)return 2;var t=c.currentTime+0.05,i;
-  switch(id){
-    case"bell":tone(880,t,1.6,"sine",.5);tone(1760,t,1,"sine",.2);tone(2640,t,.6,"sine",.1);return 2.2;
-    case"chime":[523.25,659.25,783.99,1046.5].forEach(function(f,k){tone(f,t+k*.28,1.1,"sine",.4)});return 2.6;
-    case"beep":for(i=0;i<3;i++)tone(1000,t+i*.25,.14,"square",.22);return 1.4;
-    case"clock":for(i=0;i<8;i++)tone(i%2?740:988,t+i*.12,.1,"square",.2);return 1.8;
-    case"soft":tone(523.25,t,.9,"triangle",.5);tone(659.25,t+.5,1.1,"triangle",.45);return 2.2;
-    case"siren":for(i=0;i<4;i++)tone(i%2?1000:600,t+i*.6,.6,"sawtooth",.26,i%2?600:1000);return 2.8;
+var TIM={"cbell":{"r":[1,2.0,2.76,4.0],"a":[1,0.6,0.4,0.2],"m":[1,0.5,0.35,0.2]},"gong":{"r":[0.5,1,2.0,2.76,4.07,5.4],"a":[0.5,1,0.6,0.5,0.3,0.2],"m":[1.2,1,0.8,0.6,0.4,0.3]},"glass":{"r":[1,2,3,4.2,5.4],"a":[1,0.4,0.2,0.12,0.06],"m":[1,0.7,0.5,0.35,0.25]},"marimba":{"r":[1,3.99,9.2],"a":[1,0.45,0.12],"m":[1,0.35,0.12]},"warm":{"r":[1,2,3],"a":[1,0.35,0.12],"m":[1,0.5,0.3]},"ping":{"r":[1,2.0],"a":[1,0.25],"m":[1,0.4]},"blip":{"r":[1,3,5],"a":[1,0.3,0.15]},"pulse":{"r":[1,2,3],"a":[1,0.2,0.08]}};
+var SPEC={"filled":{"len":2.4,"n":[[0.0,5200,0.07,0.332,"noise","x"],[0.045,6800,0.06,0.272,"noise","x"],[0.1,2093.005,1.5,0.254,"cbell","x"],[0.1,3135.963,1.3,0.157,"cbell","x"],[0.115,4186.009,1.0,0.085,"cbell","x"],[0.42,6200,0.05,0.097,"noise","x"],[0.5,7000,0.045,0.073,"noise","x"],[0.57,6500,0.04,0.054,"noise","x"]]},"exec":{"len":1.4,"n":[[0.0,1318.51,0.09,0.394,"blip","g"],[0.11,1760.0,0.13,0.394,"blip","g"],[0.26,2637.02,0.9,0.301,"glass","x"]]},"tp":{"len":2.6,"n":[[0.0,523.251,0.7,0.299,"glass","x"],[0.12,659.255,0.7,0.299,"glass","x"],[0.24,783.991,0.7,0.299,"glass","x"],[0.36,1046.502,0.9,0.314,"glass","x"],[0.52,1046.502,1.9,0.204,"glass","x"],[0.52,1318.51,1.8,0.173,"glass","x"],[0.52,1567.982,1.7,0.157,"glass","x"]]},"sl":{"len":2.0,"n":[[0.0,659.255,0.5,0.316,"warm","x"],[0.24,523.251,0.5,0.316,"warm","x"],[0.48,440.0,1.1,0.346,"warm","x"],[0.48,220.0,1.1,0.226,"warm","x"]]},"exbell":{"len":4.2,"n":[[0.0,523.251,2.2,0.248,"gong","x"],[0.62,523.251,2.2,0.248,"gong","x"],[1.24,523.251,2.4,0.273,"gong","x"]]},"priceal":{"len":1.9,"n":[[0.0,1567.982,0.12,0.275,"blip","g"],[0.2,1567.982,0.12,0.275,"blip","g"],[0.4,1567.982,0.12,0.275,"blip","g"],[0.95,1567.982,0.12,0.275,"blip","g"],[1.15,1567.982,0.12,0.275,"blip","g"],[1.35,1567.982,0.12,0.275,"blip","g"]]},"marimba":{"len":2.4,"n":[[0.0,523.251,0.55,0.373,"marimba","x"],[0.11,659.255,0.55,0.373,"marimba","x"],[0.22,783.991,0.55,0.373,"marimba","x"],[0.33,1046.502,0.55,0.373,"marimba","x"],[0.44,783.991,0.55,0.373,"marimba","x"],[0.55,659.255,0.55,0.373,"marimba","x"],[0.66,783.991,0.55,0.373,"marimba","x"],[0.77,1046.502,0.55,0.373,"marimba","x"],[0.88,1318.51,0.55,0.373,"marimba","x"],[0.99,1046.502,0.55,0.373,"marimba","x"],[1.2,1567.982,0.9,0.373,"marimba","x"]]},"glass":{"len":3.2,"n":[[0.0,783.991,1.8,0.406,"glass","x"],[0.38,1174.659,1.7,0.383,"glass","x"],[0.76,987.767,1.7,0.383,"glass","x"],[1.14,1567.982,2.0,0.406,"glass","x"]]},"radar":{"len":3.0,"n":[[0.0,1250,0.9,0.564,"ping","x"],[0.42,1250,0.9,0.254,"ping","x"],[0.84,1250,0.9,0.114,"ping","x"],[1.26,1250,0.9,0.051,"ping","x"],[1.55,1250,0.9,0.564,"ping","x"],[1.97,1250,0.9,0.254,"ping","x"],[2.39,1250,0.9,0.114,"ping","x"],[2.81,1250,0.9,0.051,"ping","x"]]},"horizon":{"len":4.2,"n":[[0.0,587.33,1.5,0.268,"glass","x"],[0.2,659.255,1.5,0.268,"glass","x"],[0.4,739.989,1.5,0.268,"glass","x"],[0.6,880.0,1.5,0.268,"glass","x"],[0.8,987.767,1.5,0.268,"glass","x"],[1.0,1174.659,1.5,0.268,"glass","x"],[1.5,1174.659,2.2,0.205,"glass","x"],[1.5,1479.978,2.1,0.173,"glass","x"],[1.5,1760.0,2.0,0.158,"glass","x"]]},"pulse":{"len":1.7,"n":[[0.0,1318.51,0.15,0.213,"pulse","g"],[0.17,1975.533,0.15,0.213,"pulse","g"],[0.34,2637.02,0.24,0.213,"pulse","g"],[0.95,1318.51,0.15,0.213,"pulse","g"],[1.12,1975.533,0.15,0.213,"pulse","g"],[1.29,2637.02,0.24,0.213,"pulse","g"]]}};
+function pnote(c,n,t){
+  var tm=TIM[n[4]],t0=t+n[0],d=n[2],vol=n[3],i,o,g,fr,amp,dur;
+  if(n[4]==="noise"){
+    var sr=c.sampleRate,len=Math.max(1,Math.floor(d*sr)),buf=c.createBuffer(1,len,sr),ch=buf.getChannelData(0);
+    for(i=0;i<len;i++){var x=i/sr;ch[i]=(Math.random()*2-1)*Math.sin(2*Math.PI*n[1]*x)*Math.exp(-x/(d*.35))*Math.min(x/.001,1)*vol}
+    var src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(t0);return;
   }
-  return 1;
+  for(i=0;i<tm.r.length;i++){
+    fr=n[1]*tm.r[i];if(fr>16000)continue;amp=vol*tm.a[i];dur=d*(tm.m?tm.m[i]:1);
+    o=c.createOscillator();g=c.createGain();o.type="sine";o.frequency.value=fr;
+    g.gain.setValueAtTime(0.0001,t0);
+    if(n[5]==="g"){g.gain.linearRampToValueAtTime(amp,t0+.005);g.gain.setValueAtTime(amp,t0+Math.max(.006,dur-.02));g.gain.linearRampToValueAtTime(0.0001,t0+dur)}
+    else{g.gain.linearRampToValueAtTime(amp,t0+.004);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur)}
+    o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.05);
+  }
+}
+function cycle(id){
+  var c=acx();if(!c)return 2;var sp=SPEC[id];if(!sp)return 1;var t=c.currentTime+.05;
+  sp.n.forEach(function(n){pnote(c,n,t)});return sp.len;
 }
 function ringStop(){if(RING){clearTimeout(RING);RING=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}custStop()}
-function ringStart(id,max){
-  ringStop();if(!id||id==="none")return;var n=0;
-  (function go(){if(n++>=(max||22)){ringStop();return}var d=cycle(id);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}RING=setTimeout(go,(d+.5)*1000)})();
+function ringStart(id,max,secs){
+  ringStop();if(!id||id==="none")return;var n=0,t0=Date.now();
+  (function go(){if(n++>=(max||22)||(secs&&Date.now()-t0>=secs*1000)){ringStop();return}var d=cycle(id);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}RING=setTimeout(go,(d+.5)*1000)})();
 }
 function ringPreview(id){ringStop();if(id&&id!=="none")cycle(id)}
 /* ---- custom alarm song (stored on this device) + ringing preview + test alarm ---- */
@@ -1293,25 +1307,55 @@ function custPlay(a,secs,cb){
     if(pr&&pr.then)pr.then(function(){cb&&cb(true)},function(){if(id===CUSTID)cb&&cb(false,"blocked")});else cb&&cb(true);
   }).catch(function(){cb&&cb(false,"missing")});
 }
-function ringItem(a,max,cb){
+var SNDBUSY=false,SNDAGAIN=false;
+function sendSound(id,blob,sig,ext){
+  return new Promise(function(res){
+    var CH=256*1024,n=Math.ceil(blob.size/CH),i=0;
+    try{AndroidApp.beginSound(id)}catch(e){res(false);return}
+    (function next(){
+      if(i>=n){var ok=false;try{ok=AndroidApp.endSound(id,String(blob.size),sig,ext)}catch(e){}res(ok);return}
+      var fr=new FileReader();
+      fr.onload=function(){try{var d=String(fr.result);AndroidApp.soundChunk(id,d.slice(d.indexOf(",")+1))}catch(e){res(false);return}i++;setTimeout(next,0)};
+      fr.onerror=function(){res(false)};
+      fr.readAsDataURL(blob.slice(i*CH,(i+1)*CH));
+    })();
+  });
+}
+function pushSounds(){
+  if(!(window.AndroidApp&&typeof AndroidApp.beginSound==="function"))return;
+  if(SNDBUSY){SNDAGAIN=true;return}
+  var list=ALR.items.filter(function(a){return a.s==="custom"&&a.id&&a.cn});
+  if(!list.length)return;
+  SNDBUSY=true;var chain=Promise.resolve();
+  list.forEach(function(a){chain=chain.then(function(){return sget(skey(a)).then(function(blob){
+    if(!blob)return;
+    var sig=blob.size+"_"+(blob.lastModified||0),has=false;
+    try{has=AndroidApp.hasSound(a.id,sig)}catch(e){}
+    if(has)return;
+    var m=/\.([A-Za-z0-9]{1,5})$/.exec(a.cn||"");
+    return sendSound(a.id,blob,sig,m?m[1].toLowerCase():"mp3");
+  }).catch(function(){})})});
+  chain.then(function(){SNDBUSY=false;if(SNDAGAIN){SNDAGAIN=false;pushSounds()}});
+}
+function ringItem(a,secs,cb){
   if(a&&a.s==="custom"){
     ringStop();
-    custPlay(a,(max&&max<10)?15:60,function(ok,why){
+    custPlay(a,secs,function(ok,why){
       if(ok){cb&&cb(true);return}
-      if(why==="blocked"){var sl=$("sals");if(sl&&$("sal").classList.contains("on"))sl.textContent+=" Tap the screen to hear your song.";var once=function(){if($("sal").classList.contains("on")&&SALN===a)custPlay(a,(max&&max<10)?15:60)};document.addEventListener("pointerdown",once,{once:true});return}
-      ringStart("bell",max);var sl2=$("sals");if(sl2&&$("sal").classList.contains("on"))sl2.textContent+=" (Your song is not on this device, so the bell is playing.)";
+      if(why==="blocked"){var sl=$("sals");if(sl&&$("sal").classList.contains("on"))sl.textContent+=" Tap the screen to hear your song.";var once=function(){if($("sal").classList.contains("on")&&SALN===a)custPlay(a,secs)};document.addEventListener("pointerdown",once,{once:true});return}
+      ringStart(DSND,999,secs);var sl2=$("sals");if(sl2&&$("sal").classList.contains("on"))sl2.textContent+=" (Your song is not on this device, so the default sound is playing.)";
       cb&&cb(false,why);
     });
     return;
   }
-  ringStart(a&&a.s||"bell",max);cb&&cb(true);
+  ringStart(a&&a.s||DSND,999,secs);cb&&cb(true);
 }
 function alPlayBtn(){[].forEach.call(document.querySelectorAll("[data-alpv]"),function(b){b.textContent=(+b.dataset.alpv===ALPLAY)?"⏹":"▶"})}
 function alPlay(i){
   var it=ALR.items[i];if(!it)return;
   if(ALPLAY===i){ringStop();ALPLAY=-1;alPlayBtn();return}
   ringStop();ALPLAY=-1;
-  var st=$("alst"),s2=it.s||"bell";
+  var st=$("alst"),s2=it.s||DSND;
   if(s2==="none"){alPlayBtn();st.style.color="";st.textContent="Silent: only the pop-up shows, with no sound.";return}
   ALPLAY=i;alPlayBtn();st.style.color="";st.textContent="Ringing… press ⏹ to stop. If you like it, press Save alerts.";
   var dur=s2==="custom"?15:8;
@@ -1335,9 +1379,9 @@ alf.onchange=function(){
 (function(){var b=$("altest");if(!b)return;b.style.display="";b.onclick=function(){
   var it=null;for(var i=0;i<ALR.items.length;i++){if(ALR.items[i].on!==false){it=ALR.items[i];break}}if(!it)it=ALR.items[0];
   ringStop();ALPLAY=-1;alPlayBtn();
-  if(it&&it.s!=="custom"&&window.AndroidApp&&typeof AndroidApp.testAlarm==="function"){try{AndroidApp.testAlarm(it.s||"bell")}catch(e){}return}
+  if(it&&it.s!=="custom"&&window.AndroidApp&&typeof AndroidApp.testAlarm==="function"){try{AndroidApp.testAlarm(it.s||DSND)}catch(e){}return}
   var d=new Date(),hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
-  var a=Object.assign({},it||{l:"Trading session",s:"bell",id:"test"},{l:"Test: "+((it&&it.l)||"Trading session"),t:hm,test:true});
+  var a=Object.assign({},it||{l:"Trading session",s:DSND,id:"test"},{l:"Test: "+((it&&it.l)||"Trading session"),t:hm,test:true});
   alShow(a,false);
 }})();
 var SALQ=[],SALN=null;
@@ -1346,8 +1390,8 @@ function alShow(a,late){
   $("salr").innerHTML=RULES.map(function(r,i){return '<label class="rk"><input type="checkbox" data-rk="'+i+'"><span>'+esc(r)+'</span></label>'}).join("");
   var pn=PLAN&&PLAN.note;$("salp").style.display=pn?"":"none";$("salp").textContent=pn||"";
   $("sal").classList.add("on");
-  ringItem(a,late?4:22);
-  if((a.s||"bell")!=="none"&&(a.s||"bell")!=="custom"&&AC&&AC.state!=="running")$("sals").textContent+=" Tap the screen to hear the alarm.";
+  ringItem(a,late?15:ringSecs(a));
+  if((a.s||DSND)!=="none"&&(a.s||DSND)!=="custom"&&AC&&AC.state!=="running")$("sals").textContent+=" Tap the screen to hear the alarm.";
 }
 $("salr").addEventListener("change",function(e){var l=e.target.closest("label.rk");if(l)l.classList.toggle("ck",e.target.checked)});
 $("salok").onclick=function(){ringStop();$("sal").classList.remove("on");SALN=null};
