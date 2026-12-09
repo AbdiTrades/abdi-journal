@@ -2867,6 +2867,9 @@ else{
   $("ggu").onclick=function(){$("aerr").textContent="";gsuOpen(true)};
   // Google sign-in: inside the Android app it uses the phone's Google account sheet (the app has no pop-ups);
   // on the website it uses the normal Google pop-up
+  // while Google signs the person in, show the PipsMind loading screen instead of the login page flashing
+  var gbT=null;
+  function gBusy(on){var c=document.documentElement.classList;clearTimeout(gbT);if(on){c.add("pmin");gbT=setTimeout(function(){c.remove("pmin")},12000)}else c.remove("pmin")}
   var gcb=null;
   window.pmGoogleCb=function(tok,err){var f=gcb;gcb=null;if(f)f(tok,err)};
   function gPick(){
@@ -2874,7 +2877,7 @@ else{
       return new Promise(function(res,rej){
         gcb=function(tok,err){
           if(err||!tok){var x=new Error(err||"failed");x.code=err==="cancelled"?"auth/popup-closed-by-user":"auth/native-"+(err||"failed");rej(x);return}
-          signInWithCredential(auth,GoogleAuthProvider.credential(tok)).then(res,rej);
+          gBusy(true);try{signInWithCredential(auth,GoogleAuthProvider.credential(tok)).then(res,function(e){gBusy(false);rej(e)})}catch(e){gBusy(false);rej(e)}
         };
         try{AndroidApp.googleSignIn()}catch(e){gcb=null;rej(e)}
       });
@@ -2888,14 +2891,15 @@ else{
     var b=$("gin");$("aerr").textContent="";b.disabled=true;GPEND=true;
     gPick().then(function(c){
       var usr=c.user,fresh=usr.metadata&&usr.metadata.creationTime===usr.metadata.lastSignInTime;
+      if(!TLOAD)gBusy(true);
       if(!fresh){GPEND=false;return}
       return get(ref(db,"users/"+usr.uid+"/profile/username")).then(function(sn){
         if(sn.val()){GPEND=false;return}
         // brand new Google account: no PipsMind account yet, so send them through sign up
         return deleteUser(usr).catch(function(){return signOut(auth)}).then(function(){
-          GPEND=false;authView("signup");$("aerr").textContent="There is no PipsMind account for that Google email yet. Choose a username and password to create one.";gsuOpen(true)});
+          GPEND=false;gBusy(false);authView("signup");$("aerr").textContent="There is no PipsMind account for that Google email yet. Choose a username and password to create one.";gsuOpen(true)});
       });
-    }).catch(function(e){GPEND=false;$("aerr").textContent=gerr(e)}).then(function(){b.disabled=false});
+    }).catch(function(e){GPEND=false;gBusy(false);$("aerr").textContent=gerr(e)}).then(function(){b.disabled=false});
   };
 
   $("gp1").addEventListener("input",function(){gstr();this.classList.remove("bad")});
@@ -2913,6 +2917,7 @@ else{
     if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok3="";try{rcTok3=grecaptcha.enterprise.getResponse(rcId3)}catch(e){}if(!rcTok3){$("gserr").textContent="Please tick \u201cI\u2019m not a robot\u201d first.";return}}
     var btn=$("gcont");btn.disabled=true;btn.textContent="Opening Google…";GPEND=true;
     gPick().then(function(c){
+      if(!TLOAD)gBusy(true);
       var usr=c.user,hasPw=usr.providerData.some(function(p){return p.providerId==="password"});
       // give the Google account a password too, so email + password sign-in works later
       var linkP=hasPw?Promise.resolve("had"):linkWithCredential(usr,EmailAuthProvider.credential(usr.email,pv)).then(function(){return "linked"}).catch(function(e){return "fail:"+(e&&e.code?e.code:"error")});
@@ -2926,7 +2931,7 @@ else{
       else if(res==="had")msg("This email already has a password, so your existing password still works.");
       else msg("Could not save a password ("+String(res).slice(5)+"). You are signed in with Google. To add a password later, use Forgot password on the sign-in page.");
     }).catch(function(e){
-      GPEND=false;btn.disabled=false;btn.textContent="Continue";rcReset();
+      GPEND=false;gBusy(false);btn.disabled=false;btn.textContent="Continue";rcReset();
       var c=e&&e.code?e.code:"";
       $("gserr").textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue to try again.":c==="auth/native-config"?"Google sign-in is not set up in this app version yet. Please use your email and password, or update the app.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet. Add "+location.hostname+" under Firebase, Authentication, Settings, Authorized domains.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again.";
     });
