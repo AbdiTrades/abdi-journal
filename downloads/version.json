@@ -1,1 +1,7 @@
-{"versionCode": 20, "versionName": "3.5", "notes": "- 11 new alert sounds: order filled, trade executed, take profit, stop loss, market bell, marimba, crystal chime and more\n- Your own alarm song now rings even when the app is closed (Android 10 or newer)\n- Choose how long each alert rings: 30 seconds to 5 minutes\n- Log a no-trade day and see it on your calendar", "force": false, "url": "https://pipsmind.com/downloads/PipsMind.apk"}
+{
+  "versionCode": 22,
+  "versionName": "3.7",
+  "notes": "",
+  "force": false,
+  "url": "https://pipsmind.com/downloads/PipsMind.apk"
+}
