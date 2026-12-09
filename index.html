@@ -477,6 +477,14 @@ body.expired .view{display:none!important}
 :root[data-theme="sand"] #gsu .ab input:not([type=checkbox]){background:#fff;border-color:#c3ccd9}
 :root[data-theme="sand"] #gsu .ab .btn:not(.gh){background:#fbbd23;color:#1c1300}
 :root[data-theme="sand"] #auth .ab .gbtn,:root[data-theme="sand"] #gsu .gbtn{background:#fff;border-color:#c3ccd9}
+/* password eye: sits centred inside the box, no hover or tap background */
+html body .pwr{position:relative;margin-bottom:10px}
+html body .pwr input:not([type=checkbox]){margin-bottom:0!important;padding-right:48px!important}
+html body .pwr .eye,html body .pwr .eye:hover,html body .pwr .eye:focus,html body .pwr .eye:active,html body .pwr .eye.on{background:none!important;box-shadow:none!important;border:0!important;outline:0!important;filter:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html body .pwr .eye{position:absolute;top:0;bottom:0;right:4px;transform:none;width:44px;height:100%;border-radius:0;color:var(--mute);display:flex;align-items:center;justify-content:center;transition:color .15s}
+html body .pwr .eye:hover,html body .pwr .eye.on{color:var(--ink)}
+html body .pwr .eye:focus-visible{color:var(--gold)}
+html body .pwr .eye svg{width:20px;height:20px}
 /* coloured Back / Prev / Next buttons */
 .btn.gh.bkb,.btn.gh#bk,.btn.gh[data-cx]{background:var(--gold);color:#14213d;border-color:var(--gold);font-weight:700}
 .btn.gh.bkb:hover,.btn.gh#bk:hover,.btn.gh[data-cx]:hover{background:var(--gold);color:#14213d;border-color:var(--gold);filter:brightness(1.1)}
@@ -1087,7 +1095,7 @@ lkUI();if(LK&&!VIEWER_)lockShow();else document.documentElement.classList.remove
 import { firebaseConfig } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, deleteUser, verifyBeforeUpdateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential, verifyPasswordResetCode, confirmPasswordReset, applyActionCode } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, GoogleAuthProvider, signInWithPopup, signInWithCredential, sendPasswordResetEmail, deleteUser, verifyBeforeUpdateEmail, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, linkWithCredential, verifyPasswordResetCode, confirmPasswordReset, applyActionCode } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 var S={start:100,trades:[]},JF="all",lastC=null,kT=false,balT=false,CD="B",PD="B",edit=null,uid=null,auth,db,unT,unS,unP,unC,unR,unA,ACC="main",ACCS=[{id:"main",name:"Main account"}],CV="",PV="journal",UN="",EM="",asked=false,D={res:"P",rules:false,rl:[],before:null,after:null},act="before";
 var GPEND=false;
@@ -2857,12 +2865,28 @@ else{
   }
   function gbad(id,t){$("gserr").textContent=t;var e=$(id);if(e){e.classList.add("bad");e.focus()}}
   $("ggu").onclick=function(){$("aerr").textContent="";gsuOpen(true)};
+  // Google sign-in: inside the Android app it uses the phone's Google account sheet (the app has no pop-ups);
+  // on the website it uses the normal Google pop-up
+  var gcb=null;
+  window.pmGoogleCb=function(tok,err){var f=gcb;gcb=null;if(f)f(tok,err)};
+  function gPick(){
+    if(window.AndroidApp&&typeof AndroidApp.googleSignIn==="function"){
+      return new Promise(function(res,rej){
+        gcb=function(tok,err){
+          if(err||!tok){var x=new Error(err||"failed");x.code=err==="cancelled"?"auth/popup-closed-by-user":"auth/native-"+(err||"failed");rej(x);return}
+          signInWithCredential(auth,GoogleAuthProvider.credential(tok)).then(res,rej);
+        };
+        try{AndroidApp.googleSignIn()}catch(e){gcb=null;rej(e)}
+      });
+    }
+    return signInWithPopup(auth,new GoogleAuthProvider());
+  }
   $("gback").onclick=function(){gsuOpen(false)};
   $("gsh").onclick=function(e){e.preventDefault();gsuOpen(false)};
-  function gerr(e){var c=e&&e.code?e.code:"";return c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue with Google to try again.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site and try again.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again."}
+  function gerr(e){var c=e&&e.code?e.code:"";return c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue with Google to try again.":c==="auth/native-config"?"Google sign-in is not set up in this app version yet. Please use your email and password, or update the app.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site and try again.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again."}
   $("gin").onclick=function(){
     var b=$("gin");$("aerr").textContent="";b.disabled=true;GPEND=true;
-    signInWithPopup(auth,new GoogleAuthProvider()).then(function(c){
+    gPick().then(function(c){
       var usr=c.user,fresh=usr.metadata&&usr.metadata.creationTime===usr.metadata.lastSignInTime;
       if(!fresh){GPEND=false;return}
       return get(ref(db,"users/"+usr.uid+"/profile/username")).then(function(sn){
@@ -2888,7 +2912,7 @@ else{
     if(!$("gtc").checked){$("gserr").textContent="Please agree to the Terms & Conditions to continue.";return}
     if(CHECK_KEY.indexOf("PASTE")!==0){var rcTok3="";try{rcTok3=grecaptcha.enterprise.getResponse(rcId3)}catch(e){}if(!rcTok3){$("gserr").textContent="Please tick \u201cI\u2019m not a robot\u201d first.";return}}
     var btn=$("gcont");btn.disabled=true;btn.textContent="Opening Google…";GPEND=true;
-    signInWithPopup(auth,new GoogleAuthProvider()).then(function(c){
+    gPick().then(function(c){
       var usr=c.user,hasPw=usr.providerData.some(function(p){return p.providerId==="password"});
       // give the Google account a password too, so email + password sign-in works later
       var linkP=hasPw?Promise.resolve("had"):linkWithCredential(usr,EmailAuthProvider.credential(usr.email,pv)).then(function(){return "linked"}).catch(function(e){return "fail:"+(e&&e.code?e.code:"error")});
@@ -2904,7 +2928,7 @@ else{
     }).catch(function(e){
       GPEND=false;btn.disabled=false;btn.textContent="Continue";rcReset();
       var c=e&&e.code?e.code:"";
-      $("gserr").textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue to try again.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet. Add "+location.hostname+" under Firebase, Authentication, Settings, Authorized domains.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again.";
+      $("gserr").textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Google sign-in was closed before it finished. Tap Continue to try again.":c==="auth/native-config"?"Google sign-in is not set up in this app version yet. Please use your email and password, or update the app.":c==="auth/popup-blocked"?"Your browser blocked the Google window. Allow pop-ups for this site, then tap Continue.":c==="auth/unauthorized-domain"?"This website address is not allowed for Google sign-in yet. Add "+location.hostname+" under Firebase, Authentication, Settings, Authorized domains.":"Google sign-in did not finish"+(c?" ("+c.replace("auth/","")+")":"")+". Please try again.";
     });
   };
   $("fp").onclick=function(e){e.preventDefault();var m=$("em").value.trim();authView("reset");$("fe").value=m;$("fe").focus()};
