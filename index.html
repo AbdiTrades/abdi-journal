@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://trading-journal-d2c59-default-rtdb.firebaseio.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
 <script>try{if(window.AndroidApp||/; wv\)/.test(navigator.userAgent))document.documentElement.className+=" pmapp"}catch(e){}</script>
-<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";document.documentElement.className+=pc;setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}catch(e){}</script>
+<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();document.documentElement.className+=pc;setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030303">
@@ -1100,7 +1100,8 @@ function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.styl
 window.addEventListener("resize",fitAuth);window.addEventListener("load",function(){setTimeout(fitAuth,300);setTimeout(fitAuth,1500)});
 function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"It takes about a minute.":rs?"Enter your email and we\u2019ll send you a reset link.":"Use the email you signed up with.";$("aerr").textContent="";fitAuth()}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
-function showName(){try{fillSetHead()}catch(e){}try{localStorage.setItem("pm_un",UN||"")}catch(e){}$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?"Welcome, @"+UN+" · ":""}
+function showName(){try{fillSetHead()}catch(e){}try{localStorage.setItem("pm_un",UN||"")}catch(e){}$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?pmGreet()+", @"+UN+" · ":""}
+setInterval(function(){try{if(UN)$("hi").textContent=pmGreet()+", @"+UN+" · "}catch(e){}},60000);
 function ask(o,cb){
   $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;$("dn").style.display=o.single?"none":"";
   if(o.type!=="password"){i.type="text";i.removeAttribute("autocapitalize");i.removeAttribute("autocorrect");i.removeAttribute("inputmode");i.setAttribute("autocomplete","off");i.spellcheck=false}
@@ -1131,7 +1132,8 @@ function renderAcc(){
 var PLAN=null,unPl=null;
 var unAl2=null,unNT=null;
 function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=unNT=null}
-function pmReady(){document.documentElement.classList.remove("pmin")}
+function pmReady(){var w=3000-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
+function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
 function sub(){
   unsub();TLOAD=false;
   unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();pmReady()},err);
@@ -2154,7 +2156,7 @@ function render(){
       +big("Profit factor",gl?(gp>=gl?"Above 1":"Below 1"):"—",pf,gl?(gp>=gl?"pos":"neg"):"",'<span class="pos">'+money(gp)+' won</span> / <span class="neg">'+money(gl)+' lost</span>',"")
       +'<div class="mini">'+mini.map(function(x){return '<div class="c"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>';
     var d=new Date(),hr=d.getHours(),view=document.body.classList.contains("viewer");
-    $("dhead").innerHTML='<div><h2>'+(view?"Shared journal":"Good "+(hr<12?"morning":hr<17?"afternoon":"evening")+(UN?", "+esc(UN):""))+'</h2><p>'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+'</p></div>'+(view?'':'<a class="btn" href="#new">+ Add trade</a>');
+    $("dhead").innerHTML='<div><h2>'+(view?"Shared journal":pmGreet()+(UN?", "+esc(UN):""))+'</h2><p>'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+'</p></div>'+(view?'':'<a class="btn" href="#new">+ Add trade</a>');
   })();
   var C=2*Math.PI*40,wl=dn?C*w/dn:0;
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(dn?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(dn?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(dn?Math.round(w/dn*100):0)+'%</text></svg>';
@@ -2915,7 +2917,7 @@ else{
   else onAuthStateChanged(auth,function(u){
     unsub();if(unP){unP();unP=null}if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
-    if(!u)document.documentElement.classList.remove("pmin");else setTimeout(pmReady,3500);
+    if(!u)pmReady();else setTimeout(pmReady,3500);
     try{var pws=$("spwst");if(pws){pws.textContent="";pws.style.color=""}}catch(e){}
     if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;lockClear();uid=null;HDC.clear();HDQ.length=0;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
     uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
