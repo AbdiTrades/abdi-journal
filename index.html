@@ -636,6 +636,14 @@ html body:is(*) :is(.btn:not(.gh):not(.dg):not(#so),#land.v2 .b.gd),:root[data-t
 :root:root:root:not([data-theme="sand"]),:root:root:root:not([data-theme="sand"]) #land.v2{--card:#111110;--line:#2c2a27}
 </style>
 <style>#auth #gohome{display:inline-block;margin:0 0 14px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:6px 0}#auth #gohome:hover{color:var(--ink)}</style>
+<style>/* light theme: every label dark and readable */
+:root[data-theme="sand"] .top :is(p,p b,p span,#hi,#who,.ub){color:#334155}
+:root:root[data-theme="sand"] .top #acc{color:#0f172a;background:#ffffff;border-color:#94a3b8}
+:root[data-theme="sand"] #land.v2 footer,:root[data-theme="sand"] #land.v2 footer :is(p,a,.legal,.fg a){color:#475569}
+:root[data-theme="sand"] #land.v2 footer :is(h4,.lg,b){color:#0f172a}
+:root[data-theme="sand"] #land.v2 footer .legal a{color:#92400e}
+:root[data-theme="sand"] #land.v2 .mock :is(.up,.w1,.rl i){color:#046c4e}
+</style>
 </head>
 <body>
 <div class="top"><button id="mb" aria-label="Open menu" aria-expanded="false">☰</button><div class="tt"><h1>PipsMind<span class="tj">Trade Smart. Think Precisely.</span></h1><p><span id="hi"></span>Created by <b>Abdi Trades</b> · Log each trade with before and after screenshots.</p></div><div class="tr"><div class="trr"><button type="button" class="thbtn" id="sbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="thbtn" data-theme-toggle aria-label="Switch theme" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button><select id="acc" aria-label="Trading account"></select></div><span id="who"></span></div></div>
