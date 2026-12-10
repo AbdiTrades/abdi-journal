@@ -492,7 +492,7 @@ html body .pwr .eye svg{width:20px;height:20px}
 :root[data-theme="sand"] #land.v2 .ltv .tvid{box-shadow:0 8px 28px rgba(15,23,42,.14)}
 /* intro screen: shown once per visit before the home page */
 #intro{display:none;position:fixed;inset:0;z-index:150;overflow:auto;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif}
-html.pmintro #intro{display:block}
+html.pmintro #intro{display:block}html.pmintro #auth{display:none!important}
 #intro:before{content:"";position:fixed;left:62%;top:46%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 18%,transparent),transparent);pointer-events:none}
 #intro .itop{position:relative;display:flex;align-items:center;justify-content:space-between;max-width:1280px;margin:0 auto;padding:18px 24px}
 #intro .ilg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;line-height:1;letter-spacing:-.02em}
@@ -2943,7 +2943,7 @@ document.addEventListener("click",function(e){
     cl.add("pmin");
     setTimeout(function(){
       introHide();scrollTo(0,0);
-      if(to){var f=document.createElement("button");f.setAttribute("data-lgo",to);f.style.display="none";document.body.appendChild(f);f.click();f.remove()}
+      if(to){var f=document.createElement("button");f.setAttribute("data-lgo",to);f.style.display="none";document.body.appendChild(f);f.click();f.remove()}else{landOn=true;showLand(true)}
       cl.add("pmrev");
       setTimeout(function(){cl.remove("pmin");window.__introBusy=false;setTimeout(function(){cl.remove("pmrev")},800)},150);
     },1700);return}
@@ -2958,7 +2958,7 @@ window.addEventListener("hashchange",function(){
   if($("auth").style.display==="none")return;
   var k=location.hash.slice(1);
   if(k==="signin"||k==="signup"){landOn=false;showLand(false);authView(k)}
-  else if(!k){landOn=true;showLand(true)}
+  else if(!k){landOn=false;showLand(false);try{sessionStorage.removeItem("pm_intro")}catch(e){}scrollTo(0,0);document.documentElement.classList.add("pmintro")}
 });
 /* ---- pages opened from email links (reset password, confirm email) ---- */
 function actionPage(){
