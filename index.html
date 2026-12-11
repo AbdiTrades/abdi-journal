@@ -1101,7 +1101,7 @@ function lockShow(){
   if(!LK||VIEWER_)return;LTRY=0;LIN="";$("lerr").textContent="";$("lpw").value="";
   var un="";try{un=localStorage.getItem("pm_un")||""}catch(e){}
   var pw=LK.m==="pw";$("lock").classList.toggle("pw",pw);
-  $("lku").textContent=(un?"@"+un+" · ":"")+(pw?"enter your password to unlock":"enter your PIN to unlock");
+  $("lku").textContent=(un?un+" · ":"")+(pw?"enter your password to unlock":"enter your PIN to unlock");
   ldraw();$("lock").classList.add("on");
   if(pw)setTimeout(function(){try{$("lpw").focus()}catch(e){}},150);
 }
@@ -1234,9 +1234,9 @@ function fitAuth(){var b=document.querySelector("#auth .ab");if(!b)return;b.styl
 window.addEventListener("resize",fitAuth);window.addEventListener("load",function(){setTimeout(fitAuth,300);setTimeout(fitAuth,1500)});
 function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"up":"in";$("f-in").style.display=(up||rs)?"none":"";$("f-up").style.display=up?"":"none";$("f-fp").style.display=rs?"":"none";$("fpok").style.display="none";$("asub").textContent=up?"It takes about a minute.":rs?"Enter your email and we\u2019ll send you a reset link.":"Use the email you signed up with.";$("aerr").textContent="";fitAuth()}
 function validName(n){return /^[A-Za-z0-9_]{3,20}$/.test(n)}
-function showName(){try{fillSetHead()}catch(e){}try{if(UN||!uid)localStorage.setItem("pm_un",UN||"")}catch(e){}$("who").textContent=UN?"@"+UN:EM;$("hi").textContent=UN?pmGreet()+", @"+UN:"";dGreet()}
-function dGreet(){try{var e=document.querySelector("#dhead h2");if(e&&UN&&!/^Shared/.test(e.textContent))e.textContent=pmGreet()+", @"+UN}catch(x){}}
-setInterval(function(){try{if(UN){$("hi").textContent=pmGreet()+", @"+UN;dGreet()}}catch(e){}},60000);
+function showName(){try{fillSetHead()}catch(e){}try{if(UN||!uid)localStorage.setItem("pm_un",UN||"")}catch(e){}$("who").textContent=UN?UN:EM;$("hi").textContent=UN?pmGreet()+", "+UN:"";dGreet()}
+function dGreet(){try{var e=document.querySelector("#dhead h2");if(e&&UN&&!/^Shared/.test(e.textContent))e.textContent=pmGreet()+", "+UN}catch(x){}}
+setInterval(function(){try{if(UN){$("hi").textContent=pmGreet()+", "+UN;dGreet()}}catch(e){}},60000);
 function ask(o,cb){
   $("dt").textContent=o.t;$("dm").textContent=o.m||"";var i=$("di");i.style.display=o.input?"":"none";i.value=o.val||"";i.maxLength=o.max||21;$("dn").style.display=o.single?"none":"";
   if(o.type!=="password"){i.type="text";i.removeAttribute("autocapitalize");i.removeAttribute("autocorrect");i.removeAttribute("inputmode");i.setAttribute("autocomplete","off");i.spellcheck=false}
@@ -1409,7 +1409,7 @@ $("lkoff").onclick=function(){
       sendReset(m).then(function(){st.style.color="var(--win)";st.textContent="✓ Link sent to "+m+". It is valid for a short time."}).catch(function(e){st.style.color="var(--loss)";st.textContent="Could not send the link. Try again shortly."})});
   };
 })();
-function fillSetHead(){try{var n=UN||"",e=(auth.currentUser&&auth.currentUser.email)||EM||"";$("spn").textContent=n?"@"+n:e;$("spe").textContent=e;$("spun2").textContent=n?"@"+n:"Not set";$("sav").textContent=(n||e||"?").charAt(0)}catch(x){}}
+function fillSetHead(){try{var n=UN||"",e=(auth.currentUser&&auth.currentUser.email)||EM||"";$("spn").textContent=n?n:e;$("spe").textContent=e;$("spun2").textContent=n?n:"Not set";$("sav").textContent=(n||e||"?").charAt(0)}catch(x){}}
 
 (function(){var j=$("gjump");if(!j)return;j.addEventListener("click",function(e){var a=e.target.closest("[data-g]");if(!a)return;e.preventDefault();var t=document.getElementById("g-"+a.getAttribute("data-g"));if(t){t.scrollIntoView({behavior:"smooth",block:"start"});var d=t.querySelector("details");if(d)d.open=true}})})();
 
@@ -2304,7 +2304,7 @@ function render(){
       +big("Profit factor",gl?(gp>=gl?"Above 1":"Below 1"):"—",pf,gl?(gp>=gl?"pos":"neg"):"",'<span class="pos">'+money(gp)+' won</span> / <span class="neg">'+money(gl)+' lost</span>',"")
       +'<div class="mini">'+mini.map(function(x){return '<div class="c"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("")+'</div>';
     var d=new Date(),hr=d.getHours(),view=document.body.classList.contains("viewer");
-    $("dhead").innerHTML='<div><h2>'+(view?"Shared journal":pmGreet()+(UN?", @"+esc(UN):""))+'</h2><p>'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+'</p></div>'+(view?'':'<a class="btn" href="#new">+ Add trade</a>');
+    $("dhead").innerHTML='<div><h2>'+(view?"Shared journal":pmGreet()+(UN?", "+esc(UN):""))+'</h2><p>'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+'</p></div>'+(view?'':'<a class="btn" href="#new">+ Add trade</a>');
   })();
   var C=2*Math.PI*40,wl=dn?C*w/dn:0;
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(dn?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(dn?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(dn?Math.round(w/dn*100):0)+'%</text></svg>';
