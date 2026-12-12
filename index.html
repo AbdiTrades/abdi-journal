@@ -3311,7 +3311,7 @@ function build(){var u=me();
   var msg="I use PipsMind to journal my trades and review them. Try it here: "+link;
   document.getElementById("rfw").href="https://wa.me/?text="+encodeURIComponent(msg);
   document.getElementById("rfe").href="mailto:?subject="+encodeURIComponent("Try PipsMind, a trading journal")+"&body="+encodeURIComponent(msg);
-  document.getElementById("rfs").style.display=navigator.share?"":"none"}
+  document.getElementById("rfs").style.display=(navigator.share||(window.AndroidApp&&typeof AndroidApp.shareText==="function"))?"":"none"}
 function open(){build();m.classList.add("on");setTimeout(function(){try{link?inp.focus({preventScroll:true}):0;link&&inp.select()}catch(e){}},60)}
 function close(){m.classList.remove("on")}
 function copy(){if(!link)return;var done=function(){say("Link copied")},fb=function(){try{inp.focus();inp.select();inp.setSelectionRange(0,999);document.execCommand("copy")?done():say("Press and hold the link to copy it")}catch(e){say("Press and hold the link to copy it")}};
@@ -3323,7 +3323,7 @@ document.getElementById("rfx").addEventListener("click",close);
 m.addEventListener("click",function(e){if(e.target===m)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on"))close()});
 document.getElementById("rfc").addEventListener("click",copy);
-document.getElementById("rfs").addEventListener("click",function(){if(!link)return;navigator.share({title:"PipsMind",text:"I use PipsMind to journal my trades and review them.",url:link}).catch(function(){})});
+document.getElementById("rfs").addEventListener("click",function(){if(!link)return;var tx="I use PipsMind to journal my trades and review them. Try it here: "+link;if(window.AndroidApp&&typeof AndroidApp.shareText==="function"){try{AndroidApp.shareText(tx);return}catch(e){}}if(navigator.share)navigator.share({title:"PipsMind",text:"I use PipsMind to journal my trades and review them.",url:link}).catch(function(){})});
 inp.addEventListener("focus",function(){inp.select()});
 })()</script>
 </body>
