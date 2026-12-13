@@ -2229,7 +2229,7 @@ function protectViewer(){
   var sh=$("shield"),hold=null;
   var LK="pm_lock_"+VIEWER,strikes=0;
   function lockNow(why){
-    VLOCK=true;try{localStorage.setItem(LK,"1")}catch(e){}
+    VLOCK=true;try{localStorage.setItem(LK,String(why||"A screenshot or recording attempt was detected."))}catch(e){}
     clearTimeout(hold);
     [].forEach.call(document.querySelectorAll("img"),function(i){i.removeAttribute("src")});
     var lb=$("lb");if(lb)lb.style.display="none";
@@ -2240,12 +2240,10 @@ function protectViewer(){
   function strike(hard,why){
     if(VLOCK)return;
     if(hard){lockNow(why);return}
-    strikes++;
-    if(strikes>=3){lockNow("You left the page several times while viewing.");return}
     sh.firstChild.textContent="Hidden for privacy";
   }
   window.pmCaptured=function(){strike(true,"A screenshot was detected.")};
-  try{if(localStorage.getItem(LK)==="1"){lockNow("This link was closed because of a screenshot or recording attempt.");return}}catch(e){}
+  try{var sv=localStorage.getItem(LK);if(sv==="1")localStorage.removeItem(LK);else if(sv){lockNow(sv);return}}catch(e){}
   var OK="pm_opens_"+VIEWER,n=0;
   try{n=+localStorage.getItem(OK)||0;if(!sessionStorage.getItem(OK)){n++;localStorage.setItem(OK,String(n));sessionStorage.setItem(OK,"1")}}catch(e){}
   VOPEN=n;
@@ -2266,12 +2264,12 @@ function protectViewer(){
     if(k==="printscreen"||k==="snapshot"){strike(true,"A screenshot attempt was detected.");hide(2500);try{navigator.clipboard&&navigator.clipboard.writeText("Screenshots are disabled for shared journals.")}catch(x){}e.preventDefault();return}
     if(e.metaKey&&e.shiftKey&&(k==="3"||k==="4"||k==="5"||k==="s")){strike(true,"A screenshot attempt was detected.");hide(2500);e.preventDefault();return}
     if(e.shiftKey&&e.key==="S"&&e.metaKey){hide(2500);return}
-    if(mod&&(k==="p"||k==="s")){strike(true,"Printing or saving is not allowed.");e.preventDefault();return}
+    if(mod&&(k==="p"||k==="s")){hide(1500);e.preventDefault();return}
     if(mod&&(k==="u"||k==="c"||k==="a")){e.preventDefault();return}
     if(k==="f12"||(mod&&e.shiftKey&&(k==="i"||k==="j"||k==="c"))){e.preventDefault()}
   },true);
   document.addEventListener("keyup",function(e){if((e.key||"").toLowerCase()==="printscreen"){strike(true,"A screenshot attempt was detected.");hide(2500);try{navigator.clipboard&&navigator.clipboard.writeText(" ")}catch(x){}}});
-  window.addEventListener("beforeprint",function(){strike(true,"Printing is not allowed.");hide()});window.addEventListener("afterprint",function(){setTimeout(show,300)});
+  window.addEventListener("beforeprint",function(){hide()});window.addEventListener("afterprint",function(){setTimeout(show,300)});
 }
 function startViewer(){
   protectViewer();
