@@ -14,7 +14,8 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>try{var _t=localStorage.getItem("pm_theme");if(_t==="sand")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script><title>PipsMind — Trade Smart. Think Precisely.</title>
+<script>try{var _t=localStorage.getItem("pm_theme");if(_t==="sand")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+<script>try{var _h=sessionStorage.getItem("pm_rfh");if(_h!==null){sessionStorage.removeItem("pm_rfh");if(_h&&!location.hash&&/^#[a-z]{3,12}$/.test(_h))history.replaceState(null,"",location.pathname+location.search+_h)}}catch(e){}</script><title>PipsMind — Trade Smart. Think Precisely.</title>
 <style>
 :root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#667085;--line:#d9e0ea;--navy:#0b1f3a;--gold:#c9a227;--win:#1b7a4b;--loss:#b3261e;--winbg:#dcf2e4;--lossbg:#f9dedb;--open:#fff3c4;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -785,6 +786,15 @@ html .sav.nop{box-shadow:0 0 0 2px #fbbd23}
   .tjb{display:inline}
 }
 </style>
+<style>
+#pvw{position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#pvw.on{display:flex}
+#pvw img{max-width:min(92vw,560px);max-height:80vh;width:auto;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #fbbd23;box-shadow:0 20px 70px rgba(0,0,0,.6)}
+#pvw button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font-size:18px;cursor:pointer}
+.sav:not(.nop){cursor:zoom-in}
+.pav img,.sav img{-webkit-user-drag:none;user-select:none}
+@media print{#pvw{display:none!important}}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><svg viewBox="150 100 200 310"><g class="pg pf"><rect x="193" y="109" width="13" height="48" rx="6.5"/><rect x="193" y="348" width="13" height="54" rx="6.5"/><path fill-rule="evenodd" d="M187 152H277C309 152 335 178 335 210C335 242 309 268 277 268H222V343Q222 353 212 353H187Q177 353 177 343V162Q177 152 187 152ZM222 197V238H270C281 238 290 229 290 217.500C290 206 281 197 270 197Z"/></g><path class="pl" pathLength="1" d="M187 152H277C309 152 335 178 335 210C335 242 309 268 277 268H222V343Q222 353 212 353H187Q177 353 177 343V162Q177 152 187 152ZM222 197V238H270C281 238 290 229 290 217.500C290 206 281 197 270 197Z"/><g class="pk pc pc1"><rect x="253" y="344" width="7" height="51"/><rect x="244" y="361" width="24" height="26" rx="4"/></g><g class="pk pc pc2"><rect x="283" y="326" width="7" height="62"/><rect x="275" y="339" width="23" height="42" rx="4"/></g><g class="pk pc pc3"><rect x="313" y="298" width="7" height="85"/><rect x="305" y="315" width="24" height="60" rx="4"/></g></svg><div class="sl"><b style="--i:0">P</b><b style="--i:1">i</b><b style="--i:2">p</b><b style="--i:3">s</b><b style="--i:4">M</b><b style="--i:5">i</b><b style="--i:6">n</b><b style="--i:7">d</b></div><div class="sm" id="spm">Opening shared journal…</div></div>
@@ -1289,22 +1299,26 @@ function setAvatars(){
   var b=$("spph");if(b)b.textContent=PHOTO?"Change photo":"Add photo";
 }
 function applyPhoto(v){
-  PHOTO=(typeof v==="string"&&v.length<400000&&PCK.test(v))?v:"";
+  PHOTO=(typeof v==="string"&&v.length<500000&&PCK.test(v))?v:"";
   try{if(PHOTO&&uid)localStorage.setItem("pm_photo",PHOTO);else if(!PHOTO)localStorage.removeItem("pm_photo")}catch(e){}
   setAvatars();
 }
 try{var c0=localStorage.getItem("pm_photo");if(c0&&localStorage.getItem("pm_in")&&PCK.test(c0))PHOTO=c0}catch(e){}
 var PS=280,PC={img:null,s:1,min:1,ox:0,oy:0,drag:null};
-function pcDraw(){var c=$("pcc"),x=c.getContext("2d");x.fillStyle="#0b0b0b";x.fillRect(0,0,PS,PS);if(PC.img)x.drawImage(PC.img,PC.ox,PC.oy,PC.img.width*PC.s,PC.img.height*PC.s)}
+function pcDraw(){var c=$("pcc"),x=c.getContext("2d");x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.fillStyle="#0b0b0b";x.fillRect(0,0,PS,PS);if(PC.img)x.drawImage(PC.img,PC.ox,PC.oy,PC.img.width*PC.s,PC.img.height*PC.s)}
 function pcClamp(){var w=PC.img.width*PC.s,h=PC.img.height*PC.s;PC.ox=Math.min(0,Math.max(PS-w,PC.ox));PC.oy=Math.min(0,Math.max(PS-h,PC.oy))}
 function pcZoom(z){var old=PC.s,c=PS/2;PC.s=PC.min*(1+z/100*3);var k=PC.s/old;PC.ox=c-(c-PC.ox)*k;PC.oy=c-(c-PC.oy)*k;pcClamp();pcDraw()}
-function pcOpen(img){PC.img=img;PC.min=Math.max(PS/img.width,PS/img.height);PC.s=PC.min;PC.ox=(PS-img.width*PC.s)/2;PC.oy=(PS-img.height*PC.s)/2;$("pcz").value=0;$("pcerr").textContent="";$("pcs").disabled=false;$("pcs").textContent="Save photo";pcDraw();$("pcm").classList.add("on")}
+function pcShrink(img,max){var w=img.width,h=img.height,m=Math.max(w,h);if(m<=max)return img;var src=img;while(m>max){var k=Math.max(max/m,.5),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(src,0,0,c.width,c.height);src=c;w=c.width;h=c.height;m=Math.max(w,h)}return src}
+function pcOpen(img){PC.img=pcShrink(img,2000);PC.min=Math.max(PS/PC.img.width,PS/PC.img.height);PC.s=PC.min;PC.ox=(PS-PC.img.width*PC.s)/2;PC.oy=(PS-PC.img.height*PC.s)/2;$("pcz").value=0;$("pcerr").textContent="";$("pcs").disabled=false;$("pcs").textContent="Save photo";pcDraw();$("pcm").classList.add("on")}
 function pcClose(){$("pcm").classList.remove("on");PC.img=null}
 function pcOut(){
-  var q=.86,size=320,o=document.createElement("canvas");o.width=o.height=size;var x=o.getContext("2d"),f=size/PS;
-  x.fillStyle="#0b0b0b";x.fillRect(0,0,size,size);x.drawImage(PC.img,PC.ox*f,PC.oy*f,PC.img.width*PC.s*f,PC.img.height*PC.s*f);
-  var d=o.toDataURL("image/jpeg",q);
-  if(d.length>140000){d=o.toDataURL("image/jpeg",.7)}
+  var size=512,o=document.createElement("canvas");o.width=o.height=size;var x=o.getContext("2d"),f=size/PS;
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+  x.fillStyle="#0b0b0b";x.fillRect(0,0,size,size);
+  x.drawImage(PC.img,PC.ox*f,PC.oy*f,PC.img.width*PC.s*f,PC.img.height*PC.s*f);
+  var d=o.toDataURL("image/jpeg",.92);
+  if(d.length>300000)d=o.toDataURL("image/jpeg",.82);
+  if(d.length>300000)d=o.toDataURL("image/jpeg",.7);
   return d;
 }
 (function(){
@@ -1336,6 +1350,9 @@ function pcOut(){
     im.src=url;
   };
   $("sprm").onclick=function(){if(!uid)return;set(ref(db,"users/"+uid+"/profile/photo"),null).then(function(){msg("Profile photo removed.")}).catch(err)};
+  $("sav").onclick=function(){if(PHOTO){$("pvwi").src=PHOTO;$("pvw").classList.add("on")}};
+  $("pvw").addEventListener("click",function(){this.classList.remove("on")});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")$("pvw").classList.remove("on")});
   $("pav").onclick=function(){go("settings");setTimeout(function(){var b=document.querySelector('[data-st="acct"]');if(b)b.click()},60)};
 })();
 setAvatars();
@@ -3080,7 +3097,7 @@ document.addEventListener("click",function(e){
 });
 try{if(window.AndroidApp&&typeof AndroidApp.googleSignIn!=="function"){["ggu","gin"].forEach(function(id){var g=document.getElementById(id);if(!g)return;g.style.display="none";var p=g.previousElementSibling;if(p&&p.className==="gor")p.style.display="none";var n=g.nextElementSibling;if(n&&n.tagName==="P")n.style.display="none"})}}catch(e){}
 try{if(window.AndroidApp){[].forEach.call(document.querySelectorAll("#dlapp,#la,.lm a[data-scroll=la],#lmenu a[data-scroll=la]"),function(x){x.style.display="none"})}}catch(e){}
-try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{msg("Refreshing\u2026")}catch(_){}try{drawer(false)}catch(_){}AndroidApp.refresh()})}}}catch(e){}
+try{if(window.AndroidApp&&typeof AndroidApp.refresh==="function"){var rf=document.getElementById("rfapp");if(rf){rf.style.display="";rf.addEventListener("click",function(e){e.preventDefault();try{msg("Refreshing\u2026")}catch(_){}try{drawer(false)}catch(_){}try{sessionStorage.setItem("pm_rfh",location.hash||"")}catch(_){}try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}try{AndroidApp.refresh()}catch(_){}setTimeout(function(){try{location.reload()}catch(_){}},1500)})}}}catch(e){}
 
 /* silent auto-update: fetch the newest page in the background and reload when it changed */
 (function(){
@@ -3440,5 +3457,5 @@ document.getElementById("rfc").addEventListener("click",copy);
 document.getElementById("rfs").addEventListener("click",function(){if(!link)return;var tx="I use PipsMind to journal my trades and review them. Try it here: "+link;if(window.AndroidApp&&typeof AndroidApp.shareText==="function"){try{AndroidApp.shareText(tx);return}catch(e){}}if(navigator.share)navigator.share({title:"PipsMind",text:"I use PipsMind to journal my trades and review them.",url:link}).catch(function(){})});
 inp.addEventListener("focus",function(){inp.select()});
 })()</script>
-<div id="pcm" role="dialog" aria-modal="true" aria-labelledby="pct"><div class="pcc"><h3 id="pct">Profile photo</h3><p class="pcs">Drag the picture to place it. Use the slider to zoom.</p><div class="pcw"><canvas id="pcc" width="280" height="280"></canvas></div><div class="pcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg><input type="range" id="pcz" min="0" max="100" value="0" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true" class="pbig"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg></div><div class="pca"><button type="button" class="btn gh" id="pcx">Cancel</button><button type="button" class="btn" id="pcs">Save photo</button></div><div class="nc" id="pcerr" style="min-height:18px;margin-top:8px;text-align:center"></div></div></div></body>
+<div id="pcm" role="dialog" aria-modal="true" aria-labelledby="pct"><div class="pcc"><h3 id="pct">Profile photo</h3><p class="pcs">Drag the picture to place it. Use the slider to zoom.</p><div class="pcw"><canvas id="pcc" width="560" height="560"></canvas></div><div class="pcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg><input type="range" id="pcz" min="0" max="100" value="0" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true" class="pbig"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg></div><div class="pca"><button type="button" class="btn gh" id="pcx">Cancel</button><button type="button" class="btn" id="pcs">Save photo</button></div><div class="nc" id="pcerr" style="min-height:18px;margin-top:8px;text-align:center"></div></div></div><div id="pvw" role="dialog" aria-modal="true" aria-label="Profile photo"><img id="pvwi" alt="Your profile photo" draggable="false"><button type="button" id="pvwx" aria-label="Close">✕</button></div></body>
 </html>
