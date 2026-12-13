@@ -1265,7 +1265,7 @@ function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"
 /* ---- profile photo ---- */
 var PHOTO="",unPh=null,PCK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 function setAvatars(){
-  var l=(UN||EM||"?").charAt(0).toUpperCase();
+  var nm=UN;if(!nm){try{nm=localStorage.getItem("pm_un")||""}catch(e){nm=""}}var l=(nm||EM||"?").charAt(0).toUpperCase();
   ["pavl","savl"].forEach(function(i){var e=$(i);if(e){e.textContent=l;e.style.display=PHOTO?"none":""}});
   ["pavi","savi"].forEach(function(i){var e=$(i);if(!e)return;if(PHOTO){e.src=PHOTO;e.hidden=false}else{e.removeAttribute("src");e.hidden=true}});
   var r=$("sprm");if(r)r.style.display=PHOTO?"":"none";
