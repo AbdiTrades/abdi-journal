@@ -896,6 +896,19 @@ body.viewer .po,body.viewer #v-posts,body.viewer #pnm{display:none!important}
 .hbur .hrt{width:100%;height:100%;fill:#ef4444;stroke:#ef4444;stroke-width:1;filter:drop-shadow(0 4px 14px rgba(239,68,68,.55))}
 @keyframes hbur{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.1) translateY(-20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.plk.on .hrt,.hbur{animation:none}}
+#piv{position:fixed;inset:0;z-index:72;background:#000;display:none}
+#piv.on{display:block}
+#piv .pvs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#piv #pivi{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;will-change:transform;background:#fff;image-rendering:auto;-webkit-user-drag:none}
+#piv #pvx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+#piv .pvbar{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:26px;background:rgba(20,20,20,.82);border:1px solid rgba(255,255,255,.2);z-index:2}
+#piv .pvbar button{min-width:40px;height:40px;border-radius:20px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;padding:0 10px}
+#piv .pvbar button:last-child{font-size:13px}#piv .pvbar button:hover{background:rgba(255,255,255,.14)}
+#piv .pvbar span{min-width:52px;text-align:center;color:#ddd;font-size:13px}
+#piv #pvhd{position:absolute;left:14px;top:max(22px,env(safe-area-inset-top));padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.6);color:#fbbd23;font-size:12px;z-index:2}
+#piv #pvhd[hidden]{display:none}
+#piv .pvh{position:absolute;left:0;right:0;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 58px);text-align:center;color:rgba(255,255,255,.55);font-size:12px;pointer-events:none;z-index:1}
+@media print{#piv{display:none!important}}
 </style>
 </head>
 <body>
@@ -1462,7 +1475,7 @@ function pBadge(){var u=pUnread(),w=pNewCount(),n=u+w,t=n>99?"99+":String(n),tu=
 function pCount(){var c=$("pcnt"),t=$("ptx");if(c&&t)c.textContent=t.value.length+"/500"}
 function pErr(t){var e=$("perr");if(e)e.textContent=t||""}
 function pEnc(im,max,q,lim){var w=im.width,h=im.height,m=Math.max(w,h),k=m>max?max/m:1,c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.35){q-=.08;d=c.toDataURL("image/jpeg",q)}return d.length>lim+10000?null:d}
-function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var f=pEnc(im,1200,.82,330000),t=pEnc(im,520,.72,70000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
+function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var f=pEnc(im,1600,.86,600000),t=pEnc(im,520,.72,70000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
 function pClearComp(){$("ptx").value="";PIMG=null;$("pimw").hidden=true;$("pimg").removeAttribute("src");$("psug").innerHTML="";pCount()}
 function pSend(){
  if(!uid)return;if(!UN){pErr("Choose your username first.");try{askName()}catch(e){}return}
@@ -1518,7 +1531,31 @@ function pLazy(){var els=[].slice.call(document.querySelectorAll("#pfeed .pim[da
  els.slice(0,6).forEach(function(e){pThumb(e.getAttribute("data-img"),e)});els=els.slice(6);if(!els.length)return;
  if(!("IntersectionObserver" in window)){els.forEach(function(e){pThumb(e.getAttribute("data-img"),e)});return}
  if(PIO)PIO.disconnect();PIO=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){PIO.unobserve(x.target);pThumb(x.target.getAttribute("data-img"),x.target)}})},{rootMargin:"1400px"});els.forEach(function(e){PIO.observe(e)})}
-function pFull(id,thumb){var v=$("pvwi");v.src=PFULL[id]||thumb;$("pvw").classList.add("on");if(PFULL[id])return;get(ref(db,"postimgs/"+id)).then(function(sn){var x=sn.val(),d=x&&x.d;if(d&&PCK.test(d)){PFULL[id]=d;if($("pvw").classList.contains("on")&&$("pvwi").src===thumb)$("pvwi").src=d}}).catch(function(){})}
+var PZ={s:1,x:0,y:0,pts:{},d0:0,s0:1,mv:false,lt:0,id:""};
+function pzApply(){var i=$("pivi");if(!i)return;i.style.transform="translate("+PZ.x+"px,"+PZ.y+"px) scale("+PZ.s+")";i.style.cursor=PZ.s>1?"grab":"zoom-in";$("pvzl").textContent=Math.round(PZ.s*100)+"%"}
+function pzClamp(){var i=$("pivi"),w=i.offsetWidth*PZ.s,h=i.offsetHeight*PZ.s,mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);PZ.x=Math.max(-mx,Math.min(mx,PZ.x));PZ.y=Math.max(-my,Math.min(my,PZ.y))}
+function pzTo(ns,px,py){ns=Math.max(1,Math.min(6,ns));var k=ns/PZ.s;PZ.x=px-(px-PZ.x)*k;PZ.y=py-(py-PZ.y)*k;PZ.s=ns;if(ns===1){PZ.x=0;PZ.y=0}pzClamp();pzApply()}
+function pFull(id,thumb){PZ={s:1,x:0,y:0,pts:{},d0:0,s0:1,mv:false,lt:0,id:id};var i=$("pivi");i.src=PFULL[id]||thumb;pzApply();$("piv").classList.add("on");document.body.style.overflow="hidden";
+ var hd=$("pvhd");hd.hidden=!!PFULL[id];
+ if(PFULL[id])return;get(ref(db,"postimgs/"+id)).then(function(sn){var x=sn.val(),d=x&&x.d;if(d&&PCK.test(d)){PFULL[id]=d;if(PZ.id===id&&$("piv").classList.contains("on")){var im=new Image();im.onload=function(){if(PZ.id===id)$("pivi").src=d;hd.hidden=true};im.src=d}}else hd.hidden=true}).catch(function(){hd.hidden=true})}
+function pivClose(){$("piv").classList.remove("on");document.body.style.overflow="";PZ.id=""}
+function pivInit(){
+ var st=$("pvs");if(!st)return;
+ $("pvx").onclick=pivClose;$("pvzi").onclick=function(){pzTo(PZ.s*1.6,0,0)};$("pvzo").onclick=function(){pzTo(PZ.s/1.6,0,0)};$("pvzr").onclick=function(){pzTo(1,0,0)};
+ function rel(e){return{x:e.clientX-innerWidth/2,y:e.clientY-innerHeight/2}}
+ st.addEventListener("wheel",function(e){e.preventDefault();var p=rel(e);pzTo(PZ.s*(e.deltaY<0?1.2:1/1.2),p.x,p.y)},{passive:false});
+ st.addEventListener("pointerdown",function(e){try{st.setPointerCapture(e.pointerId)}catch(x){}PZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};PZ.mv=false;var ids=Object.keys(PZ.pts);if(ids.length===2){var a=PZ.pts[ids[0]],b=PZ.pts[ids[1]];PZ.d0=Math.hypot(a.x-b.x,a.y-b.y);PZ.s0=PZ.s}});
+ st.addEventListener("pointermove",function(e){var o=PZ.pts[e.pointerId];if(!o)return;var ids=Object.keys(PZ.pts);
+  if(ids.length===2){PZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=PZ.pts[ids[0]],b=PZ.pts[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(PZ.d0>0){PZ.mv=true;pzTo(PZ.s0*d/PZ.d0,(a.x+b.x)/2-innerWidth/2,(a.y+b.y)/2-innerHeight/2)}return}
+  var dx=e.clientX-o.x,dy=e.clientY-o.y;PZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(PZ.s>1&&(Math.abs(dx)+Math.abs(dy)>0)){PZ.mv=true;PZ.x+=dx;PZ.y+=dy;pzClamp();pzApply()}});
+ function up(e){var had=PZ.pts[e.pointerId];delete PZ.pts[e.pointerId];if(!had||PZ.mv)return;if(Object.keys(PZ.pts).length)return;
+  var now=Date.now();if(now-PZ.lt<300){PZ.lt=0;var p=rel(e);pzTo(PZ.s>1.05?1:2.5,p.x,p.y);return}PZ.lt=now;
+  if(e.target===st&&PZ.s<=1.05)setTimeout(function(){if(PZ.lt&&Date.now()-PZ.lt>=290){PZ.lt=0;pivClose()}},310)}
+ st.addEventListener("pointerup",up);st.addEventListener("pointercancel",function(e){delete PZ.pts[e.pointerId]});
+ document.addEventListener("keydown",function(e){if(!$("piv").classList.contains("on"))return;if(e.key==="Escape")pivClose();else if(e.key==="+"||e.key==="=")pzTo(PZ.s*1.4,0,0);else if(e.key==="-")pzTo(PZ.s/1.4,0,0);else if(e.key==="0")pzTo(1,0,0)});
+ window.addEventListener("hashchange",function(){if($("piv").classList.contains("on"))pivClose()});
+}
 function pOpenThread(id){POPEN[id]=true;if(!PUNS[id]){PUNS[id]=onValue(ref(db,"postcomments/"+id),function(sn){PCM[id]=sn.val()||{};pKnow();if(POPEN[id])pRender()},function(){PCM[id]={};pRender()})}pRender()}
 function pCloseThread(id){delete POPEN[id];pRender()}
 function pCin(id){return document.querySelector('textarea[data-cin="'+id+'"]')}
@@ -1575,6 +1612,7 @@ function pInit(){
  document.addEventListener("pointerdown",pUnlock,{once:true,passive:true});
  pSndUi();$("psnd").onclick=function(){PSND=!PSND;try{localStorage.setItem("pm_psound",PSND?"1":"0")}catch(e){}pSndUi();if(PSND)pChime()};
  $("pbn").addEventListener("click",function(e){var b=this;if(e.target.closest("#pbx")){b.classList.remove("on");return}var id=b.getAttribute("data-pid");b.classList.remove("on");if(id)pJump(id);else go("posts")});
+ pivInit();
  $("pnbtn").onclick=pNOpen;$("pnx").onclick=pNClose;
  $("pnm").addEventListener("click",function(e){if(e.target===this)pNClose();var r=e.target.closest(".pe");if(r&&r.getAttribute("data-pid"))pJump(r.getAttribute("data-pid"))});
  $("pncl").onclick=function(){if(!uid)return;remove(ref(db,"notifs/"+uid)).then(function(){PN={};pBadge();pNList()}).catch(function(e){popErr("Could not clear",e)})};
@@ -3101,6 +3139,7 @@ window.appBack=function(){
   if($("dlg").classList.contains("on")){$("dn").click();return true}
   var tc=$("tcm");if(tc&&getComputedStyle(tc).display!=="none"){var x=$("tcx");if(x)x.click();return true}
   if($("dr").classList.contains("on")){drawer(false);return true}
+  var pvv=$("piv");if(pvv&&pvv.classList.contains("on")){pivClose();return true}
   var pnm=$("pnm");if(pnm&&pnm.classList.contains("on")){pNClose();return true}
   var v=location.hash.slice(1);
   if(!uid){if(v==="signup"||v==="reset"){authView("signin");return true}return false}
@@ -3800,5 +3839,6 @@ inp.addEventListener("focus",function(){inp.select()});
 })()</script>
 <div id="pcm" role="dialog" aria-modal="true" aria-labelledby="pct"><div class="pcc"><h3 id="pct">Profile photo</h3><p class="pcs">Drag the picture to place it. Use the slider to zoom.</p><div class="pcw"><canvas id="pcc" width="560" height="560"></canvas></div><div class="pcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg><input type="range" id="pcz" min="0" max="100" value="0" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true" class="pbig"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg></div><div class="pca"><button type="button" class="btn gh" id="pcx">Cancel</button><button type="button" class="btn" id="pcs">Save photo</button></div><div class="nc" id="pcerr" style="min-height:18px;margin-top:8px;text-align:center"></div></div></div><div id="pvw" role="dialog" aria-modal="true" aria-label="Profile photo"><img id="pvwi" alt="Your profile photo" draggable="false"><button type="button" id="pvwx" aria-label="Close">✕</button></div><div id="okp" role="alertdialog" aria-modal="true" aria-labelledby="okpt" aria-describedby="okps"><div class="okc"><div class="oki" aria-hidden="true"><svg class="okck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="okx" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></div><h3 id="okpt"></h3><p id="okps"></p><div class="oka"><button type="button" class="btn gh" id="okp2" style="display:none"></button><button type="button" class="btn" id="okp1">OK</button></div><i class="okbar" id="okbar"></i></div></div><div id="pnm" role="dialog" aria-modal="true" aria-labelledby="pnt"><div class="pnc2"><div class="pnh"><h3 id="pnt">Mentions and replies</h3><button type="button" id="pnx" aria-label="Close">✕</button></div><div id="pnl"></div><div class="pna"><button type="button" class="btn gh sm" id="pncl">Clear all</button></div></div></div>
 
-<div id="pbn" role="status" aria-live="polite"><span class="pbi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="pbm"><b id="pbt"></b><span id="pbs"></span></div><button type="button" id="pbx" aria-label="Dismiss">✕</button></div></body>
+<div id="pbn" role="status" aria-live="polite"><span class="pbi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="pbm"><b id="pbt"></b><span id="pbs"></span></div><button type="button" id="pbx" aria-label="Dismiss">✕</button></div>
+<div id="piv" role="dialog" aria-modal="true" aria-label="Chart viewer"><div class="pvs" id="pvs"><img id="pivi" alt="Chart" draggable="false"></div><div class="pvbar"><button type="button" id="pvzo" aria-label="Zoom out">−</button><span id="pvzl">100%</span><button type="button" id="pvzi" aria-label="Zoom in">+</button><button type="button" id="pvzr" aria-label="Reset zoom">Reset</button></div><button type="button" id="pvx" aria-label="Close">✕</button><div id="pvhd">Loading HD…</div><div class="pvh">Pinch or scroll to zoom · double-tap to zoom in · drag to move</div></div></body>
 </html>
