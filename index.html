@@ -869,6 +869,15 @@ html .sav.nop{box-shadow:0 0 0 2px #fbbd23}
 body.viewer .po,body.viewer #v-posts,body.viewer #pnm{display:none!important}
 @media print{#v-posts,#pnm{display:none!important}}
 .pek{width:100%;margin:6px 0 2px;min-height:56px;resize:vertical}
+.phb{display:flex;gap:8px;align-items:center}
+#pbn{position:fixed;left:50%;top:12px;z-index:71;width:calc(100% - 24px);max-width:420px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+#pbn.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#pbn .pbi{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(251,189,35,.18);display:flex;align-items:center;justify-content:center}
+#pbn .pbi .ico{width:19px;height:19px;stroke:#fbbd23}
+#pbn .pbm{flex:1;min-width:0}#pbn b{display:block;font-size:14px}#pbn .pbm span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbn #pbx{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer}
+@media (prefers-reduced-motion:reduce){#pbn{transition:none}}
+@media print{#pbn{display:none!important}}
 </style>
 </head>
 <body>
@@ -1010,7 +1019,7 @@ body.viewer .po,body.viewer #v-posts,body.viewer #pnm{display:none!important}
  <div class="p gtut"><span class="gtag">VIDEO TUTORIAL</span><div class="tvid" style="background-image:url(https://i.ytimg.com/vi/fRQV4ABh_xc/hqdefault.jpg)"><button type="button" class="tpl" aria-label="Play the PipsMind tutorial"><span class="tpb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="tcap">PipsMind tutorial · tap to play</span></button></div><div class="tbtn"><a class="btn" href="https://youtu.be/fRQV4ABh_xc" target="_blank" rel="noopener noreferrer">▶ Open on YouTube</a><a class="btn gh" href="#guide">📖 Read the guide</a></div><p class="hint" style="margin:10px 0 0">If the video does not play here, tap “Open on YouTube”.</p></div>
  <div class="p gfe"><h2>Features to explore</h2><p class="hint" style="margin:0 0 10px">Everything you can do in PipsMind. Open the guide for step-by-step help with each one.</p><div class="gfg"><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><b>Dashboard</b><span>Balance, win rate, weekly recap, plan card and charts.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><b>Trade journal</b><span>Log every trade with prices, screenshots, emotions and a conclusion.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i><b>Trading plan</b><span>Daily target, loss limit, trade limit, risk, minimum RR and rules.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></svg></i><b>Session alerts</b><span>Alarm with your chosen sound and rules checklist, even when the app is closed.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></i><b>Multiple accounts</b><span>Separate journals for each trading account.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><b>Calendar and metrics</b><span>See every day at a glance and track your consistency.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.1M12 12h.1M16 12h.1M8 16h.1M12 16h.1M16 16h.1"/></svg></i><b>Calculator</b><span>Pips and profit or loss before you enter a trade.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><b>App lock</b><span>PIN or password every time the app is opened.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></i><b>Share link</b><span>View-only link that expires in 15 minutes to 2 hours, or never until you turn it off.</span></div><div class="gft"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></i><b>Search</b><span>Find pages, trades, accounts and settings fast.</span></div></div><div class="tbtn"><a class="btn gh" href="#guide">📖 Open the full guide</a></div></div>
 </section>
-<section id="v-posts" class="view"><div class="phd"><h2>Posts</h2><button type="button" class="btn gh sm" id="pnbtn">Mentions<span id="pnc" class="pnc" hidden></span></button></div>
+<section id="v-posts" class="view"><div class="phd"><h2>Posts</h2><div class="phb"><button type="button" class="btn gh sm" id="psnd" aria-pressed="true">Sound on</button><button type="button" class="btn gh sm" id="pnbtn">Mentions<span id="pnc" class="pnc" hidden></span></button></div></div>
 <p class="hint" style="margin:0 0 12px">Share your market view with other PipsMind traders. Posts are public to everyone who uses PipsMind. It is your view, not financial advice.</p>
 <div class="p pcomp" id="pcomp"><div class="pcrow"><span class="pcav" id="pcav" aria-hidden="true"></span><textarea id="ptx" rows="3" maxlength="500" placeholder="Share your view… use @name to mention a trader" aria-label="Write a post"></textarea></div>
 <div class="psug" id="psug"></div>
@@ -1380,8 +1389,15 @@ function tradeLine(t){
 }
 function popErr(title,e){popup({bad:true,title:title,text:(e&&e.message)?String(e.message).replace(/^Firebase: /,""):"Please check your connection and try again."})}
 /* ---- Posts ---- */
-var PEDIT=null,PSK="",PMAX="",PPH={},PPQ={},PLIM=30,PF={},PCM={},PIM={},PUNS={},PCU={},PON=false,PN={},PSEEN=0,PUNF=null,PUNN=null,POPEN={},PREP={},PIMG=null,PLAST=0,PIO=null,PKU={},PNL=false;
+var PSND=true,PAC=null,PNMAX="",PBT=null,PPEDIT=null,PEDIT=null,PSK="",PMAX="",PPH={},PPQ={},PLIM=30,PF={},PCM={},PIM={},PUNS={},PCU={},PON=false,PN={},PSEEN=0,PUNF=null,PUNN=null,POPEN={},PREP={},PIMG=null,PLAST=0,PIO=null,PKU={},PNL=false;
 var PLINK=/(https?:\/\/|www\.|\bt\.me\b|\bwa\.me\b|\b[a-z0-9-]{2,}\.(com|net|org|io|me|co|ly|app|xyz|info|biz|ru|cn)\b)/i;
+try{PSND=localStorage.getItem("pm_psound")!=="0"}catch(e){}
+function pUnlock(){try{var C=window.AudioContext||window.webkitAudioContext;if(C&&!PAC)PAC=new C();if(PAC&&PAC.state==="suspended")PAC.resume()}catch(e){}}
+function pChime(){if(!PSND)return;try{pUnlock();if(!PAC)return;var t=PAC.currentTime;[[880,0],[1318,.15]].forEach(function(n){var o=PAC.createOscillator(),g=PAC.createGain();o.type="sine";o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.2,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+.55);o.connect(g);g.connect(PAC.destination);o.start(t+n[1]);o.stop(t+n[1]+.6)})}catch(e){}}
+function pBanner(title,text,pid){var b=$("pbn");if(!b)return;$("pbt").textContent=title;$("pbs").textContent=text||"";b.setAttribute("data-pid",pid||"");b.classList.add("on");clearTimeout(PBT);PBT=setTimeout(function(){b.classList.remove("on")},6500)}
+function pAlert(title,text,pid){pChime();try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}pBanner(title,text,pid);
+ try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification(title,{body:text||"",tag:"pm_posts"})}catch(e){}}
+function pSndUi(){var b=$("psnd");if(!b)return;b.textContent=PSND?"Sound on":"Sound off";b.setAttribute("aria-pressed",PSND?"true":"false")}
 function pQ(){return query(ref(db,"posts"),limitToLast(PLIM))}
 function pHue(n){var h=0;n=String(n||"?");for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
 function pAv(n,u){var l=(String(n||"?").trim().charAt(0)||"?").toUpperCase(),h=pHue(n),ph=(u&&u===uid&&PHOTO)?PHOTO:(u&&PPH[u])||"";if(!ph&&u&&u!==uid)pPhFetch(u);if(ph&&PCK.test(ph))return'<span class="pa has"><img src="'+esc(ph)+'" alt="'+esc(n||"")+'" style="width:100%;height:100%;object-fit:cover"></span>';return'<span class="pa" style="background:hsl('+h+',55%,42%)">'+esc(l)+'</span>'}
@@ -1397,9 +1413,9 @@ function pSort(o){return Object.keys(o||{}).sort().reverse()}
 function pKnow(){PKU={};Object.keys(PF).forEach(function(k){var p=PF[k];if(p&&p.un&&p.uid)PKU[String(p.un).toLowerCase()]=p.uid});Object.keys(PCM).forEach(function(k){var c=PCM[k]||{};Object.keys(c).forEach(function(i){var x=c[i];if(x&&x.un&&x.uid)PKU[String(x.un).toLowerCase()]=x.uid})})}
 function pNotify(tuid,kind,pid,txt){if(!tuid||tuid===uid)return;var nid=Date.now().toString(36)+rid();set(ref(db,"notifs/"+tuid+"/"+nid),{fromUid:uid,from:UN,postId:pid,kind:kind,snip:String(txt||"").slice(0,120),ts:serverTimestamp()}).catch(function(){})}
 function pNotifyAll(pid,text,authorUid){var done={};if(authorUid&&authorUid!==uid){done[authorUid]=1;pNotify(authorUid,"c",pid,text)}pNames(text).forEach(function(n){var t=PKU[n];if(t&&!done[t]&&t!==uid){done[t]=1;pNotify(t,"m",pid,text)}})}
-function pStop(){if(PUNF){PUNF();PUNF=null}if(PUNN){PUNN();PUNN=null}Object.keys(PUNS).forEach(function(k){try{PUNS[k]()}catch(e){}});PUNS={};PF={};PCM={};PN={};POPEN={};PON=false;PNL=false;PLIM=30;PSK="";PMAX="";PEDIT=null;pBadge();var f=$("pfeed");if(f)f.innerHTML=""}
+function pStop(){if(PUNF){PUNF();PUNF=null}if(PUNN){PUNN();PUNN=null}Object.keys(PUNS).forEach(function(k){try{PUNS[k]()}catch(e){}});PUNS={};PF={};PCM={};PN={};POPEN={};PON=false;PNL=false;PLIM=30;PSK="";PMAX="";PNMAX="";PEDIT=null;PPEDIT=null;pBadge();var f=$("pfeed");if(f)f.innerHTML=""}
 function pStart(){if(VIEWER||!uid)return;pStop();try{PSEEN=+localStorage.getItem("pm_pns_"+uid)||0}catch(e){PSEEN=0}try{PREP=JSON.parse(localStorage.getItem("pm_prep_"+uid)||"{}")||{}}catch(e){PREP={}}
- PUNN=onValue(query(ref(db,"notifs/"+uid),limitToLast(60)),function(sn){PN=sn.val()||{};pBadge();if($("pnm").classList.contains("on"))pNList()},function(){});
+ PUNN=onValue(query(ref(db,"notifs/"+uid),limitToLast(60)),function(sn){PN=sn.val()||{};pNAlert();pBadge();if($("pnm").classList.contains("on"))pNList()},function(){});
  pFeedOn()}
 function pFeedOn(){if(PON||!uid)return;PON=true;if(PUNF){PUNF();PUNF=null}PUNF=onValue(pQ(),function(sn){PF=sn.val()||{};pKnow();pFeedSeen();PNL=true;if(CV==="posts")pRender();pBadge()},function(e){PNL=true;var f=$("pfeed");if(f)f.innerHTML='<div class="pempty"><b>Posts are not ready yet</b><p>'+esc(e&&e.code==="PERMISSION_DENIED"||/permission/i.test(e&&e.message||"")?"The posts rules have not been added in Firebase yet.":"Check your connection and try again.")+"</p></div>"})}
 function pNewest(){return pSort(PF)[0]||""}
@@ -1408,8 +1424,12 @@ function pMarkSeen(){var k=pNewest();if(k&&k>PSK){PSK=k;try{localStorage.setItem
 function pFeedSeen(){var nk=pNewest();
  if(!PNL){try{PSK=localStorage.getItem("pm_psk_"+uid)||""}catch(e){PSK=""}if(!PSK&&nk){PSK=nk;try{localStorage.setItem("pm_psk_"+uid,nk)}catch(e){}}PMAX=nk;return}
  var fresh=pSort(PF).filter(function(k){return k>PMAX&&(PF[k]||{}).uid!==uid});if(nk>PMAX)PMAX=nk;
- if(CV==="posts"){pMarkSeen();return}
- if(fresh.length){var p=PF[fresh[0]]||{};msg(fresh.length>1?fresh.length+" new posts from other traders":(p.un||"A trader")+" shared a new post")}}
+ if(fresh.length){var p=PF[fresh[0]]||{};pAlert(fresh.length>1?fresh.length+" new posts":(p.un||"A trader")+" shared a new post",fresh.length>1?"From other PipsMind traders":String(p.text||"Shared a chart").slice(0,90),fresh[0])}
+ if(CV==="posts")pMarkSeen()}
+function pNAlert(){var ks=pSort(PN),mx="",fresh=[];ks.forEach(function(k){var t=String(+(PN[k]&&PN[k].ts)||0);if(t>mx)mx=t});
+ if(PNMAX===""){PNMAX=mx||"0";return}
+ ks.forEach(function(k){var n=PN[k]||{},t=String(+n.ts||0);if(t>PNMAX&&n.fromUid!==uid)fresh.push(n)});if(mx>PNMAX)PNMAX=mx;
+ if(fresh.length){var n=fresh[0];pAlert((n.from||"Someone")+(n.kind==="m"?" mentioned you":" commented on your post"),String(n.snip||"").slice(0,90),n.postId)}}
 function pUnread(){var n=0;Object.keys(PN).forEach(function(k){var t=+(PN[k]&&PN[k].ts)||0;if(t>PSEEN)n++});return n}
 function pBadge(){var u=pUnread(),w=pNewCount(),n=u+w,t=n>99?"99+":String(n),tu=u>99?"99+":String(u);var a=$("pnb"),b=$("pnc"),m=$("mb");if(a){a.textContent=t;a.hidden=!n}if(b){b.textContent=tu;b.hidden=!u}if(m)m.classList.toggle("pdot",n>0)}
 function pCount(){var c=$("pcnt"),t=$("ptx");if(c&&t)c.textContent=t.value.length+"/500"}
@@ -1433,13 +1453,14 @@ function pSend(){
  }).catch(function(e){if(img){remove(ref(db,"postimgs/"+id)).catch(function(){});remove(ref(db,"postthumbs/"+id)).catch(function(){})}popErr("Could not post",e)}).then(function(){b.disabled=false;b.textContent="Post"})}
 function pCard(id,p){
  var mine=p.uid===uid,rc=+p.rc||0,cc=+p.cc||0,open=!!POPEN[id],hid=rc>=3&&!mine;
- var h='<article class="po'+(hid?" hidr":"")+'" id="po_'+esc(id)+'" data-id="'+esc(id)+'"><header>'+pAv(p.un,p.uid)+'<div><b>'+esc(p.un||"Trader")+'</b><small>'+pAgo(+p.ts)+'</small></div></header>';
+ var h='<article class="po'+(hid?" hidr":"")+'" id="po_'+esc(id)+'" data-id="'+esc(id)+'"><header>'+pAv(p.un,p.uid)+'<div><b>'+esc(p.un||"Trader")+'</b><small>'+pAgo(+p.ts)+(p.edited?" · edited":"")+'</small></div></header>';
  h+='<p class="phid">This post was reported and is hidden. <button type="button" class="btn gh sm" data-act="show">Show anyway</button></p><div class="pbody">';
- if(p.text)h+='<p class="ptx2">'+pTxt(p.text)+'</p>';
+ if(PPEDIT&&PPEDIT.id===id&&mine)h+='<textarea class="pek" rows="3" maxlength="500" data-pein="1" aria-label="Edit your post">'+esc(PPEDIT.v)+'</textarea><div class="pka"><button type="button" data-act="ps">Save</button><button type="button" data-act="px">Cancel</button></div>';
+ else if(p.text)h+='<p class="ptx2">'+pTxt(p.text)+'</p>';
  if(p.img)h+='<div class="pim" data-img="'+esc(id)+'"'+(p.ar>0?' style="aspect-ratio:'+(+p.ar)+'"':"")+'>'+(PIM[id]&&PCK.test(PIM[id])?'<img decoding="async" src="'+esc(PIM[id])+'" alt="Chart shared by '+esc(p.un||"a trader")+'">':"Loading chart…")+'</div>';
  h+='<div class="pft"><button type="button" data-act="cm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'+(cc?cc+(cc===1?" comment":" comments"):"Comment")+'</button>';
  if(!mine)h+='<button type="button" data-act="rp">Report</button>';
- if(mine)h+='<button type="button" class="pdl" data-act="dp">Delete</button>';
+ if(mine)h+='<button type="button" class="pdl" data-act="ep">Edit</button><button type="button" data-act="dp">Delete</button>';
  h+='</div><div class="pth" '+(open?"":"hidden")+' data-th="'+esc(id)+'">'+(open?pThread(id,p):"")+'</div></div></article>';return h}
 function pThread(id,p){
  var c=PCM[id],h='<div class="pcl">';
@@ -1487,6 +1508,14 @@ function pEditSave(id,cid,ta){
  ta.disabled=true;
  update(ref(db,"postcomments/"+id+"/"+cid),{text:t,edited:serverTimestamp()}).then(function(){PEDIT=null;pRender();popup({title:"Comment updated",text:"Your change is visible to everyone.",ms:2200})}).catch(function(e){ta.disabled=false;popErr("Could not update the comment",e)})}
 function PC2(id){return PCM[id]}
+function pPostSave(id,ta){
+ var p=PF[id];if(!p)return;var t=ta.value.trim();
+ if(!t&&!p.img){msg("A post cannot be empty. Use Delete to remove it.");return}
+ if(t.length>500){msg("Keep it under 500 characters.");return}
+ if(PLINK.test(t)){msg("Links are not allowed in posts.");return}
+ if(t===(p.text||"")){PPEDIT=null;pRender();return}
+ ta.disabled=true;
+ update(ref(db,"posts/"+id),{text:t,edited:serverTimestamp()}).then(function(){PPEDIT=null;pRender();popup({title:"Post updated",text:"Your change is visible to everyone.",ms:2200})}).catch(function(e){ta.disabled=false;popErr("Could not update the post",e)})}
 function pDelPost(id){ask({t:"Delete this post?",m:"The post, its chart and all its comments will be removed.",ok:"Delete",danger:true},function(v){if(!v)return;Promise.all([remove(ref(db,"postthumbs/"+id)).catch(function(){}),remove(ref(db,"postimgs/"+id)).catch(function(){}),remove(ref(db,"postcomments/"+id)).catch(function(){})]).then(function(){return remove(ref(db,"posts/"+id))}).then(function(){delete POPEN[id];if(PUNS[id]){PUNS[id]();delete PUNS[id]}popup({title:"Post deleted",text:"It is no longer visible to others."})}).catch(function(e){popErr("Could not delete the post",e)})})}
 function pDelCom(id,cid){ask({t:"Delete this comment?",m:"It will be removed for everyone.",ok:"Delete",danger:true},function(v){if(!v)return;remove(ref(db,"postcomments/"+id+"/"+cid)).then(function(){set(ref(db,"posts/"+id+"/cc"),increment(-1)).catch(function(){})}).catch(function(e){popErr("Could not delete the comment",e)})})}
 function pReport(id){if(PREP[id]){msg("You already reported this post.");return}
@@ -1514,6 +1543,9 @@ function pInit(){
  $("pfl").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;if(!/^image\//.test(f.type)){pErr("Choose a picture file.");return}pErr("");pReadImg(f,function(d){if(!d){pErr("That picture could not be used. Try a smaller one.");return}PIMG=d;$("pimg").src=d.t;$("pimw").hidden=false})};
  $("pimx").onclick=function(){PIMG=null;$("pimw").hidden=true;$("pimg").removeAttribute("src")};
  $("pmore").onclick=function(){PLIM+=30;PON=false;pFeedOn()};
+ document.addEventListener("pointerdown",pUnlock,{once:true,passive:true});
+ pSndUi();$("psnd").onclick=function(){PSND=!PSND;try{localStorage.setItem("pm_psound",PSND?"1":"0")}catch(e){}pSndUi();if(PSND)pChime()};
+ $("pbn").addEventListener("click",function(e){var b=this;if(e.target.closest("#pbx")){b.classList.remove("on");return}var id=b.getAttribute("data-pid");b.classList.remove("on");if(id)pJump(id);else go("posts")});
  $("pnbtn").onclick=pNOpen;$("pnx").onclick=pNClose;
  $("pnm").addEventListener("click",function(e){if(e.target===this)pNClose();var r=e.target.closest(".pe");if(r&&r.getAttribute("data-pid"))pJump(r.getAttribute("data-pid"))});
  $("pncl").onclick=function(){if(!uid)return;remove(ref(db,"notifs/"+uid)).then(function(){PN={};pBadge();pNList()}).catch(function(e){popErr("Could not clear",e)})};
@@ -1525,6 +1557,9 @@ function pInit(){
   var b=e.target.closest("[data-act]");if(!b)return;var card=b.closest(".po"),id=card&&card.getAttribute("data-id"),a=b.getAttribute("data-act");
   if(a==="show"){card.classList.remove("hidr");return}
   if(a==="cm"){POPEN[id]?pCloseThread(id):pOpenThread(id);return}
+  if(a==="ep"){var pp=PF[id];if(pp){PPEDIT={id:id,v:pp.text||""};pRender();var pe=card.querySelector("textarea[data-pein]");if(pe){pe.focus();pe.setSelectionRange(pe.value.length,pe.value.length)}}return}
+  if(a==="px"){PPEDIT=null;pRender();return}
+  if(a==="ps"){var pe2=card.querySelector("textarea[data-pein]");if(pe2)pPostSave(id,pe2);return}
   if(a==="dp"){pDelPost(id);return}
   if(a==="rp"){pReport(id);return}
   if(a==="ec"){var cc0=(PCM[id]||{})[b.getAttribute("data-cid")];if(cc0){PEDIT={id:id,cid:b.getAttribute("data-cid"),v:cc0.text||""};pRender();var et=card.querySelector("textarea[data-ein]");if(et){et.focus();et.setSelectionRange(et.value.length,et.value.length)}}return}
@@ -1534,8 +1569,8 @@ function pInit(){
   if(a==="rpl"){var ta=card.querySelector("textarea[data-cin]");if(ta){var n=b.getAttribute("data-un");if(n){ta.value=("@"+n+" ")+ta.value.replace(new RegExp("^@"+n+"\\s*","i"),"");ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}return}
   if(a==="sc"){var t2=card.querySelector("textarea[data-cin]");if(t2)pComment(id,t2);return}
  });
- f.addEventListener("input",function(e){if(e.target.matches&&e.target.matches("textarea[data-ein]")&&PEDIT)PEDIT.v=e.target.value});
- f.addEventListener("keydown",function(e){if(e.key==="Escape"&&PEDIT){PEDIT=null;pRender();return}if(e.key==="Enter"&&!e.shiftKey&&e.target.matches&&e.target.matches("textarea[data-cin]")){e.preventDefault();pComment(e.target.getAttribute("data-cin"),e.target)}});
+ f.addEventListener("input",function(e){if(e.target.matches&&e.target.matches("textarea[data-ein]")&&PEDIT)PEDIT.v=e.target.value;if(e.target.matches&&e.target.matches("textarea[data-pein]")&&PPEDIT)PPEDIT.v=e.target.value});
+ f.addEventListener("keydown",function(e){if(e.key==="Escape"&&(PEDIT||PPEDIT)){PEDIT=null;PPEDIT=null;pRender();return}if(e.key==="Enter"&&!e.shiftKey&&e.target.matches&&e.target.matches("textarea[data-cin]")){e.preventDefault();pComment(e.target.getAttribute("data-cin"),e.target)}});
  setInterval(function(){if(CV==="posts"&&!document.hidden&&!$("pfeed").contains(document.activeElement))pRender()},60000);
 }
 
@@ -3726,5 +3761,7 @@ document.getElementById("rfc").addEventListener("click",copy);
 document.getElementById("rfs").addEventListener("click",function(){if(!link)return;var tx="I use PipsMind to journal my trades and review them. Try it here: "+link;if(window.AndroidApp&&typeof AndroidApp.shareText==="function"){try{AndroidApp.shareText(tx);return}catch(e){}}if(navigator.share)navigator.share({title:"PipsMind",text:"I use PipsMind to journal my trades and review them.",url:link}).catch(function(){})});
 inp.addEventListener("focus",function(){inp.select()});
 })()</script>
-<div id="pcm" role="dialog" aria-modal="true" aria-labelledby="pct"><div class="pcc"><h3 id="pct">Profile photo</h3><p class="pcs">Drag the picture to place it. Use the slider to zoom.</p><div class="pcw"><canvas id="pcc" width="560" height="560"></canvas></div><div class="pcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg><input type="range" id="pcz" min="0" max="100" value="0" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true" class="pbig"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg></div><div class="pca"><button type="button" class="btn gh" id="pcx">Cancel</button><button type="button" class="btn" id="pcs">Save photo</button></div><div class="nc" id="pcerr" style="min-height:18px;margin-top:8px;text-align:center"></div></div></div><div id="pvw" role="dialog" aria-modal="true" aria-label="Profile photo"><img id="pvwi" alt="Your profile photo" draggable="false"><button type="button" id="pvwx" aria-label="Close">✕</button></div><div id="okp" role="alertdialog" aria-modal="true" aria-labelledby="okpt" aria-describedby="okps"><div class="okc"><div class="oki" aria-hidden="true"><svg class="okck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="okx" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></div><h3 id="okpt"></h3><p id="okps"></p><div class="oka"><button type="button" class="btn gh" id="okp2" style="display:none"></button><button type="button" class="btn" id="okp1">OK</button></div><i class="okbar" id="okbar"></i></div></div><div id="pnm" role="dialog" aria-modal="true" aria-labelledby="pnt"><div class="pnc2"><div class="pnh"><h3 id="pnt">Mentions and replies</h3><button type="button" id="pnx" aria-label="Close">✕</button></div><div id="pnl"></div><div class="pna"><button type="button" class="btn gh sm" id="pncl">Clear all</button></div></div></div></body>
+<div id="pcm" role="dialog" aria-modal="true" aria-labelledby="pct"><div class="pcc"><h3 id="pct">Profile photo</h3><p class="pcs">Drag the picture to place it. Use the slider to zoom.</p><div class="pcw"><canvas id="pcc" width="560" height="560"></canvas></div><div class="pcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg><input type="range" id="pcz" min="0" max="100" value="0" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true" class="pbig"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg></div><div class="pca"><button type="button" class="btn gh" id="pcx">Cancel</button><button type="button" class="btn" id="pcs">Save photo</button></div><div class="nc" id="pcerr" style="min-height:18px;margin-top:8px;text-align:center"></div></div></div><div id="pvw" role="dialog" aria-modal="true" aria-label="Profile photo"><img id="pvwi" alt="Your profile photo" draggable="false"><button type="button" id="pvwx" aria-label="Close">✕</button></div><div id="okp" role="alertdialog" aria-modal="true" aria-labelledby="okpt" aria-describedby="okps"><div class="okc"><div class="oki" aria-hidden="true"><svg class="okck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="okx" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></div><h3 id="okpt"></h3><p id="okps"></p><div class="oka"><button type="button" class="btn gh" id="okp2" style="display:none"></button><button type="button" class="btn" id="okp1">OK</button></div><i class="okbar" id="okbar"></i></div></div><div id="pnm" role="dialog" aria-modal="true" aria-labelledby="pnt"><div class="pnc2"><div class="pnh"><h3 id="pnt">Mentions and replies</h3><button type="button" id="pnx" aria-label="Close">✕</button></div><div id="pnl"></div><div class="pna"><button type="button" class="btn gh sm" id="pncl">Clear all</button></div></div></div>
+
+<div id="pbn" role="status" aria-live="polite"><span class="pbi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="pbm"><b id="pbt"></b><span id="pbs"></span></div><button type="button" id="pbx" aria-label="Dismiss">✕</button></div></body>
 </html>
