@@ -5,6 +5,6 @@ export const firebaseConfig = {
   authDomain: "auth.pipsmind.com",
   databaseURL: "https://trading-journal-d2c59-default-rtdb.firebaseio.com",
   projectId: "trading-journal-d2c59",
-  appId: "1:732020503534:web:4b28c9b90fd6b50d7dd4ff"
+  appId: "1:732020503534:web:4b28c9b90fd6b50d7dd4ff",
   pushUrl: "https://pipsmind-push.anonymousanchor01.workers.dev",
 };
