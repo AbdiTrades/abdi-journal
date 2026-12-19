@@ -5,7 +5,7 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
 <script>try{var __r=new URLSearchParams(location.search).get("ref");if(__r&&/^[A-Za-z0-9_]{3,20}$/.test(__r)){localStorage.setItem("pm_ref",__r)}}catch(e){}</script>
 <script>try{if(window.AndroidApp||/; wv\)/.test(navigator.userAgent))document.documentElement.className+=" pmapp"}catch(e){}</script>
-<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();document.documentElement.className+=pc;var APP=!!window.AndroidApp;if(APP)document.documentElement.className+=" pmapp";try{if(APP){if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!localStorage.getItem("pm_ob"))document.documentElement.className+=" pmob"}else if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!sessionStorage.getItem("pm_intro"))document.documentElement.className+=" pmintro"}catch(e){}try{if(!pv&&localStorage.getItem("pm_in"))document.documentElement.className+=" pmwait pmsi"}catch(e){}setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("pmwait")&&window.__pmAuth)c.remove("pmin")},8000);setTimeout(function(){var c=document.documentElement.classList;c.remove("pmwait");c.remove("pmin");c.remove("pmsi")},30000)}catch(e){}</script>
+<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();document.documentElement.className+=pc;var APP=!!window.AndroidApp;if(APP)document.documentElement.className+=" pmapp";try{if(APP){if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!localStorage.getItem("pm_ob"))document.documentElement.className+=" pmob"}else if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!sessionStorage.getItem("pm_intro"))document.documentElement.className+=" pmintro"}catch(e){}try{if(!pv&&localStorage.getItem("pm_in"))document.documentElement.className+=" pmwait pmsi"}catch(e){}setTimeout(function(){var c=document.documentElement.classList;c.remove("pmwait");c.remove("pmin")},3000);setTimeout(function(){var c=document.documentElement.classList;c.remove("pmwait");c.remove("pmin");c.remove("pmsi")},30000)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030303">
@@ -1867,7 +1867,7 @@ var PLAN=null,unPl=null;
 var unAl2=null,unNT=null;
 var unPR=null,unPy=null;
 function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT,unPR,unPy].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=unNT=unPR=unPy=null}
-function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;var w=3000-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
+function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;var w=1800-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
 function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
 function sub(){
   unsub();TLOAD=false;
@@ -3971,7 +3971,7 @@ else{
   else onAuthStateChanged(auth,function(u){
     window.__pmAuth=1;if(!u)document.documentElement.classList.remove("pmsi");document.documentElement.classList.remove("pmwait");unsub();if(unP){unP();unP=null}if(unPh){unPh();unPh=null}if(!u)applyPhoto("");if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
-    if(!u)pmReady();else setTimeout(pmReady,3500);
+    if(!u)pmReady();else setTimeout(pmReady,300);
     try{var pws=$("spwst");if(pws){pws.textContent="";pws.style.color=""}}catch(e){}
     if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;try{pStop()}catch(e){}try{pPushOff()}catch(e){}lockClear();uid=null;HDC.clear();HDQ.length=0;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
     uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
