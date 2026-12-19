@@ -5,7 +5,7 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js">
 <script>try{var __r=new URLSearchParams(location.search).get("ref");if(__r&&/^[A-Za-z0-9_]{3,20}$/.test(__r)){localStorage.setItem("pm_ref",__r)}}catch(e){}</script>
 <script>try{if(window.AndroidApp||/; wv\)/.test(navigator.userAgent))document.documentElement.className+=" pmapp"}catch(e){}</script>
-<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();document.documentElement.className+=pc;var APP=!!window.AndroidApp;if(APP)document.documentElement.className+=" pmapp";try{if(APP){if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!localStorage.getItem("pm_ob"))document.documentElement.className+=" pmob"}else if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!sessionStorage.getItem("pm_intro"))document.documentElement.className+=" pmintro"}catch(e){}setTimeout(function(){document.documentElement.classList.remove("pmin")},8000)}catch(e){}</script>
+<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();document.documentElement.className+=pc;var APP=!!window.AndroidApp;if(APP)document.documentElement.className+=" pmapp";try{if(APP){if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!localStorage.getItem("pm_ob"))document.documentElement.className+=" pmob"}else if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!sessionStorage.getItem("pm_intro"))document.documentElement.className+=" pmintro"}catch(e){}try{if(!pv&&localStorage.getItem("pm_in"))document.documentElement.className+=" pmwait pmsi"}catch(e){}setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("pmwait")&&window.__pmAuth)c.remove("pmin")},8000);setTimeout(function(){var c=document.documentElement.classList;c.remove("pmwait");c.remove("pmin");c.remove("pmsi")},30000)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030303">
@@ -59,6 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS
 #lpad button:active{background:rgba(224,184,74,.3);transform:scale(.94)}#lpad button.sm{font-size:21px;background:transparent;border-color:transparent;color:#c9d3e3}#lpad button.go{color:#0b1f3a;background:#e0b84a;border-color:#e0b84a;font-weight:700}
 #lock a{margin-top:22px}#lock .lkf{margin-top:18px;font-size:11px;color:#7e8ea8}
 @media (max-height:680px){#lock .lkt{margin-bottom:12px}#lpad button{width:60px;height:60px;font-size:22px}#lpad{grid-template-columns:repeat(3,60px);gap:8px 16px}}
+.cyh{font-size:13px;margin:6px 0 0;line-height:1.35}.cyh.ok{color:var(--win)}.cyh.warn{color:var(--loss)}
 .bkb{margin:2px 0 10px;display:inline-flex;align-items:center}html.pmlk #lock{display:flex}html.pmlk #splash{display:none!important}
 #lock.pw #ldots,#lock.pw #lpad{display:none}#lpwb{display:none;width:100%;max-width:300px}#lock.pw #lpwb{display:block}
 #lpwb input{width:100%;text-align:center;font-size:17px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;margin:0 0 10px}#lpwb input::placeholder{color:#8ea0bb}#lpwb .btn{width:100%;background:#e0b84a;color:#0b1f3a;border:0;font-weight:700}
@@ -442,7 +443,7 @@ html.pmin #splash .sl b{animation:pmtype 2.6s ease infinite both;animation-delay
 @keyframes pmrise{0%,30%{transform:scaleY(0);opacity:0}46%,85%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 @keyframes pmtype{0%,4%{opacity:0;transform:translateY(6px)}12%,72%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
-html.pmin #auth,html.pmin #land{display:none!important}#splash .sm{display:none;color:#c9d3e3;font:600 14px system-ui,sans-serif}html.pmv #splash .sm{display:block}
+html.pmin #auth,html.pmin #land,html.pmsi #auth,html.pmsi #land,html.pmsi #ob{display:none!important}#splash .sm{display:none;color:#c9d3e3;font:600 14px system-ui,sans-serif}html.pmv #splash .sm{display:block}
 @keyframes spl{to{transform:rotate(360deg)}}
 #msg{display:none}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);width:max-content;max-width:min(92vw,430px);background:#0b1f3a;color:#fff;border:1px solid #e0b84a;border-radius:12px;padding:11px 16px;font:600 14px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;text-align:center}
@@ -958,7 +959,7 @@ body.viewer .po,body.viewer #v-posts,body.viewer #pnm{display:none!important}
 </section><section id="v-new" class="view"><div id="ntnew"></div><div class="p" style="margin-bottom:14px">
  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><button class="btn gh sm" id="bk">← Back</button><h2 id="ft" style="margin:0">New trade</h2></div>
  <div class="g">
-  <div><label>Date</label><input type="date" id="date"><div class="tno" id="tno"></div></div>
+  <div><label>Date</label><input type="date" id="date"><div class="tno" id="tno"></div><div class="cyh" id="cyh"></div></div>
   <div><label>Starting balance ($)</label><input type="number" step="0.01" id="start"></div>
   <div><label>Pair</label><select id="pair"></select><input id="pairx" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type your pair, e.g. EURZAR" style="display:none;margin-top:8px;text-transform:uppercase"></div>
   <div><label>Setup name (optional)</label><input id="setup" maxlength="40" placeholder="e.g. London breakout"></div>
@@ -1866,7 +1867,7 @@ var PLAN=null,unPl=null;
 var unAl2=null,unNT=null;
 var unPR=null,unPy=null;
 function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT,unPR,unPy].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=unNT=unPR=unPy=null}
-function pmReady(){var w=3000-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
+function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;var w=3000-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
 function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
 function sub(){
   unsub();TLOAD=false;
@@ -2773,18 +2774,23 @@ function startViewer(){
   KEYS.forEach(function(k){unVs.push(onValue(ref(db,"public/"+VIEWER+"/"+k),function(sn){V[k]=sn.val();got[k]=true;applyV()},function(){expire()}))});
 }
 function calc(){
-  var cs=S.trades.filter(function(t){return t.res!=="O"}),m={};
-  cs.forEach(function(t){m[t.date]=(m[t.date]||0)+amt(t)});
+  var cs=S.trades.filter(function(t){return t.res!=="O"});
   var pays=(S.pay||[]).filter(function(p){return p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date||"")&&num(p.amt)>0}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(+a.at||0)-(+b.at||0)}),pm={};
   pays.forEach(function(p){(pm[p.date]=pm[p.date]||[]).push(p)});
+  /* A payout takes effect at the moment it was recorded. Trades dated the same day but saved AFTER the payout belong to the next cycle. */
+  var slotOf=function(t){var ps=pm[t.date]||[],s=0;if(+t.ts)for(var q=0;q<ps.length;q++)if(+ps[q].at&&+t.ts>+ps[q].at)s=q+1;return s},m={};
+  cs.forEach(function(t){var s=slotOf(t);(m[t.date]=m[t.date]||{});m[t.date][s]=(m[t.date][s]||0)+amt(t)});
   var dm={};Object.keys(m).forEach(function(d){dm[d]=1});Object.keys(pm).forEach(function(d){dm[d]=1});
   var bal=num(S.start),days=[],ev=[],paid=0,net=0,cyc=1,rs=false;
   Object.keys(dm).sort().forEach(function(d){
-    if(m[d]!==undefined){var i=bal;bal+=m[d];net+=m[d];days.push({date:d,init:i,pl:m[d],close:bal,cyc:cyc,rs:rs});rs=false}
-    (pm[d]||[]).forEach(function(p){var to=p.reset==null||p.reset===""?num(S.start):num(p.reset);if(!(to>0))to=num(S.start);paid+=num(p.amt);ev.push({id:p.id,date:d,amt:num(p.amt),before:bal,after:to,cyc:cyc,note:p.note||""});bal=to;cyc++;rs=true});
+    var ps=pm[d]||[],sl=m[d]||{};
+    for(var s=0;s<=ps.length;s++){
+      if(sl[s]!==undefined){var i=bal;bal+=sl[s];net+=sl[s];days.push({date:d,init:i,pl:sl[s],close:bal,cyc:cyc,rs:rs});rs=false}
+      if(s<ps.length){var p=ps[s],to=p.reset==null||p.reset===""?num(S.start):num(p.reset);if(!(to>0))to=num(S.start);paid+=num(p.amt);ev.push({id:p.id,date:d,at:+p.at||0,amt:num(p.amt),before:bal,after:to,cyc:cyc,note:p.note||""});bal=to;cyc++;rs=true}
+    }
   });
-  var map={},pmap={};days.forEach(function(d){map[d.date]=d});ev.forEach(function(p){(pmap[p.date]=pmap[p.date]||[]).push(p)});
-  return{cs:cs,days:days,map:map,bal:bal,net:net,paid:paid,pays:ev,pmap:pmap,cycles:cyc,vk:0,vstart:num(S.start),vtrades:S.trades,inV:function(){return true},cycOf:function(d){var n=1;for(var i=0;i<ev.length;i++)if(ev[i].date<d)n++;return n}}
+  var map={},pmap={};days.forEach(function(d){var e=map[d.date];if(!e)map[d.date]=d;else{map[d.date]=Object.assign({},e,{pl:e.pl+d.pl,close:d.close,cyc:d.cyc,rs:e.rs||d.rs})}});ev.forEach(function(p){(pmap[p.date]=pmap[p.date]||[]).push(p)});
+  return{cs:cs,days:days,map:map,bal:bal,net:net,paid:paid,pays:ev,pmap:pmap,cycles:cyc,vk:0,vstart:num(S.start),vtrades:S.trades,inV:function(){return true},cycOf:function(d){var n=1;for(var i=0;i<ev.length;i++)if(ev[i].date<d)n++;return n},tcyc:function(t){var n=1;for(var i=0;i<ev.length;i++){var p=ev[i];if(p.date<t.date)n++;else if(p.date===t.date&&+t.ts&&p.at&&+t.ts>p.at)n++}return n}}
 }
 var DEF_RULES=["Waited for confirmation","Risked max 1%","Followed my plan","Set stop loss before entry"],RULES=DEF_RULES.slice(),PRULES=null,DEF_PRULES=["Trade only in my chosen sessions","Wait for my setup","Risk no more than my plan says","Stop when I reach my daily limit"],LEG={wait:DEF_RULES[0],risk:DEF_RULES[1],plan:DEF_RULES[2],sl:DEF_RULES[3]},sT=false;
 function fresh(){return RULES.map(function(r){return{t:r,y:false}})}
@@ -2931,7 +2937,7 @@ function render(){
   var dsO=vis.reduce(function(o,t){o[t.date]=1;return o},{});if(JF==="all")Object.keys(NT()).forEach(function(k){if((!JD||k===JD)&&c.inV(k)&&!S.trades.some(function(t){return t.date===k}))dsO[k]=1});var ds=Object.keys(dsO).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["BE","Break even"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
   ds.forEach(function(d){
-    var di=c.map[d],ts=dayList(d).filter(function(t){return JF==="all"||t.res===JF}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    var di=c.map[d],ts=dayList(d).filter(function(t){return (JF==="all"||t.res===JF)&&(!c.vk||c.tcyc(t)===c.vk)}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
     if(!dayList(d).length&&NT()[d]){h+='<div class="day" id="d-'+d+'"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">No trade</span></div>'+ntCard(d,NT()[d])+'<div class="df2"><button class="btn gh sm" data-add="'+d+'">＋ Add a trade for this day</button></div></div>';return}
     h+='<div class="day" id="d-'+d+'"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">'+ts.length+' trade'+(ts.length===1?"":"s")+'</span>'+(di?'<span class="dm">Initial <b>'+money(di.init)+'</b></span><span class="dm">Day <b class="'+(di.pl>0?"gp":di.pl<0?"gl":"")+'">'+sg(di.pl)+'</b></span><span class="dm">Closing <b>'+money(di.close)+'</b></span>':'<span class="dm">Open trades only</span>')+'</div>';
     var all=dayList(d);ts.forEach(function(t){h+=tradeCard(t,all.indexOf(t)+1)});
@@ -3014,6 +3020,10 @@ async function take(n,f){
   try{var th=await shrink(f,800,150000,.72,.3),hd=await hdCopy(f);D[n]={url:th,hd:true,hdData:hd};msg("");slot(n)}
   catch(e){msg("Could not add that image.")}
 }
+function cyHint(){var el=$("cyh"),d=$("date")&&$("date").value;if(!el)return;if(!d||edit){el.textContent="";el.className="cyh";return}
+  var c=calc();if(c.cycles<2){el.textContent="";el.className="cyh";return}var k=c.tcyc({date:d,ts:Date.now()});
+  if(k===c.cycles){el.className="cyh ok";el.textContent="Saves in Cycle "+k+" (your current cycle)."}
+  else{el.className="cyh warn";el.textContent="This date is before your payout on "+pyD(c.pays[k-1].date)+", so it saves in Cycle "+k+". Pick a date after the payout to save it in Cycle "+c.cycles+"."}}
 function reset(){
   edit=null;D={res:"P",rules:false,rl:fresh(),before:null,after:null};
   $("date").value=today();$("bepl").value="";$("ep").value="";$("sl").value="";$("tp").value="";$("eprr").textContent="";$("rr").value=2;$("risk").value=10;$("lot").value="";$("lotn").textContent="";LOTD="risk";$("note").value="";$("concl").value="";$("concle").textContent="";$("concl").style.borderColor="";$("ft").textContent="New trade";$("save").textContent="Save trade";
@@ -3051,6 +3061,7 @@ $("bk").onclick=$("cx").onclick=function(){
   else leave();
 };
 function keepImg(x){return x?{url:x.url,hd:!!x.hd}:null}
+$("date").addEventListener("input",function(){try{cyHint()}catch(e){}});$("date").addEventListener("change",function(){try{cyHint()}catch(e){}});
 $("save").onclick=function(){
   if(!$("date").value){msg("Choose a date.");return}
   var ce=$("concle");ce.textContent="";$("concl").style.borderColor="";
@@ -3064,13 +3075,15 @@ $("save").onclick=function(){
   var old=edit?(S.trades.filter(function(x){return x.id===edit})[0]||{}):{};
   var t={id:edit||rid(),ts:old.ts||Date.now(),comments:old.comments||null,setup:$("setup").value.trim(),pair:pairVal(),date:$("date").value,res:D.res,be:D.res==="BE"?Math.max(0,num($("bepl").value)):null,rr:num($("rr").value),risk:num($("risk").value),ep:$("ep").value===""?null:num($("ep").value),sl:$("sl").value===""?null:num($("sl").value),tp:$("tp").value===""?null:num($("tp").value),lot:$("lot").value===""?null:num($("lot").value),entry:$("entry").value,trend:$("trend").value,sess:$("sess").value,exit:$("exit").value,news:$("news").value,emo:$("emo").value,rules:D.rules,rl:D.rl,note:$("note").value.trim(),before:keepImg(D.before),after:keepImg(D.after),concl:$("concl").value.trim().slice(0,500)};
   if(!uid)return;
+  var cyn="",cyk=0;try{var cc=calc();if(cc.cycles>1){cyk=cc.tcyc(t);if(cyk!==cc.cycles)cyn=" This trade is saved in Cycle "+cyk+" because its date is before your payout."}}catch(e){}
   var ops=[set(ref(db,base()+"/trades/"+t.id),t)];
   ["before","after"].forEach(function(n){
     if(D[n]&&D[n].hdData)ops.push(set(ref(db,base()+"/shots/"+t.id+"/"+n),D[n].hdData));
     else if(!D[n]&&old[n]&&old[n].hd)ops.push(remove(ref(db,base()+"/shots/"+t.id+"/"+n)));
   });
   var wasEdit=!!edit,slow=setTimeout(function(){popup({title:"Still saving\u2026",text:"Waiting for the connection. Keep this page open until it says the trade is saved."})},5000);
-  Promise.all(ops).then(function(){clearTimeout(slow);popup({title:wasEdit?"Trade updated":"Trade saved",text:tradeLine(t),more:wasEdit?null:{label:"Add another",fn:function(){go("new")}}});if(t.res==="L"&&old.res!=="L")setTimeout(function(){popClose();lossCoach()},2400)}).catch(function(e){clearTimeout(slow);popErr(wasEdit?"Could not update the trade":"Could not save the trade",e)});
+  Promise.all(ops).then(function(){clearTimeout(slow);popup({title:wasEdit?"Trade updated":"Trade saved",text:tradeLine(t)+cyn,more:wasEdit?null:{label:"Add another",fn:function(){go("new")}}});if(t.res==="L"&&old.res!=="L")setTimeout(function(){popClose();lossCoach()},2400)}).catch(function(e){clearTimeout(slow);popErr(wasEdit?"Could not update the trade":"Could not save the trade",e)});
+  try{var cv=calc(),vk=CYK(cv);if(vk&&cyk&&vk!==cyk)cySet(cyk===cv.cycles?"cur":String(cyk))}catch(e){}
   reset();go("journal");
 };
 function jclick(e){
@@ -3237,7 +3250,7 @@ $("lbx").onclick=function(e){e.stopPropagation();lbClose()};
 $("lb").onclick=function(e){if(e.target===this)lbClose()};
 var VIEWS=["tutorial","dashboard","new","journal","calendar","metrics","calculator","settings","accounts","plan","guide","posts","payouts"],CM=new Date(),CDAY=null,JD=null,CVR="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(!cm||cm[1]!==NTE)NTE=null;if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;if(v==="posts"){try{pFeedOn();pMarkSeen();pRender()}catch(e){}}if(v==="payouts"){try{pyRender()}catch(e){}}VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC);try{cyBar(lastC)}catch(e){}}}
+function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(!cm||cm[1]!==NTE)NTE=null;if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;if(v==="posts"){try{pFeedOn();pMarkSeen();pRender()}catch(e){}}if(v==="payouts"){try{pyRender()}catch(e){}}if(v==="new"){try{cyHint()}catch(e){}}VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC);try{cyBar(lastC)}catch(e){}}}
 window.addEventListener("hashchange",route);
 // Used by the Android app's Back button. Returns true when it handled the press.
 window.appBack=function(){
@@ -3293,7 +3306,7 @@ function viewC(c){
   var cap=k===1?num(S.start):c.pays[k-2].after,end=k<=c.pays.length?c.pays[k-1].before:c.bal,days=c.days.filter(function(d){return d.cyc===k}),map={};
   days.forEach(function(d){map[d.date]=d});
   var pays=c.pays.filter(function(p){return p.cyc===k});
-  return Object.assign({},c,{vk:k,vstart:cap,bal:end,net:days.reduce(function(s,d){return s+d.pl},0),days:days,map:map,cs:c.cs.filter(function(t){var d=c.map[t.date];return d&&d.cyc===k}),pays:pays,paid:pays.reduce(function(s,p){return s+p.amt},0),vtrades:S.trades.filter(function(t){return c.cycOf(t.date)===k}),inV:function(d){return c.cycOf(d)===k}})}
+  return Object.assign({},c,{vk:k,vstart:cap,bal:end,net:days.reduce(function(s,d){return s+d.pl},0),days:days,map:map,cs:c.cs.filter(function(t){return c.tcyc(t)===k}),pays:pays,paid:pays.reduce(function(s,p){return s+p.amt},0),vtrades:S.trades.filter(function(t){return c.tcyc(t)===k}),inV:function(d){return c.cycOf(d)===k}})}
 function cySet(v){CYV=v;try{localStorage.setItem("pm_cyv_"+uid+"_"+ACC,v)}catch(e){}render()}
 function cyBar(C0){
   var els=document.querySelectorAll(".cyb");if(!els.length)return;
@@ -3340,7 +3353,7 @@ function pyPub(){var o={},n=0;pyAll().forEach(function(p){o[p.id]={date:p.date,a
 function pyD(d){return d?new Date(d+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"\u2014"}
 function pyCycles(c){
   var out=[],cap=num(S.start),byc={};
-  c.cs.forEach(function(t){var d=c.map[t.date];if(!d)return;var k=d.cyc,o=byc[k]||(byc[k]={n:0,w:0,l:0,pl:0,from:t.date});o.n++;if(t.res==="P")o.w++;else if(t.res==="L")o.l++;o.pl+=amt(t);if(t.date<o.from)o.from=t.date});
+  c.cs.forEach(function(t){var k=c.tcyc(t),o=byc[k]||(byc[k]={n:0,w:0,l:0,pl:0,from:t.date});o.n++;if(t.res==="P")o.w++;else if(t.res==="L")o.l++;o.pl+=amt(t);if(t.date<o.from)o.from=t.date});
   for(var k=1;k<=c.cycles;k++){var o=byc[k]||{n:0,w:0,l:0,pl:0,from:""},ev=c.pays.filter(function(p){return p.cyc===k})[0]||null;
     out.push({k:k,cap:cap,n:o.n,w:o.w,l:o.l,pl:o.pl,from:o.from,ev:ev,end:ev?ev.before:c.bal});if(ev)cap=ev.after}
   return out}
@@ -3956,7 +3969,7 @@ else{
   window.addEventListener("online",function(){setTimeout(sessionCheck,800)});
   if(VIEWER)startViewer();
   else onAuthStateChanged(auth,function(u){
-    unsub();if(unP){unP();unP=null}if(unPh){unPh();unPh=null}if(!u)applyPhoto("");if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
+    window.__pmAuth=1;if(!u)document.documentElement.classList.remove("pmsi");document.documentElement.classList.remove("pmwait");unsub();if(unP){unP();unP=null}if(unPh){unPh();unPh=null}if(!u)applyPhoto("");if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     if(!u)pmReady();else setTimeout(pmReady,3500);
     try{var pws=$("spwst");if(pws){pws.textContent="";pws.style.color=""}}catch(e){}
