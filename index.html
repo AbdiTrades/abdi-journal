@@ -1668,7 +1668,9 @@ function pDownload(id){
    var u=URL.createObjectURL(new Blob([a],{type:png?"image/png":"image/jpeg"})),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);msg("Chart downloaded.")}
   catch(e){msg("Could not download the chart.")}
  }).catch(function(){msg("Could not load the chart.")})}
-function pDelPost(id){ask({t:"Delete this post?",m:"The post, its chart and all its comments will be removed.",ok:"Delete",danger:true},function(v){if(!v)return;Promise.all([remove(ref(db,"postthumbs/"+id)).catch(function(){}),remove(ref(db,"postimgs/"+id)).catch(function(){}),remove(ref(db,"postcomments/"+id)).catch(function(){})]).then(function(){return remove(ref(db,"posts/"+id))}).then(function(){delete POPEN[id];if(PUNS[id]){PUNS[id]();delete PUNS[id]}popup({title:"Post deleted",text:"It is no longer visible to others."})}).catch(function(e){popErr("Could not delete the post",e)})})}
+function pBinDel(id){var u=firebaseConfig&&firebaseConfig.pushUrl;if(!u||typeof auth==="undefined"||!auth||!auth.currentUser)return Promise.resolve(false);return auth.currentUser.getIdToken().then(function(t){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify({k:"pdel",id:id})})}).then(function(r){return r.ok}).catch(function(){return false})}
+function pDelPost(id){ask({t:"Delete this post?",m:"The post, its chart and all its comments will be removed.",ok:"Delete",danger:true},function(v){if(!v)return;var done=function(){delete POPEN[id];if(PUNS[id]){PUNS[id]();delete PUNS[id]}popup({title:"Post deleted",text:"It is no longer visible to others."})};
+  pBinDel(id).then(function(ok){if(ok){done();return}Promise.all([remove(ref(db,"postthumbs/"+id)).catch(function(){}),remove(ref(db,"postimgs/"+id)).catch(function(){}),remove(ref(db,"postcomments/"+id)).catch(function(){})]).then(function(){return remove(ref(db,"posts/"+id))}).then(done).catch(function(e){popErr("Could not delete the post",e)})})})}
 function pDelCom(id,cid){var c=PCM[id]||{},x=c[cid]||{},rs=x.par?[]:Object.keys(c).filter(function(k){return(c[k]||{}).par===cid});
  ask({t:"Delete this "+(x.par?"reply":"comment")+"?",m:rs.length?"Its "+rs.length+(rs.length===1?" reply":" replies")+" will be removed too.":"It will be removed for everyone.",ok:"Delete",danger:true},function(v){if(!v)return;
   var u={};u["postcomments/"+id+"/"+cid]=null;rs.forEach(function(k){u["postcomments/"+id+"/"+k]=null});
@@ -1889,7 +1891,7 @@ function onAccList(v){
   var ex=Object.keys(v).filter(function(k){return k!=="main"&&v[k]&&v[k].name}).sort(function(a,b){return (v[a].at||0)-(v[b].at||0)}).map(function(k){return{id:k,name:v[k].name}});
   ACCS=[{id:"main",name:(v.main&&v.main.name)||"Main account"}].concat(ex);
   if(!ACCS.some(function(a){return a.id===ACC})){switchAcc("main",true);return}
-  renderAcc();renderShare();
+  renderAcc();renderShare();try{usPush()}catch(e){}
 }
 function addAcc(){
   ask({t:"New trading account",m:"Give it a name, for example Prop firm 50K.",input:1,ok:"Create"},function(n){
@@ -3323,13 +3325,14 @@ function usKey(){return "pm_usc_"+uid}
 function usInit(u){USJ=Date.parse(u&&u.metadata&&u.metadata.creationTime)||0;usPush()}
 function usCount(){if(!uid||VIEWER)return;var m={};try{m=JSON.parse(localStorage.getItem(usKey())||"{}")||{}}catch(e){}
   m[ACC]=[S.trades.length,(S.pay||[]).length];try{localStorage.setItem(usKey(),JSON.stringify(m))}catch(e){}usPush()}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)try{usPush()}catch(e){}});setInterval(function(){if(!document.hidden)try{usPush()}catch(e){}},9e5);
 function usPush(){if(!uid||VIEWER||DELMODE)return;clearTimeout(USTM);USTM=setTimeout(usWrite,3000)}
 function usWrite(){if(!uid||VIEWER||DELMODE)return;var m={};try{m=JSON.parse(localStorage.getItem(usKey())||"{}")||{}}catch(e){}
   var tr=0,py=0;for(var k in m){tr+=+(m[k]&&m[k][0])||0;py+=+(m[k]&&m[k][1])||0}
-  var rec={un:String(UN||"").slice(0,40),em:String(EM||"").slice(0,120),joined:USJ||0,seen:Date.now(),tr:Math.min(tr,1e7),accs:Math.min((ACCS&&ACCS.length)||1,100),pays:Math.min(py,1e5),plat:window.AndroidApp?"app":"web"};
+  var now=Date.now(),isApp=!!window.AndroidApp,rec={un:String(UN||"").slice(0,40),em:String(EM||"").slice(0,120),joined:USJ||0,seen:now,tr:Math.min(tr,1e7),accs:Math.min((ACCS&&ACCS.length)||1,100),pays:Math.min(py,1e5),plat:isApp?"app":"web"};if(isApp)rec.sa=now;else rec.sw=now;
   var key=[rec.un,rec.em,rec.tr,rec.accs,rec.pays,rec.plat].join("|"),lk="pm_usw_"+uid,last=null;try{last=JSON.parse(localStorage.getItem(lk)||"null")}catch(e){}
-  if(last&&last.k===key&&Date.now()-last.t<216e5)return;
-  set(ref(db,"userstats/"+uid),rec).then(function(){try{localStorage.setItem(lk,JSON.stringify({k:key,t:Date.now()}))}catch(e){}}).catch(function(){})}
+  if(last&&last.k===key&&Date.now()-last.t<84e4)return;
+  update(ref(db,"userstats/"+uid),rec).then(function(){try{localStorage.setItem(lk,JSON.stringify({k:key,t:Date.now()}))}catch(e){}}).catch(function(){})}
 /* ---- Payouts & resets (funded accounts) ---- */
 var PYE=null;
 function pyAll(){return(S.pay||[]).filter(function(p){return p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date||"")&&num(p.amt)>0})}
