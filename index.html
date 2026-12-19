@@ -3235,7 +3235,7 @@ $("lbx").onclick=function(e){e.stopPropagation();lbClose()};
 $("lb").onclick=function(e){if(e.target===this)lbClose()};
 var VIEWS=["tutorial","dashboard","new","journal","calendar","metrics","calculator","settings","accounts","plan","guide","posts","payouts"],CM=new Date(),CDAY=null,JD=null,CVR="",DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];CM.setDate(1);
 function go(v){location.hash=v}
-function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(!cm||cm[1]!==NTE)NTE=null;if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;if(v==="posts"){try{pFeedOn();pMarkSeen();pRender()}catch(e){}}if(v==="payouts"){try{pyRender()}catch(e){}}VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC)}}
+function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d{4}-\d{2}-\d{2})$/);if(!cm||cm[1]!==NTE)NTE=null;if(cm){CDAY=cm[1];v="calendar";var pd=cm[1].split("-");CM=new Date(+pd[0],+pd[1]-1,1)}else if(v==="calendar")CDAY=null;if(v==="signup"||v==="signin")authView(v);if(VIEWS.indexOf(v)<0||(VIEWER&&v!=="dashboard"&&v!=="journal"))v="dashboard";if(!cm)raw=v;if(v==="new"&&CV&&CV!=="new")PV=CVR;CV=v;CVR=raw;if(v==="posts"){try{pFeedOn();pMarkSeen();pRender()}catch(e){}}if(v==="payouts"){try{pyRender()}catch(e){}}VIEWS.forEach(function(x){$("v-"+x).classList.toggle("on",x===v)});[].forEach.call($("nav").children,function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+v)});window.scrollTo(0,0);drawer(false);if(lastC){drawEq(lastC);renderCal(lastC);try{cyBar(lastC)}catch(e){}}}
 window.addEventListener("hashchange",route);
 // Used by the Android app's Back button. Returns true when it handled the press.
 window.appBack=function(){
@@ -3295,7 +3295,6 @@ function viewC(c){
 function cySet(v){CYV=v;try{localStorage.setItem("pm_cyv_"+uid+"_"+ACC,v)}catch(e){}render()}
 function cyBar(C0){
   var els=document.querySelectorAll(".cyb");if(!els.length)return;
-  var af=document.activeElement;if(af&&af.classList&&af.classList.contains("cysel"))return;
   if(C0.cycles<2){[].forEach.call(els,function(e){e.innerHTML=""});return}
   var cy=pyCycles(C0),k=CYK(C0),val=!k?"all":(k===C0.cycles?"cur":String(k));
   var op=function(v,t){return'<option value="'+v+'"'+(v===val?" selected":"")+'>'+t+'</option>'};
@@ -3304,8 +3303,8 @@ function cyBar(C0){
   o+=op("all","All cycles together");
   var x=k?cy[k-1]:null,cap=!k?"Every cycle together \u00B7 "+money(C0.paid)+" paid out in total":k===C0.cycles?"Cycle "+k+" started at "+money(x.cap)+" \u00B7 "+x.n+" closed trade"+(x.n===1?"":"s"):"Cycle "+k+" ended with a "+money(x.ev.amt)+" payout \u00B7 account reset to "+money(x.ev.after);
   var h='<div class="cyi"><span>Viewing</span><select class="cysel" aria-label="Choose which cycle to view">'+o+'</select></div><p class="hint cyp">'+cap+'</p>';
-  [].forEach.call(els,function(e){e.innerHTML=h})}
-document.addEventListener("change",function(e){var s=e.target.closest&&e.target.closest(".cysel");if(s)cySet(s.value)});
+  [].forEach.call(els,function(e){var fs=e.querySelector(".cysel");if(fs&&fs===document.activeElement){fs.value=val;var p=e.querySelector(".cyp");if(p)p.textContent=cap}else e.innerHTML=h})}
+document.addEventListener("change",function(e){var s=e.target.closest&&e.target.closest(".cysel");if(s){var v=s.value;try{s.blur()}catch(x){}cySet(v)}});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cyview]");if(!t)return;var k=+t.getAttribute("data-cyview"),C0=calc();JD=null;CYV=k>=C0.cycles?"cur":String(k);try{localStorage.setItem("pm_cyv_"+uid+"_"+ACC,CYV)}catch(x){}if(CV==="dashboard")render();else go("dashboard")});
 /* ---- Payouts & resets (funded accounts) ---- */
 var PYE=null;
