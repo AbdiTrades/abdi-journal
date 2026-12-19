@@ -1869,12 +1869,16 @@ var unPR=null,unPy=null;
 function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT,unPR,unPy].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=unNT=unPR=unPy=null}
 function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;var w=1800-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
 function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
+/* Fast start: keep a copy of your last data on this device and show it at once, then update from the server */
+function dcKey(){return "pm_dc_"+uid+"_"+ACC}
+function dcSave(){if(!uid||!TLOAD||VIEWER)return;try{localStorage.setItem(dcKey(),JSON.stringify({t:S.trades,p:S.pay||[],s:S.start,n:S.nt||{}},function(k,v){return typeof v==="string"&&v.length>3000&&v.indexOf("data:")===0?undefined:v}));localStorage.setItem("pm_lastuid",uid)}catch(e){}}
+function dcLoad(){try{var d=JSON.parse(localStorage.getItem(dcKey())||"null");if(!d||!Array.isArray(d.t))return false;S.trades=d.t;S.pay=d.p||[];S.start=d.s==null?100:d.s;S.nt=d.n||{};return true}catch(e){return false}}
 function sub(){
-  unsub();TLOAD=false;
-  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();pmReady();try{pyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
-  unNT=onValue(ref(db,base()+"/notrade"),function(sn){S.nt=sn.val()||{};render()},err);
-  unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render();try{usCount()}catch(e){}if(CV==="payouts")try{pyRender()}catch(e){}},err);
-  unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
+  unsub();TLOAD=false;if(!S.trades.length&&!(S.pay||[]).length)dcLoad();
+  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();dcSave();pmReady();try{pyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
+  unNT=onValue(ref(db,base()+"/notrade"),function(sn){S.nt=sn.val()||{};render();dcSave()},err);
+  unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render();dcSave();try{usCount()}catch(e){}if(CV==="payouts")try{pyRender()}catch(e){}},err);
+  unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render();dcSave()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
   unPR=onValue(ref(db,base()+"/settings/planRules"),function(sn){applyPlanRules(sn.val())},err);
@@ -3967,13 +3971,15 @@ else{
   setInterval(sessionCheck,120000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(sessionCheck,800)});
   window.addEventListener("online",function(){setTimeout(sessionCheck,800)});
+  if(!VIEWER){try{var lu=localStorage.getItem("pm_in")&&localStorage.getItem("pm_lastuid");if(lu){uid=lu;try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}if(dcLoad())render();else uid=null}}catch(e){uid=null}}
   if(VIEWER)startViewer();
   else onAuthStateChanged(auth,function(u){
     window.__pmAuth=1;if(!u)document.documentElement.classList.remove("pmsi");document.documentElement.classList.remove("pmwait");unsub();if(unP){unP();unP=null}if(unPh){unPh();unPh=null}if(!u)applyPhoto("");if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
     try{if(u)localStorage.setItem("pm_in","1");else localStorage.removeItem("pm_in")}catch(e){}
     if(!u)pmReady();else setTimeout(pmReady,300);
     try{var pws=$("spwst");if(pws){pws.textContent="";pws.style.color=""}}catch(e){}
-    if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;try{pStop()}catch(e){}try{pPushOff()}catch(e){}lockClear();uid=null;HDC.clear();HDQ.length=0;SHARES={};S={start:100,trades:[]};sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
+    if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;try{pStop()}catch(e){}try{pPushOff()}catch(e){}lockClear();uid=null;HDC.clear();HDQ.length=0;SHARES={};S={start:100,trades:[]};try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("pm_dc_")===0||k==="pm_lastuid")localStorage.removeItem(k)})}catch(e){}sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
+    if(uid&&uid!==u.uid){S={start:100,trades:[],pay:[],nt:{}}}
     uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
