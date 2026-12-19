@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>PipsMind admin</title>
+<style>
+:root{--bg:#000;--card:#111;--ink:#f4f4f5;--mute:#a1a1aa;--line:#27272a;--navy:#3b82f6;--gold:#fbbf24;--loss:#f87171;--win:#34d399}
+@media(prefers-color-scheme:light){:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#667085;--line:#d9e0ea;--navy:#0b1f3a;--gold:#c9a227;--loss:#b3261e;--win:#1b7a4b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.btn{border:0;border-radius:10px;background:var(--gold);color:#111;font:700 14px system-ui;padding:11px 16px;cursor:pointer}.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:8px 12px;font-size:13px}.btn:disabled{opacity:.6;cursor:default}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.lg form{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.lg h1{margin:0 0 4px;font:700 22px Georgia,serif}.lg p{margin:0 0 16px;color:var(--mute);font-size:13px}.lg label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+.lg input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui}
+.lg .btn{width:100%;margin-top:18px}.er{color:var(--loss);font-size:13px;min-height:18px;margin-top:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.top h1{margin:0;font:700 22px Georgia,serif}.top div{display:flex;gap:8px}
+.pys{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 14px}
+.pyc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pyc small{display:block;color:var(--mute);font-size:12px}.pyc b{display:block;font-size:21px;margin:2px 0}
+#tst{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}#tst.on{opacity:1}
+[hidden]{display:none!important}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.mb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
+.mb h3{margin:0;font:700 19px Georgia,serif}.mb .uid{color:var(--mute);font-size:11px;word-break:break-all;margin:2px 0 10px}.mb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:14px}.mb dt{color:var(--mute)}.mb dd{margin:0;word-break:break-word}
+.mb .ac{display:grid;gap:8px;margin:8px 0}.mb .btn.dg{background:transparent;color:var(--loss);border:1px solid var(--loss)}.mb .mm{min-height:20px;font-size:13px;margin:6px 0}.mb input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui;margin:8px 0}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}.tag.ok{background:rgba(52,211,153,.18);color:var(--win)}.tag.off{background:rgba(248,113,113,.18);color:var(--loss)}
+
+.adh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px}.adh h2{font:700 22px Georgia,serif;margin:0}
+.adn{color:var(--mute);font-size:13px;margin:0 0 12px}
+.adtabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto}.adtabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 13px system-ui;cursor:pointer;white-space:nowrap}.adtabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.adc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}.adc h3{margin:0 0 10px;font:700 15px system-ui}
+.adg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.adg .adc{margin:0}
+.adb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.adb span:first-child{width:96px;flex:none;color:var(--mute)}.adb em{flex:1;display:block}.adb i{display:block;height:10px;border-radius:6px;background:var(--navy);min-width:2px}.adb b{min-width:28px;text-align:right}
+.adt{width:100%;border-collapse:collapse;font-size:13px}.adt th,.adt td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.adt th{color:var(--mute);font-weight:700;cursor:pointer}
+.adw{overflow-x:auto}
+.adr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.adr p{margin:4px 0;font-size:14px;word-break:break-word}.adr small{color:var(--mute)}.adr .ar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.adq{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px system-ui;margin:0 0 10px;box-sizing:border-box}
+.adz{color:var(--mute);font-size:13px;margin:6px 0}
+</style></head><body>
+<div class="lg" id="lg"><form id="lgf" autocomplete="on"><h1>PipsMind admin</h1><p>Private area. Sign in every time you open this page.</p>
+<label for="em">Email (username)</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<button class="btn" id="lgb" type="submit">Sign in</button><div class="er" id="ler" role="alert"></div></form></div>
+<div class="wrap" id="app" hidden><div class="top"><h1>Admin dashboard</h1><div><button type="button" class="btn gh sm" id="adrf">Refresh</button><button type="button" class="btn gh sm" id="so">Sign out</button></div></div><p class="adn" id="adst">Loading&hellip;</p><div id="admain"></div></div>
+<div class="md" id="md" hidden><div class="mb" id="mbx"></div></div>
+<div id="tst"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+import { initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, get, set, remove, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { firebaseConfig } from "./firebase-config.js";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pAgo(t){if(!t)return"never";var s=Math.max(0,(Date.now()-t)/1e3);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";var d=Math.floor(s/86400);return d+(d===1?" day ago":" days ago")}
+var tt=null;function msg(t){var e=$("tst");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},2600)}
+var app=initializeApp(firebaseConfig);
+try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider("6LeRlD4uAAAAABa95L77qXp0CQrN_bRicHxUzWD6"),isTokenAutoRefreshEnabled:true})}catch(e){}
+/* In-memory sign-in only: nothing is remembered, so every visit asks again. */
+var auth=initializeAuth(app,{persistence:inMemoryPersistence}),db=getDatabase(app),uid=null,idle=null,fails=0,lockUntil=0;
+var ISADM=true;
+var ADPQ="",ADPL=40,ADLE="",ADU=[],ADP=[],ADR={},ADT="ov",ADS="seen",ADQ="",ADL=50,ADLD=false,ADAT=0;
+function admLoad(){var st=$("adst");if(st)st.textContent="Loading\u2026";
+  Promise.all([get(ref(db,"userstats")),get(query(ref(db,"posts"),limitToLast(300))),get(ref(db,"postreports")),admCall("list","").catch(function(e){return{err:e.message}})]).then(function(x){
+    var u=x[0].val()||{},L=x[3]&&x[3].users,seen={};ADLE=L?"":(x[3]&&x[3].err)||"";ADU=[];if(L)L.forEach(function(a){var q=u[a.id]||null;seen[a.id]=1;ADU.push(Object.assign({id:a.id,ns:!q},q||{},{em:a.em||(q&&q.em)||"",joined:(q&&q.joined)||a.c,seen:Math.max((q&&q.seen)||0,a.l||0)}))});Object.keys(u).forEach(function(k){if(!seen[k])ADU.push(Object.assign({id:k},u[k]))});
+    var p=x[1].val()||{};ADP=Object.keys(p).map(function(k){return Object.assign({id:k},p[k])});
+    ADR=x[2].val()||{};ADLD=true;ADAT=Date.now();admDraw()
+  }).catch(function(e){var s=$("adst");if(s)s.textContent="Could not load: "+((e&&e.message)||"error")})}
+function admRender(){if(!ISADM)return;if(!ADLD)admLoad();else admDraw()}
+function adDk(t){var d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function adBars(v,lab){var w=600,h=150,p=22,mx=Math.max(1,Math.max.apply(null,v)),bw=(w-p*2)/v.length,s='<svg viewBox="0 0 '+w+' '+(h+26)+'" width="100%" role="img" aria-label="Sign-ups per day, last 30 days"><line x1="'+p+'" y1="'+h+'" x2="'+(w-p)+'" y2="'+h+'" stroke="var(--line)"/>';
+  v.forEach(function(n,i){var bh=Math.round(n/mx*(h-16));s+='<rect x="'+(p+i*bw+2)+'" y="'+(h-bh)+'" width="'+(bw-4)+'" height="'+bh+'" rx="3" fill="'+(i===v.length-1?"var(--gold)":"var(--navy)")+'"><title>'+lab[i]+": "+n+" new</title></rect>"});
+  return s+'<text x="'+p+'" y="'+(h+17)+'" font-size="11" fill="var(--mute)">'+lab[0]+'</text><text x="'+(w-p)+'" y="'+(h+17)+'" font-size="11" text-anchor="end" fill="var(--mute)">'+lab[lab.length-1]+'</text><text x="'+p+'" y="11" font-size="11" fill="var(--mute)">most in a day: '+mx+"</text></svg>"}
+function adDist(rows){var mx=Math.max(1,Math.max.apply(null,rows.map(function(x){return x[1]})));return rows.map(function(x){return '<div class="adb"><span>'+esc(x[0])+'</span><em><i style="width:'+Math.round(x[1]/mx*100)+'%"></i></em><b>'+x[1]+"</b></div>"}).join("")}
+function adKc(l,v,s){return '<div class="pyc"><small>'+l+"</small><b>"+v+"</b>"+(s?"<small>"+s+"</small>":"")+"</div>"}
+function adDate(t){return t?new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"\u2014"}
+function adUsers(){var q=ADQ.trim().toLowerCase(),L=ADU.filter(function(x){return!q||String(x.un||"").toLowerCase().indexOf(q)>=0||String(x.em||"").toLowerCase().indexOf(q)>=0});
+  var key={seen:function(a,b){return(b.seen||0)-(a.seen||0)},joined:function(a,b){return(b.joined||0)-(a.joined||0)},tr:function(a,b){return(b.tr||0)-(a.tr||0)},pays:function(a,b){return(b.pays||0)-(a.pays||0)},un:function(a,b){return String(a.un||"").toLowerCase()<String(b.un||"").toLowerCase()?-1:1},em:function(a,b){return String(a.em||"~").toLowerCase()<String(b.em||"~").toLowerCase()?-1:1}}[ADS]||function(){return 0};
+  L=L.slice().sort(key);var tot=L.length,shown=L.slice(0,ADL);
+  var h='<div class="adw"><table class="adt"><thead><tr><th data-ads="un">Username</th><th data-ads="em">Email</th><th data-ads="joined">Joined</th><th data-ads="seen">Last seen</th><th data-ads="tr">Trades</th><th>Accounts</th><th data-ads="pays">Payouts</th><th>On</th><th></th></tr></thead><tbody>';
+  shown.forEach(function(x){h+="<tr><td>"+(x.un?esc(x.un):"<small>(no name yet)</small>")+"</td><td>"+(x.em?esc(x.em):"\u2014")+"</td><td>"+adDate(x.joined)+"</td><td>"+pAgo(x.seen)+"</td><td>"+(x.ns?"\u2014":(x.tr||0))+"</td><td>"+(x.ns?"\u2014":(x.accs||1))+"</td><td>"+(x.ns?"\u2014":(x.pays||0))+"</td><td>"+(x.plat==="app"?"App":"Web")+"</td><td><button type=\"button\" class=\"btn gh sm\" data-adm=\""+esc(x.id)+"\">Manage</button></td></tr>"});
+  if(!shown.length)h+='<tr><td colspan="9" class="adz">No users found.</td></tr>';
+  h+="</tbody></table></div>";if(tot>shown.length)h+='<button type="button" class="btn gh sm" id="admore" style="margin-top:10px">Show more ('+(tot-shown.length)+" left)</button>";
+  return h+'<p class="adz">Showing '+shown.length+" of "+tot+". Sorted by "+({seen:"last seen",joined:"newest",tr:"most trades",pays:"most payouts",un:"username",em:"email"}[ADS])+". Tap a column title to sort.</p>"}
+function admDraw(){var st=$("adst"),mb=$("admain");if(!st||!mb)return;
+  var now=Date.now(),D=864e5,n7=0,n30=0,a1=0,a7=0,a30=0,trs=0,pys=0,app=0,web=0,bk=[0,0,0,0],tb=[0,0,0,0],sg={},days=[],lab=[];
+  ADU.forEach(function(x){var j=+x.joined||0,s=+x.seen||0,ago=now-s;if(j&&now-j<7*D)n7++;if(j&&now-j<30*D)n30++;if(j)sg[adDk(j)]=(sg[adDk(j)]||0)+1;
+    if(ago<D){a1++;bk[0]++}else if(ago<7*D)bk[1]++;else if(ago<30*D)bk[2]++;else bk[3]++;if(ago<7*D)a7++;if(ago<30*D)a30++;
+    var t=+x.tr||0;trs+=t;pys+=+x.pays||0;if(x.plat==="app")app++;else web++;tb[t===0?0:t<10?1:t<50?2:3]++});
+  for(var i=29;i>=0;i--){var d=new Date(now-i*D);days.push(sg[adDk(d)]||0);lab.push(d.toLocaleDateString(undefined,{day:"numeric",month:"short"}))}
+  var p7=0,cm=0,rx=0,rep=[],pc={};ADP.forEach(function(p){if(p.ts&&now-p.ts<7*D)p7++;cm+=+p.cc||0;Object.keys(p.rx||{}).forEach(function(k){rx+=+p.rx[k]||0});
+    if(ADR[p.id])rep.push(p);var nm=p.un||"(no name)";pc[p.uid||nm]=pc[p.uid||nm]||{n:0,un:nm};pc[p.uid||nm].n++});
+  rep.sort(function(a,b){return Object.keys(ADR[b.id]).length-Object.keys(ADR[a.id]).length});
+  var top=Object.keys(pc).map(function(k){return pc[k]}).sort(function(a,b){return b.n-a.n}).slice(0,5);
+  st.textContent="Updated "+pAgo(ADAT)+"."+(ADLE?" Emails are limited: "+ADLE+" (update the Worker to see every login).":" Trades and payouts show a dash for people who have not opened the latest version yet.");
+  var tabs='<div class="adtabs">'+[["ov","Overview"],["us","Users ("+ADU.length+")"],["po","All posts ("+ADP.length+")"],["co","Community"+(rep.length?" \u2022 "+rep.length+" reported":"")]].map(function(t){return'<button type="button" data-adt="'+t[0]+'" class="'+(ADT===t[0]?"on":"")+'">'+t[1]+"</button>"}).join("")+"</div>";
+  var body="";
+  if(ADT==="ov"){
+    body='<div class="pys">'+adKc("Total users",ADU.length)+adKc("New in 7 days",n7)+adKc("New in 30 days",n30)+adKc("Active today",a1)+adKc("Active in 7 days",a7)+adKc("Active in 30 days",a30)+adKc("Trades logged",trs,ADU.length?"about "+(trs/ADU.length).toFixed(1)+" per user":"")+adKc("Payouts recorded",pys)+adKc("Posts",ADP.length,p7+" in the last 7 days")+adKc("Comments",cm)+adKc("Reactions",rx)+adKc("Open reports",rep.length)+"</div>"
+    +'<div class="adc"><h3>New users per day (last 30 days)</h3>'+adBars(days,lab)+"</div>"
+    +'<div class="adg"><div class="adc"><h3>Where people use it</h3>'+adDist([["Android app",app],["Website",web]])+'</div><div class="adc"><h3>Last active</h3>'+adDist([["Today",bk[0]],["2\u20137 days",bk[1]],["8\u201330 days",bk[2]],["Over 30 days",bk[3]]])+'</div><div class="adc"><h3>Trades per user</h3>'+adDist([["None yet",tb[0]],["1\u20139",tb[1]],["10\u201349",tb[2]],["50 or more",tb[3]]])+"</div></div>"}
+  else if(ADT==="po"){body='<input class="adq" id="adpq" type="search" placeholder="Search posts by text or username" autocomplete="off" value="'+esc(ADPQ)+'"><div id="adpl">'+adPosts()+"</div>"}
+  else if(ADT==="us"){body='<input class="adq" id="adq" type="search" placeholder="Search by username or email" autocomplete="off" value="'+esc(ADQ)+'"><div id="adtbl">'+adUsers()+"</div>"}
+  else{
+    body='<div class="adc"><h3>Reported posts</h3>';
+    if(!rep.length)body+='<p class="adz">Nothing reported. All clear.</p>';
+    rep.forEach(function(p){var n=Object.keys(ADR[p.id]).length;body+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+n+" report"+(n>1?"s":"")+(p.img?" \u00B7 has chart":"")+((+p.rc||0)>=3?" \u00B7 HIDDEN from the feed":"")+"</small><p>"+esc(String(p.text||"").slice(0,400))+'</p><div class="ar"><button type="button" class="btn gh sm" data-adis="'+esc(p.id)+'">'+((+p.rc||0)>=3?"Restore post (reports were wrong)":"Dismiss reports")+'</button><button type="button" class="btn sm" style="color:var(--loss)" data-adel="'+esc(p.id)+'">Delete post</button></div></div>'});
+    body+="</div>";
+    body+='<div class="adg"><div class="adc"><h3>Top posters</h3>'+(top.length?adDist(top.map(function(x){return[x.un,x.n]})):'<p class="adz">No posts yet.</p>')+'</div><div class="adc"><h3>Latest posts</h3>';
+    ADP.slice().sort(function(a,b){return(b.ts||0)-(a.ts||0)}).slice(0,8).forEach(function(p){body+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+(p.cc||0)+' comments</small><p>'+esc(String(p.text||"").slice(0,140))+'</p><div class="ar"><button type="button" class="btn sm" style="color:var(--loss)" data-adel="'+esc(p.id)+'">Delete</button></div></div>'});
+    body+='</div></div><p class="adz">Looks at the latest 300 posts.</p>'}
+  mb.innerHTML=tabs+body}
+function adPosts(){var q=ADPQ.trim().toLowerCase(),L=ADP.filter(function(p){return!q||String(p.text||"").toLowerCase().indexOf(q)>=0||String(p.un||"").toLowerCase().indexOf(q)>=0}).sort(function(a,b){return(b.ts||0)-(a.ts||0)}),sh=L.slice(0,ADPL),h="";
+  sh.forEach(function(p){var n=ADR[p.id]?Object.keys(ADR[p.id]).length:0,hid=(+p.rc||0)>=3;h+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+(p.cc||0)+" comments"+(p.img?" \u00B7 has chart":"")+(n?" \u00B7 "+n+" report"+(n>1?"s":""):"")+(hid?" \u00B7 HIDDEN from the feed":"")+"</small><p>"+esc(String(p.text||"").slice(0,300))+'</p><div class="ar">'+(n||hid?'<button type="button" class="btn gh sm" data-adis="'+esc(p.id)+'">'+(hid?"Restore post":"Dismiss reports")+"</button>":"")+'<button type="button" class="btn sm" style="color:var(--loss)" data-adel="'+esc(p.id)+'">Delete post</button></div></div>'});
+  if(!sh.length)h='<p class="adz">No posts found.</p>';if(L.length>sh.length)h+='<button type="button" class="btn gh sm" id="adpmore">Show more ('+(L.length-sh.length)+" left)</button>";
+  return h+'<p class="adz">Showing '+sh.length+" of "+L.length+" (latest 300 posts).</p>"}
+function admDel(id){(function(v){if(!v)return;
+  Promise.all([remove(ref(db,"postthumbs/"+id)),remove(ref(db,"postimgs/"+id)),remove(ref(db,"postcomments/"+id)),remove(ref(db,"postreports/"+id))]).then(function(){return remove(ref(db,"posts/"+id))}).then(function(){ADP=ADP.filter(function(p){return p.id!==id});delete ADR[id];admDraw();msg("Post deleted.")}).catch(function(e){msg("Could not delete: "+((e&&e.message)||"error"))})})(confirm("Delete this post?\n\nThe post, its chart, its comments and its reports will be removed for everyone."))}
+function admDis(id){Promise.all([remove(ref(db,"postreports/"+id)),set(ref(db,"posts/"+id+"/rc"),0)]).then(function(){delete ADR[id];ADP.forEach(function(p){if(p.id===id)p.rc=0});admDraw();msg("Reports cleared. The post is visible again.")}).catch(function(e){msg("Could not dismiss: "+((e&&e.message)||"error"))})}
+
+function admDrawSafe(){try{admDraw()}catch(e){}}
+var MU=null;
+function admCall(a,t){var cu=auth.currentUser,url=firebaseConfig.pushUrl;if(!cu)return Promise.reject(new Error("You are signed out."));if(!url)return Promise.reject(new Error("pushUrl is missing in firebase-config.js"));
+  return cu.getIdToken().then(function(tok){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({k:"adm",a:a,t:t})})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||("Error "+r.status));return j})})}
+function mdClose(){$("md").hidden=true;MU=null}
+function mdOpen(id){var x=ADU.filter(function(u){return u.id===id})[0];if(!x)return;MU={id:id,x:x,info:null,err:"",note:"",cf:null,busy:false};$("md").hidden=false;mdDraw();
+  admCall("info",id).then(function(i){if(MU&&MU.id===id){MU.info=i;mdDraw()}}).catch(function(e){if(MU&&MU.id===id){MU.err=e.message;mdDraw()}})}
+function mdDraw(){if(!MU)return;var x=MU.x,i=MU.info,h='<h3>'+(x.un?esc(x.un):"(no name)")+'</h3><div class="uid">'+esc(x.id)+"</div>";
+  if(MU.cf){var c=MU.cf;h+='<p>'+esc(c.text)+'</p><input id="mdw" autocomplete="off" placeholder="Type '+c.word+' to confirm"><div class="ac"><button type="button" class="btn dg" id="mdgo" disabled>'+esc(c.btn)+'</button><button type="button" class="btn gh" data-m="back">Cancel</button></div><div class="mm" id="mdm">'+esc(MU.note)+"</div>";$("mbx").innerHTML=h;return}
+  h+="<dl>"+(i?"<dt>Email</dt><dd>"+esc(i.email||x.em||"\u2014")+"</dd><dt>Sign-in</dt><dd>"+(i.providers.indexOf("password")>=0?"Email and password":"")+(i.providers.indexOf("google.com")>=0?(i.providers.indexOf("password")>=0?" + ":"")+"Google":"")+"</dd><dt>Status</dt><dd><span class=\"tag "+(i.disabled?"off\">Disabled":"ok\">Active")+"</span></dd><dt>Last sign-in</dt><dd>"+(i.last?pAgo(i.last):"\u2014")+"</dd>":"<dt>Login</dt><dd>"+(MU.err?'<span style="color:var(--loss)">'+esc(MU.err)+"</span>":"Loading\u2026")+"</dd>")
+   +"<dt>Joined</dt><dd>"+adDate(x.joined||(i&&i.created))+"</dd><dt>Last seen</dt><dd>"+pAgo(x.seen)+"</dd><dt>Trades</dt><dd>"+(x.tr||0)+"</dd><dt>Accounts</dt><dd>"+(x.accs||1)+"</dd><dt>Payouts</dt><dd>"+(x.pays||0)+"</dd><dt>Uses</dt><dd>"+(x.plat==="app"?"Android app":"Website")+"</dd></dl>";
+  var dis=!i||MU.busy;h+='<div class="ac"><button type="button" class="btn gh" data-m="pw"'+((!i||MU.busy||i.providers.indexOf("password")<0)?" disabled":"")+'>Send password reset email</button><button type="button" class="btn gh" data-m="tg"'+(dis?" disabled":"")+">"+(i&&i.disabled?"Enable this account":"Disable this account")+'</button><button type="button" class="btn dg" data-m="rs"'+(dis?" disabled":"")+'>Reset journal data</button><button type="button" class="btn dg" data-m="dp"'+(dis?" disabled":"")+'>Delete their posts ('+ADP.filter(function(p){return p.uid===x.id}).length+')</button><button type="button" class="btn dg" data-m="dl"'+(dis?" disabled":"")+'>Delete user</button><button type="button" class="btn gh" data-m="x">Close</button></div><div class="mm" id="mdm">'+esc(MU.note)+"</div>";
+  if(i&&i.providers.indexOf("password")<0)h+='<p class="adz">This person signs in with Google, so there is no password to reset.</p>';$("mbx").innerHTML=h}
+function mdNote(t,bad){if(!MU)return;MU.note=t;var m=$("mdm");if(m){m.textContent=t;m.style.color=bad?"var(--loss)":"var(--win)"}}
+function mdAct(k){if(!MU||MU.busy)return;var id=MU.id,i=MU.info;
+  if(k==="x"){mdClose();return}
+  if(k==="back"){MU.cf=null;MU.note="";mdDraw();return}
+  if(k==="pw"){MU.busy=true;mdDraw();sendPasswordResetEmail(auth,i.email).then(function(){MU.busy=false;mdDraw();mdNote("Password reset email sent to "+i.email,false)}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not send: "+((e&&e.code)||(e&&e.message)||"error"),true)});return}
+  if(k==="tg"){var a=i.disabled?"enable":"disable";if(!confirm((i.disabled?"Enable":"Disable")+" this account?"+(i.disabled?"":"\n\nThey will not be able to sign in until you enable it again.")))return;
+    MU.busy=true;mdDraw();admCall(a,id).then(function(){MU.busy=false;i.disabled=!i.disabled;mdDraw();mdNote(i.disabled?"Account disabled.":"Account enabled.",false)}).catch(function(e){MU.busy=false;mdDraw();mdNote(e.message,true)});return}
+  if(k==="dp"){var mine=ADP.filter(function(p){return p.uid===id});if(!mine.length){mdNote("No posts found for this person.",true);return}if(!confirm("Delete "+mine.length+" post"+(mine.length>1?"s":"")+" by this person, with their charts and comments?"))return;
+    MU.busy=true;mdDraw();Promise.all(mine.map(function(p){return Promise.all([remove(ref(db,"postthumbs/"+p.id)),remove(ref(db,"postimgs/"+p.id)),remove(ref(db,"postcomments/"+p.id)),remove(ref(db,"postreports/"+p.id))]).then(function(){return remove(ref(db,"posts/"+p.id))})})).then(function(){var ids={};mine.forEach(function(p){ids[p.id]=1;delete ADR[p.id]});ADP=ADP.filter(function(p){return!ids[p.id]});MU.busy=false;mdDraw();mdNote("Deleted "+mine.length+" post"+(mine.length>1?"s":"")+".",false);admDraw()}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not delete: "+((e&&e.message)||"error"),true)});return}
+  if(k==="rs"){MU.cf={a:"reset",word:"RESET",btn:"Reset journal data",text:"This erases all trades, accounts, payouts, settings and share links for this person. Their login and username stay. It cannot be undone."};MU.note="";mdDraw();return}
+  if(k==="dl"){MU.cf={a:"delete",word:"DELETE",btn:"Delete this user",text:"This deletes the login and every piece of data for this person. Their posts stay until you delete them in the Community tab. It cannot be undone."};MU.note="";mdDraw();return}
+  if(k==="go"){var c=MU.cf;MU.busy=true;$("mdgo").disabled=true;mdNote("Working\u2026",false);
+    admCall(c.a,id).then(function(){var x=MU.x;if(c.a==="delete"){ADU=ADU.filter(function(u){return u.id!==id});mdClose();admDraw();msg("User deleted.")}else{x.tr=0;x.pays=0;x.accs=1;MU.busy=false;MU.cf=null;mdDraw();mdNote("Journal data reset.",false);admDraw()}}).catch(function(e){if(MU){MU.busy=false;$("mdgo").disabled=false;mdNote(e.message,true)}})}}
+$("md").addEventListener("click",function(e){if(e.target===$("md")&&!(MU&&MU.busy)){mdClose();return}var b=e.target.closest("[data-m],#mdgo");if(!b)return;mdAct(b.id==="mdgo"?"go":b.dataset.m)});
+$("md").addEventListener("input",function(e){if(e.target.id==="mdw"&&MU&&MU.cf)$("mdgo").disabled=e.target.value.trim()!==MU.cf.word});
+
+function out(note){mdClose();uid=null;ADU=[];ADP=[];ADR={};ADLD=false;clearTimeout(idle);try{signOut(auth)}catch(e){}$("app").hidden=true;$("lg").hidden=false;$("pw").value="";if(note)$("ler").textContent=note}
+function bump(){clearTimeout(idle);idle=setTimeout(function(){out("Signed out after 15 minutes of no activity.")},9e5)}
+["click","keydown","touchstart"].forEach(function(n){document.addEventListener(n,function(){if(uid)bump()},{passive:true})});
+$("lgf").addEventListener("submit",function(e){e.preventDefault();var er=$("ler"),b=$("lgb");er.textContent="";
+  if(Date.now()<lockUntil){er.textContent="Too many tries. Wait "+Math.ceil((lockUntil-Date.now())/1e3)+" seconds.";return}
+  b.disabled=true;b.textContent="Checking\u2026";
+  signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value).then(function(c){
+    return get(ref(db,"admins/"+c.user.uid)).then(function(sn){
+      if(sn.val()!==true){fails++;throw {code:"not-admin"}}
+      uid=c.user.uid;fails=0;$("lg").hidden=true;$("app").hidden=false;$("pw").value="";ADT="ov";admLoad();bump()},
+      function(){fails++;throw {code:"not-admin"}})
+  }).catch(function(x){var c=x&&x.code||"";if(c!=="not-admin")fails++;try{signOut(auth)}catch(e){}
+    if(fails>=5){lockUntil=Date.now()+30000;fails=0}
+    er.textContent=c==="not-admin"?"This account is not an admin.":(c.indexOf("network")>=0?"No internet connection.":(c.indexOf("too-many")>=0?"Too many tries. Please wait a few minutes.":"Wrong email or password."))
+  }).then(function(){b.disabled=false;b.textContent="Sign in"})});
+$("so").addEventListener("click",function(){out("You are signed out.")});
+(function(){var sec=$("app");
+  sec.addEventListener("click",function(e){var t=e.target.closest("button,th");if(!t||!uid)return;
+    if(t.id==="adrf"){ADLD=false;admLoad();return}
+    if(t.dataset.adt){ADT=t.dataset.adt;admDraw();return}
+    if(t.dataset.ads){ADS=t.dataset.ads;ADL=50;var b=$("adtbl");if(b)b.innerHTML=adUsers();return}
+    if(t.id==="admore"){ADL+=50;var b2=$("adtbl");if(b2)b2.innerHTML=adUsers();return}
+    if(t.id==="adpmore"){ADPL+=40;var b3=$("adpl");if(b3)b3.innerHTML=adPosts();return}
+    if(t.dataset.adm){mdOpen(t.dataset.adm);return}
+    if(t.dataset.adel){admDel(t.dataset.adel);return}
+    if(t.dataset.adis){admDis(t.dataset.adis);return}});
+  sec.addEventListener("input",function(e){if(e.target.id==="adpq"){ADPQ=e.target.value;ADPL=40;var b4=$("adpl");if(b4)b4.innerHTML=adPosts();return}if(e.target.id==="adq"){ADQ=e.target.value;ADL=50;var b=$("adtbl");if(b)b.innerHTML=adUsers()}});
+})();
+</script></body></html>

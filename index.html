@@ -1868,9 +1868,9 @@ function pmReady(){var w=3000-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(f
 function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
 function sub(){
   unsub();TLOAD=false;
-  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();pmReady();try{pyAnnounce()}catch(e){}},err);
+  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();pmReady();try{pyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
   unNT=onValue(ref(db,base()+"/notrade"),function(sn){S.nt=sn.val()||{};render()},err);
-  unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render();if(CV==="payouts")try{pyRender()}catch(e){}},err);
+  unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render();try{usCount()}catch(e){}if(CV==="payouts")try{pyRender()}catch(e){}},err);
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
@@ -2562,7 +2562,7 @@ function delMe(){
       Object.keys(SHARES||{}).forEach(function(a){var m=SHARES[a];if(m&&typeof m==="object")Object.keys(m).forEach(function(k){toks.push(k)})});
       stp("Turning off share links");
       Promise.all(toks.map(function(k){return remove(ref(db,"public/"+k)).catch(function(){})}))
-        .then(function(){stp("Deleting your journal data");return remove(ref(db,"users/"+uidn))})
+        .then(function(){stp("Deleting your journal data");return remove(ref(db,"userstats/"+uidn)).catch(function(){}).then(function(){return remove(ref(db,"users/"+uidn))})})
         .then(function(){stp("Deleting your login");return deleteUser(u)})
         .then(function(){$("dst").textContent="";$("dlg").classList.remove("on");setTimeout(function(){$("aerr").textContent="Your account was deleted.";toast("✓ Your account was deleted.")},400)})
         .catch(stop);
@@ -3317,6 +3317,19 @@ function pyAnnounce(){
     try{localStorage.setItem(k,"1")}catch(e){}
     popup({title:"New: Payouts & account resets \uD83D\uDCB0",text:"Trading a funded account? Record each payout and your account goes back to the capital you choose. Every cycle starts with fresh stats, and older cycles are one tap away in the Viewing box. Open Payouts in the menu to try it.",ok:"Maybe later",more:{label:"Open Payouts",fn:function(){go("payouts")}},ms:30000})
   })()}
+/* ---- Per-user summary (used by the private admin page) ---- */
+var USJ=0,USTM=null;
+function usKey(){return "pm_usc_"+uid}
+function usInit(u){USJ=Date.parse(u&&u.metadata&&u.metadata.creationTime)||0;usPush()}
+function usCount(){if(!uid||VIEWER)return;var m={};try{m=JSON.parse(localStorage.getItem(usKey())||"{}")||{}}catch(e){}
+  m[ACC]=[S.trades.length,(S.pay||[]).length];try{localStorage.setItem(usKey(),JSON.stringify(m))}catch(e){}usPush()}
+function usPush(){if(!uid||VIEWER||DELMODE)return;clearTimeout(USTM);USTM=setTimeout(usWrite,3000)}
+function usWrite(){if(!uid||VIEWER||DELMODE)return;var m={};try{m=JSON.parse(localStorage.getItem(usKey())||"{}")||{}}catch(e){}
+  var tr=0,py=0;for(var k in m){tr+=+(m[k]&&m[k][0])||0;py+=+(m[k]&&m[k][1])||0}
+  var rec={un:String(UN||"").slice(0,40),em:String(EM||"").slice(0,120),joined:USJ||0,seen:Date.now(),tr:Math.min(tr,1e7),accs:Math.min((ACCS&&ACCS.length)||1,100),pays:Math.min(py,1e5),plat:window.AndroidApp?"app":"web"};
+  var key=[rec.un,rec.em,rec.tr,rec.accs,rec.pays,rec.plat].join("|"),lk="pm_usw_"+uid,last=null;try{last=JSON.parse(localStorage.getItem(lk)||"null")}catch(e){}
+  if(last&&last.k===key&&Date.now()-last.t<216e5)return;
+  set(ref(db,"userstats/"+uid),rec).then(function(){try{localStorage.setItem(lk,JSON.stringify({k:key,t:Date.now()}))}catch(e){}}).catch(function(){})}
 /* ---- Payouts & resets (funded accounts) ---- */
 var PYE=null;
 function pyAll(){return(S.pay||[]).filter(function(p){return p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date||"")&&num(p.amt)>0})}
@@ -3953,7 +3966,7 @@ else{
     try{var cu=localStorage.getItem("pm_un");if(cu&&!UN){UN=cu;showName()}}catch(e){}
     unP=onValue(ref(db,"users/"+uid+"/profile/username"),function(sn){UN=sn.val()||"";showName();if(!UN&&!asked&&!GPEND&&!DELMODE){asked=true;askName()}},err);
     unPh=onValue(ref(db,"users/"+uid+"/profile/photo"),function(sn){applyPhoto(sn.val())},err);
-    try{pStart()}catch(e){}
+    try{pStart()}catch(e){}try{usInit(u)}catch(e){}
   });
 }
 </script>
