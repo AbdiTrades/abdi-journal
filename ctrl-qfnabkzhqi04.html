@@ -48,7 +48,7 @@
 .adq{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px system-ui;margin:0 0 10px;box-sizing:border-box}
 .adz{color:var(--mute);font-size:13px;margin:6px 0}
 </style></head><body>
-<div class="lg" id="lg"><form id="lgf" autocomplete="on"><h1>PipsMind admin</h1><p>Private area. Sign in every time you open this page.</p>
+<div class="lg" id="lg"><form id="lgf" autocomplete="on"><h1>PipsMind admin</h1><p>Private area. Sign in every time you open this page. Signs you out after 5 minutes of no activity. Changes ask for your PIN.</p>
 <label for="em">Email (username)</label><input id="em" type="email" autocomplete="username" required>
 <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
 <button class="btn" id="lgb" type="submit">Sign in</button><div class="er" id="ler" role="alert"></div></form></div>
@@ -60,6 +60,7 @@
 <main class="wrap"><p class="adn" id="adst">Loading&hellip;</p><div id="admain"></div></main></div><div class="scr" id="scr" hidden></div></div>
 <div class="iv" id="iv" hidden><button type="button" class="btn sm" id="ivx">Close</button><img id="ivi" alt="Post image"></div>
 <div class="md" id="md" hidden><div class="mb" id="mbx"></div></div>
+<div class="md" id="pn" hidden style="z-index:30"><div class="mb" role="dialog" aria-modal="true" aria-labelledby="pnh"><h3 id="pnh">Admin PIN</h3><p class="adz" id="pnt">Enter your PIN to make this change.</p><input id="pnin" type="password" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="PIN"><div class="mm" id="pne" role="alert" style="color:var(--loss)"></div><div class="ac"><button type="button" class="btn" id="pnok">Confirm</button><button type="button" class="btn gh" id="pnx">Cancel</button></div></div></div>
 <div id="tst"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -158,7 +159,7 @@ function adPosts(){var q=ADPQ.trim().toLowerCase(),L=ADP.filter(function(p){retu
   return h+'<p class="adz">Showing '+sh.length+" of "+L.length+" (latest 300 posts).</p>"}
 function admDel(id){if(!confirm("Delete this post?\n\nIt moves to the Bin, where you can restore it."))return;
   wcall({k:"pdel",id:id}).then(function(){ADP=ADP.filter(function(p){return p.id!==id});delete ADR[id];ADB=null;admDraw();msg("Post moved to the Bin.")}).catch(function(e){msg("Could not delete: "+((e&&e.message)||"error"))})}
-function admDis(id){Promise.all([remove(ref(db,"postreports/"+id)),set(ref(db,"posts/"+id+"/rc"),0)]).then(function(){delete ADR[id];ADP.forEach(function(p){if(p.id===id)p.rc=0});admDraw();msg("Reports cleared. The post is visible again.")}).catch(function(e){msg("Could not dismiss: "+((e&&e.message)||"error"))})}
+function admDis(id){pinAsk("Enter your PIN to restore this post or dismiss its reports.").then(function(){return Promise.all([remove(ref(db,"postreports/"+id)),set(ref(db,"posts/"+id+"/rc"),0)])}).then(function(){delete ADR[id];ADP.forEach(function(p){if(p.id===id)p.rc=0});admDraw();msg("Reports cleared. The post is visible again.")}).catch(function(e){msg("Could not dismiss: "+((e&&e.message)||"error"))})}
 
 function admEnrich(){var gen=++ADGN,todo=ADU.filter(function(x){return!x.en}).map(function(x){return x.id}).slice(0,300),total=todo.length,done=0;if(!total)return;
   (function next(){if(gen!==ADGN||!uid)return;if(!todo.length){ADPROG="";admDraw();return}var chunk=todo.slice(0,12);
@@ -166,8 +167,18 @@ function admEnrich(){var gen=++ADGN,todo=ADU.filter(function(x){return!x.en}).ma
       todo=todo.filter(function(id){return!rr[id]});done+=got;if(!got){ADPROG="";admDraw();return}ADPROG="Checking accounts and usernames: "+done+" of "+total+"\u2026";var st=$("adst");if(st)st.textContent=ADPROG;if(ADT==="us"){var b=$("adtbl");if(b)b.innerHTML=adUsers()}next()}).catch(function(){ADPROG="";if(gen===ADGN)admDraw()})})()}
 function admDrawSafe(){try{admDraw()}catch(e){}}
 var MU=null;
-function wcall(body){var cu=auth.currentUser,url=firebaseConfig.pushUrl;if(!cu)return Promise.reject(new Error("You are signed out."));if(!url)return Promise.reject(new Error("pushUrl is missing in firebase-config.js"));
+function wraw(body){var cu=auth.currentUser,url=firebaseConfig.pushUrl;if(!cu)return Promise.reject(new Error("You are signed out."));if(!url)return Promise.reject(new Error("pushUrl is missing in firebase-config.js"));
   return cu.getIdToken().then(function(tok){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||("Error "+r.status));e.status=r.status;throw e}return j})})}
+/* Every change asks for your PIN first. Looking at data does not. The Worker checks the PIN again, so it cannot be skipped. */
+var PNR=null,PFREE={list:1,enrich:1,binlist:1,info:1,pin:1};
+function pinAsk(why){return new Promise(function(res,rej){PNR={res:res,rej:rej,busy:false};$("pnin").value="";$("pne").textContent="";$("pnt").textContent=why||"Enter your PIN to make this change.";$("pn").hidden=false;setTimeout(function(){$("pnin").focus()},40)})}
+function pinClose(){$("pn").hidden=true;$("pnin").value="";$("pnok").disabled=false;PNR=null}
+function pinCancel(){var p=PNR;pinClose();if(p){var e=new Error("Cancelled. Nothing was changed.");e.cancel=true;p.rej(e)}}
+function pinGo(){if(!PNR||PNR.busy)return;var v=$("pnin").value.trim();if(!v){$("pne").textContent="Enter your PIN.";return}PNR.busy=true;$("pnok").disabled=true;$("pne").textContent="";
+  wraw({k:"adm",a:"pin",pin:v}).then(function(){var p=PNR;pinClose();if(p)p.res(v)}).catch(function(e){if(!PNR)return;PNR.busy=false;$("pnok").disabled=false;$("pne").textContent=e.message||"Wrong PIN.";$("pnin").value="";$("pnin").focus()})}
+$("pnok").addEventListener("click",pinGo);$("pnx").addEventListener("click",pinCancel);
+$("pnin").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();pinGo()}else if(e.key==="Escape")pinCancel()});
+function wcall(body){var need=!body.pin&&(body.k==="pdel"||(body.k==="adm"&&!PFREE[body.a]));if(!need)return wraw(body);return pinAsk().then(function(p){return wraw(Object.assign({},body,{pin:p}))})}
 function admCall(a,t,ex){return wcall(Object.assign({k:"adm",a:a,t:t},ex||{}))}
 function mdClose(){$("md").hidden=true;MU=null}
 function mdOpen(id){var x=ADU.filter(function(u){return u.id===id})[0];if(!x)return;MU={id:id,x:x,info:null,err:"",note:"",cf:null,busy:false};$("md").hidden=false;mdDraw();
@@ -183,11 +194,11 @@ function mdNote(t,bad){if(!MU)return;MU.note=t;var m=$("mdm");if(m){m.textConten
 function mdAct(k){if(!MU||MU.busy)return;var id=MU.id,i=MU.info;
   if(k==="x"){mdClose();return}
   if(k==="back"){MU.cf=null;MU.note="";mdDraw();return}
-  if(k==="pw"){MU.busy=true;mdDraw();sendPasswordResetEmail(auth,i.email).then(function(){MU.busy=false;mdDraw();mdNote("Password reset email sent to "+i.email,false)}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not send: "+((e&&e.code)||(e&&e.message)||"error"),true)});return}
+  if(k==="pw"){MU.busy=true;mdDraw();pinAsk("Enter your PIN to send a password reset email.").then(function(){return sendPasswordResetEmail(auth,i.email)}).then(function(){MU.busy=false;mdDraw();mdNote("Password reset email sent to "+i.email,false)}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not send: "+((e&&e.code)||(e&&e.message)||"error"),true)});return}
   if(k==="tg"){var a=i.disabled?"enable":"disable";if(!confirm((i.disabled?"Enable":"Disable")+" this account?"+(i.disabled?"":"\n\nThey will not be able to sign in until you enable it again.")))return;
     MU.busy=true;mdDraw();admCall(a,id).then(function(){MU.busy=false;i.disabled=!i.disabled;mdDraw();mdNote(i.disabled?"Account disabled.":"Account enabled.",false)}).catch(function(e){MU.busy=false;mdDraw();mdNote(e.message,true)});return}
   if(k==="dp"){var mine=ADP.filter(function(p){return p.uid===id});if(!mine.length){mdNote("No posts found for this person.",true);return}if(!confirm("Delete "+mine.length+" post"+(mine.length>1?"s":"")+" by this person? They move to the Bin and can be restored."))return;
-    MU.busy=true;mdDraw();Promise.all(mine.map(function(p){return wcall({k:"pdel",id:p.id})})).then(function(){var ids={};mine.forEach(function(p){ids[p.id]=1;delete ADR[p.id]});ADP=ADP.filter(function(p){return!ids[p.id]});MU.busy=false;mdDraw();mdNote("Moved "+mine.length+" post"+(mine.length>1?"s":"")+" to the Bin.",false);admDraw()}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not delete: "+((e&&e.message)||"error"),true)});return}
+    MU.busy=true;mdDraw();pinAsk("Enter your PIN to delete these posts.").then(function(pin){return Promise.all(mine.map(function(p){return wcall({k:"pdel",id:p.id,pin:pin})}))}).then(function(){var ids={};mine.forEach(function(p){ids[p.id]=1;delete ADR[p.id]});ADP=ADP.filter(function(p){return!ids[p.id]});MU.busy=false;mdDraw();mdNote("Moved "+mine.length+" post"+(mine.length>1?"s":"")+" to the Bin.",false);admDraw()}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not delete: "+((e&&e.message)||"error"),true)});return}
   if(k==="rs"){MU.cf={a:"reset",word:"RESET",btn:"Reset journal data",text:"This erases all trades, accounts, payouts, settings and share links for this person. Their login and username stay. It cannot be undone."};MU.note="";mdDraw();return}
   if(k==="dl"){MU.cf={a:"delete",word:"DELETE",btn:"Delete this user",text:"This deletes the login and every piece of data for this person. Their posts stay until you delete them in the Community tab. It cannot be undone."};MU.note="";mdDraw();return}
   if(k==="go"){var c=MU.cf;MU.busy=true;$("mdgo").disabled=true;mdNote("Working\u2026",false);
@@ -195,9 +206,13 @@ function mdAct(k){if(!MU||MU.busy)return;var id=MU.id,i=MU.info;
 $("md").addEventListener("click",function(e){if(e.target===$("md")&&!(MU&&MU.busy)){mdClose();return}var b=e.target.closest("[data-m],#mdgo");if(!b)return;mdAct(b.id==="mdgo"?"go":b.dataset.m)});
 $("md").addEventListener("input",function(e){if(e.target.id==="mdw"&&MU&&MU.cf)$("mdgo").disabled=e.target.value.trim()!==MU.cf.word});
 
-function out(note){mnClose();mdClose();uid=null;ADU=[];ADP=[];ADR={};ADLD=false;clearTimeout(idle);try{signOut(auth)}catch(e){}$("app").hidden=true;$("lg").hidden=false;$("pw").value="";if(note)$("ler").textContent=note}
-function bump(){clearTimeout(idle);idle=setTimeout(function(){out("Signed out after 15 minutes of no activity.")},9e5)}
-["click","keydown","touchstart"].forEach(function(n){document.addEventListener(n,function(){if(uid)bump()},{passive:true})});
+function out(note){try{if(PNR)pinCancel()}catch(e){}$("iv").hidden=true;mnClose();mdClose();uid=null;ADU=[];ADP=[];ADR={};ADLD=false;clearTimeout(idle);try{signOut(auth)}catch(e){}$("app").hidden=true;$("lg").hidden=false;$("pw").value="";if(note)$("ler").textContent=note}
+var IDLEMS=3e5,lastAct=Date.now(),warnT=null;
+function bump(){lastAct=Date.now();clearTimeout(idle);clearTimeout(warnT);warnT=setTimeout(function(){if(uid)msg("No activity. You will be signed out in 30 seconds.")},IDLEMS-3e4);idle=setTimeout(function(){out("Signed out after 5 minutes of no activity.")},IDLEMS)}
+function idleCheck(){if(uid&&Date.now()-lastAct>=IDLEMS)out("Signed out after 5 minutes of no activity.")}
+setInterval(idleCheck,10000);document.addEventListener("visibilitychange",idleCheck);
+var lastMv=0;
+["click","keydown","touchstart","scroll","mousemove","wheel"].forEach(function(n){document.addEventListener(n,function(){if(!uid)return;var t=Date.now();if((n==="mousemove"||n==="scroll"||n==="wheel")&&t-lastMv<2000)return;if(n==="mousemove"||n==="scroll"||n==="wheel")lastMv=t;bump()},{passive:true})});
 $("lgf").addEventListener("submit",function(e){e.preventDefault();var er=$("ler"),b=$("lgb");er.textContent="";
   if(Date.now()<lockUntil){er.textContent="Too many tries. Wait "+Math.ceil((lockUntil-Date.now())/1e3)+" seconds.";return}
   b.disabled=true;b.textContent="Checking\u2026";
