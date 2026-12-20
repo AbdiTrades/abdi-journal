@@ -961,6 +961,17 @@ body.ppon #pcomp,body.ppon #phint{display:none}
 .ppsub{margin:16px 0 8px;font-size:15px}
 #ppro textarea{width:100%;margin:8px 0}
 .pbe .pcact{display:flex;align-items:center;gap:8px}.pbe .pcact .pcnt{margin-right:auto}
+#epm{position:fixed;inset:0;z-index:185;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}#epm.on{display:flex}
+#epm .epc{position:relative;width:min(460px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px 22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.5);max-height:92vh;overflow:auto}
+#epm .epc h3{margin:0 0 14px;font-size:19px}
+#epm .epx{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;line-height:1}
+#epm .epav{display:flex;align-items:center;gap:14px;margin-bottom:14px}#epm .epav .sav{width:84px;height:84px;font-size:32px}#epm .epbt{display:flex;flex-wrap:wrap;gap:8px}
+#epm .epr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}#epm .epr label{margin:0}#epm .epr b{display:block;font-size:16px;word-break:break-all}
+#epm textarea{width:100%;margin:6px 0 8px}#epm .pcact{display:flex;align-items:center;gap:8px}#epm .pcact .pcnt{margin-right:auto}
+.sav.nop #epavl,#epav.nop #epavl{font:800 31px/1 "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#1a1405}
+#epav{overflow:hidden;box-shadow:0 0 0 2px var(--gold)}#epav.nop{background:linear-gradient(145deg,#fcd34d,#f59e0b);border-color:#fbbd23;color:#1a1405}
+#epav img{width:100%;height:100%;object-fit:cover}
+
 
 </style>
 </head>
@@ -1064,7 +1075,7 @@ body.ppon #pcomp,body.ppon #phint{display:none}
  <p class="hint" style="margin-top:12px">Your subscription: <b>Free</b>, no payment needed. Questions? <a href="mailto:info@pipsmind.com">info@pipsmind.com</a></p>
 </section><section id="v-settings" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
  <div class="sethd"><h2>Settings</h2></div>
- <div class="p spro"><div class="sav" id="sav"><img id="savi" alt="" hidden><span id="savl">?</span></div><div class="spi"><b id="spn">—</b><span id="spe"></span></div><div class="spb"><button class="btn gh sm" id="spph" type="button">Add photo</button> <button class="btn gh sm" id="sprm" type="button" style="display:none">Remove photo</button> <button class="btn gh sm" id="spun" type="button">Change username</button><input type="file" id="pfile" accept="image/*" hidden></div></div>
+ <div class="p spro"><div class="sav" id="sav"><img id="savi" alt="" hidden><span id="savl">?</span></div><div class="spi"><b id="spn">—</b><span id="spe"></span></div><div class="spb"><button class="btn sm" id="spedit" type="button">Edit profile</button></div></div>
  <div class="sset">
   <nav class="snav" id="snav"><button type="button" class="on" data-st="acct"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></i><span>Account</span></button><button type="button" data-st="sec"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></i><span>Security</span></button><button type="button" data-st="trd"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><span>Trading</span></button><button type="button" data-st="shr"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></i><span>Sharing</span></button><button type="button" class="lo" id="snlo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></i><span>Log out</span></button></nav>
   <div class="spanes">
@@ -1319,6 +1330,13 @@ document.addEventListener("click",function(e){var t=e.target.closest("#land [dat
 <div id="srch" role="dialog" aria-modal="true" aria-label="Search"><div class="sb"><div class="sh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sin" type="search" placeholder="Search pages, trades, accounts, settings…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sx" id="sx" type="button">Close</button></div><div id="sres"></div></div></div>
 <div id="dlpop" role="dialog" aria-label="Get the app"><div class="db"><h3>Get the PipsMind app</h3><p id="dlpt">Faster to open, full screen, and it keeps you signed in. Free for Android.</p><div class="dbb"><a class="go" id="dlgo" href="downloads/PipsMind.apk" download="PipsMind.apk">⬇ Download app</a><button class="no" id="dlno" type="button">Maybe later</button><button class="hv" id="dlhv" type="button">I already have it</button></div></div></div>
 <div id="dlg"><div class="p dbox"><h2 id="dt"></h2><p id="dm"></p><input id="di" style="display:none" maxlength="21"><label id="dshow" style="display:none;margin:6px 0 0;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="dshowc" style="width:auto;margin-right:6px">Show what I type</label><div class="dbt"><button class="btn gh" id="dn">Cancel</button><button class="btn" id="dy">OK</button></div></div></div>
+<div id="epm" role="dialog" aria-modal="true" aria-labelledby="eptt"><div class="epc"><button type="button" class="epx" id="epx" aria-label="Close">✕</button>
+ <h3 id="eptt">Edit profile</h3>
+ <div class="epav"><div class="sav" id="epav"><img id="epavi" alt="" hidden><span id="epavl">?</span></div><div class="epbt"><button class="btn gh sm" id="spph" type="button">Add photo</button> <button class="btn gh sm" id="sprm" type="button" style="display:none">Remove photo</button><input type="file" id="pfile" accept="image/*" hidden></div></div>
+ <div class="epr"><div><label>Username</label><b id="epun">—</b></div><button class="btn gh sm" id="spun" type="button">Change username</button></div>
+ <label for="epbio">Bio</label><textarea id="epbio" rows="5" maxlength="600" placeholder="Example: Gold and indices trader. Telegram t.me/yourname · Instagram instagram.com/yourname · Email me@example.com" aria-label="Your bio"></textarea>
+ <div class="pcact"><span class="pcnt" id="epc">0/600</span><button type="button" class="btn sm" id="epsv">Save bio</button></div><div class="nc" id="eper" style="min-height:18px"></div>
+ <p class="hint">Your bio is public to every PipsMind member and shows on your profile in Posts. Add the links or contact you want others to use. Never share passwords or account logins.</p></div></div>
 <div id="refm" role="dialog" aria-modal="true" aria-labelledby="reft"><div class="rfc"><button type="button" class="rfx" id="rfx" aria-label="Close">✕</button><div class="rfg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div><h3 id="reft">Refer a friend</h3><p id="rft">Send your personal link to a friend who trades. When they sign up with it, PipsMind remembers that you invited them.</p><div id="rfbox"><div class="rfl"><input id="rfi" readonly aria-label="Your referral link"><button type="button" class="rfp" id="rfc">Copy</button></div><div class="rfb"><button type="button" id="rfs">Share</button><a id="rfw" target="_blank" rel="noopener">WhatsApp</a><a id="rfe">Email</a></div></div><div class="rfn" id="rfn" aria-live="polite"></div></div></div>
 <div id="aic" role="dialog" aria-label="PipsMind AI assistant" aria-modal="false"><div class="aih"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.7 4.4 4.4 1.7-4.4 1.7L12 16.7l-1.7-4.4-4.4-1.7 4.4-1.7z" fill="#1c1300"/><path d="M18 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#1c1300"/></svg></i><div><b>PipsMind assistant</b><small id="aisub">Ask me how to use PipsMind</small></div><button type="button" class="aix" id="aix" aria-label="Close assistant">✕</button></div><div class="aimsg" id="aim" aria-live="polite"></div><div class="aics" id="aics"></div><form id="aif" autocomplete="off"><input id="aiq" type="text" maxlength="300" placeholder="Type your question…" aria-label="Type your question" enterkeyhint="send"><button type="submit">Send</button></form><div class="aian">Not financial advice. For anything else, email info@pipsmind.com.</div></div>
 <div id="supm" role="menu" aria-label="Contact options"><button type="button" role="menuitem" id="aiopen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#fbbd23"/><path d="M12 5.5l1.6 4.1 4.1 1.6-4.1 1.6L12 17l-1.6-4.2-4.1-1.6 4.1-1.6z" fill="#1c1300"/><path d="M17.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#1c1300"/></svg><span><b>Ask the AI assistant</b><small>Instant answers about PipsMind</small></span></button><a role="menuitem" href="mailto:info@pipsmind.com?subject=PipsMind%20support"><svg class="gml" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg><span><b>Email us</b><small>info@pipsmind.com</small></span></a><a role="menuitem" href="https://whatsapp.com/channel/0029VbEZhH25a23zS1A6hQ3r" target="_blank" rel="noopener"><svg class="wam" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span><b>WhatsApp channel</b><small>Join for updates</small></span></a></div>
@@ -1594,6 +1612,25 @@ function pProfInit(){
  if(pr){pr.addEventListener("click",function(e){var av=e.target.closest(".pa.has img");if(av){$("pvwi").src=av.src;$("pvw").classList.add("on");return}var b=e.target.closest("[data-pp]");if(!b)return;var a=b.getAttribute("data-pp");
    if(a==="back")pProfBack();else if(a==="edit"){PBEDIT=true;pProfDraw()}else if(a==="cancel"){PBEDIT=false;pProfDraw()}else if(a==="save")pBioSave()});
   pr.addEventListener("input",function(e){if(e.target.id==="pbta")$("pbc").textContent=e.target.value.length+"/"+PMAXBIO})}}
+/* ---- Edit profile (photo, username, bio) ---- */
+var EPDIRTY=false;
+function epCount(){var t=$("epbio");$("epc").textContent=t.value.length+"/"+PMAXBIO}
+function epOpen(){if(!uid)return;var m=$("epm"),ta=$("epbio");EPDIRTY=false;m.classList.add("on");document.body.style.overflow="hidden";
+ $("epun").textContent=UN||"\u2014";$("eper").textContent="";ta.value=PBIO;epCount();ta.disabled=true;
+ get(ref(db,"pubusers/"+uid)).then(function(sn){var v=sn.val()||{};PBIO=typeof v.bio==="string"?v.bio.slice(0,PMAXBIO):"";if(!EPDIRTY&&m.classList.contains("on")){ta.value=PBIO;epCount()}ta.disabled=false}).catch(function(){ta.disabled=false})}
+function epClose(){$("epm").classList.remove("on");document.body.style.overflow=""}
+function epSave(){var ta=$("epbio"),t=String(ta.value||"").replace(/\r/g,"").trim(),er=$("eper"),b=$("epsv");
+ er.style.color="var(--loss)";
+ if(t.length>PMAXBIO){er.textContent="Keep your bio under "+PMAXBIO+" characters.";return}
+ if(!UN){er.textContent="Set your username first: tap Change username.";return}
+ er.textContent="";b.disabled=true;
+ set(ref(db,"pubusers/"+uid),pDirRec(UN,t)).then(function(){PBIO=t;PDIR[uid]={un:UN,unl:UN.toLowerCase(),bio:t};EPDIRTY=false;b.disabled=false;er.style.color="var(--win)";er.textContent="\u2713 Bio saved";msg("\u2713 Bio saved");if(PPROF&&PPROF.uid===uid)pProfDraw()}).catch(function(e){b.disabled=false;er.style.color="var(--loss)";er.textContent="Could not save your bio. Check your internet, and that the new Firebase rules are published."})}
+function epInit(){
+ var m=$("epm");if(!m||m.getAttribute("data-i"))return;m.setAttribute("data-i","1");
+ $("spedit").onclick=epOpen;$("epx").onclick=epClose;$("epsv").onclick=epSave;
+ $("epbio").addEventListener("input",function(){EPDIRTY=true;epCount()});
+ m.addEventListener("click",function(e){if(e.target===m){epClose();return}var b=e.target.closest("#spph,#spun");if(b)setTimeout(epClose,0)});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on"))epClose()})}
 function pStop(){try{pProfReset()}catch(e){}if(PUNF){PUNF();PUNF=null}if(PUNN){PUNN();PUNN=null}Object.keys(PUNS).forEach(function(k){try{PUNS[k]()}catch(e){}});PUNS={};PF={};PCM={};PN={};POPEN={};PON=false;PNL=false;PLIM=30;PSK="";PMAX="";PNMAX="";PMY={};PTRAY={};if(PUNR){PUNR();PUNR=null}PEDIT=null;PPEDIT=null;PRPL=null;PRO={};pBadge();var f=$("pfeed");if(f)f.innerHTML=""}
 function pStart(){if(VIEWER||!uid)return;pStop();pPushOn();try{PSEEN=+localStorage.getItem("pm_pns_"+uid)||0}catch(e){PSEEN=0}try{PREP=JSON.parse(localStorage.getItem("pm_prep_"+uid)||"{}")||{}}catch(e){PREP={}}
  PUNR=onValue(ref(db,"users/"+uid+"/preacts"),function(sn){PMY=sn.val()||{};if(CV==="posts")pRender()},function(){});
@@ -1869,9 +1906,9 @@ function authView(v){var up=v==="signup",rs=v==="reset";$("auth").className=up?"
 var PHOTO="",unPh=null,PCK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 function setAvatars(){
   var nm=UN;if(!nm){try{nm=localStorage.getItem("pm_un")||""}catch(e){nm=""}}var l=(nm||EM||"?").charAt(0).toUpperCase();
-  ["pavl","savl"].forEach(function(i){var e=$(i);if(e){e.textContent=l;e.style.display=PHOTO?"none":""}});
-  ["pavi","savi"].forEach(function(i){var e=$(i);if(!e)return;if(PHOTO){e.src=PHOTO;e.hidden=false}else{e.removeAttribute("src");e.hidden=true}});
-  ["pav","sav"].forEach(function(i){var e=$(i);if(e)e.classList.toggle("nop",!PHOTO)});
+  ["pavl","savl","epavl"].forEach(function(i){var e=$(i);if(e){e.textContent=l;e.style.display=PHOTO?"none":""}});
+  ["pavi","savi","epavi"].forEach(function(i){var e=$(i);if(!e)return;if(PHOTO){e.src=PHOTO;e.hidden=false}else{e.removeAttribute("src");e.hidden=true}});
+  ["pav","sav","epav"].forEach(function(i){var e=$(i);if(e)e.classList.toggle("nop",!PHOTO)});
   var r=$("sprm");if(r)r.style.display=PHOTO?"":"none";
   var b=$("spph");if(b)b.textContent=PHOTO?"Change photo":"Add photo";
 }
@@ -2112,7 +2149,7 @@ $("lkoff").onclick=function(){
   document.querySelectorAll("#snav [data-st]").forEach(function(b){b.onclick=function(){tab(b.getAttribute("data-st"))}});
   try{var k=sessionStorage.getItem("pm_st");if(k&&document.querySelector('.spane[data-sp="'+k+'"]'))tab(k)}catch(e){}
   $("snlo").onclick=function(){ask({t:"Log out?",m:"You will need to sign in again on this device.",ok:"Log out"},function(v){if(v)signOut(auth)})};
-  $("spun").onclick=function(){$("who").click()};
+  $("spun").onclick=function(){$("who").click()};epInit();
   $("spdel").onclick=function(){$("ddel").click()};
   $("sppw").onclick=function(){
     var m=auth.currentUser&&auth.currentUser.email;if(!m)return;var st=$("spwst");
@@ -3398,6 +3435,7 @@ function route(){var raw=location.hash.slice(1),v=raw,cm=v.match(/^calendar\/(\d
 window.addEventListener("hashchange",route);
 // Used by the Android app's Back button. Returns true when it handled the press.
 window.appBack=function(){
+  if($("epm")&&$("epm").classList.contains("on")){epClose();return true}
   var ap=$("act");if(ap&&ap.style.display==="flex"){var ab=$("acin2")||$("acin");if(ab)ab.click();else ap.style.display="none";return true}
   if($("srch").classList.contains("on")){sclose();return true}
   var gs=$("gsu");if(gs&&gs.style.display==="flex"){$("gback").click();return true}
