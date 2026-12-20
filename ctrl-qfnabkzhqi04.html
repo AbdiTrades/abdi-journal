@@ -47,6 +47,7 @@
 .adr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.adr p{margin:4px 0;font-size:14px;word-break:break-word}.adr small{color:var(--mute)}.adr .ar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .adq{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px system-ui;margin:0 0 10px;box-sizing:border-box}
 .adz{color:var(--mute);font-size:13px;margin:6px 0}
+.btn.rd{background:var(--loss);color:#fff}.btn.dgr{background:transparent;color:var(--loss);border:1px solid var(--loss)}
 </style></head><body>
 <div class="lg" id="lg"><form id="lgf" autocomplete="on"><h1>PipsMind admin</h1><p>Private area. Sign in every time you open this page. Signs you out after 5 minutes of no activity. Changes ask for your PIN.</p>
 <label for="em">Email (username)</label><input id="em" type="email" autocomplete="username" required>
@@ -60,6 +61,7 @@
 <main class="wrap"><p class="adn" id="adst">Loading&hellip;</p><div id="admain"></div></main></div><div class="scr" id="scr" hidden></div></div>
 <div class="iv" id="iv" hidden><button type="button" class="btn sm" id="ivx">Close</button><img id="ivi" alt="Post image"></div>
 <div class="md" id="md" hidden><div class="mb" id="mbx"></div></div>
+<div class="md" id="cf" hidden style="z-index:25"><div class="mb" role="alertdialog" aria-modal="true" aria-labelledby="cft"><h3 id="cft"></h3><p id="cfm" style="font-size:14px;line-height:1.5;margin:10px 0 14px;white-space:pre-line"></p><div class="ac"><button type="button" class="btn" id="cfok"></button><button type="button" class="btn gh" id="cfx">Cancel</button></div></div></div>
 <div class="md" id="pn" hidden style="z-index:30"><div class="mb" role="dialog" aria-modal="true" aria-labelledby="pnh"><h3 id="pnh">Admin PIN</h3><p class="adz" id="pnt">Enter your PIN to make this change.</p><input id="pnin" type="password" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="PIN"><div class="mm" id="pne" role="alert" style="color:var(--loss)"></div><div class="ac"><button type="button" class="btn" id="pnok">Confirm</button><button type="button" class="btn gh" id="pnx">Cancel</button></div></div></div>
 <div id="tst"></div>
 <script type="module">
@@ -128,10 +130,10 @@ function admDraw(){var st=$("adst"),mb=$("admain");if(!st||!mb)return;
   else{
     body='<div class="adc"><h3>Reported posts</h3>';
     if(!rep.length)body+='<p class="adz">Nothing reported. All clear.</p>';
-    rep.forEach(function(p){var n=Object.keys(ADR[p.id]).length;body+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+n+" report"+(n>1?"s":"")+(p.img?" \u00B7 has chart":"")+((+p.rc||0)>=3?" \u00B7 HIDDEN from the feed":"")+"</small><p>"+esc(String(p.text||"").slice(0,400))+'</p>'+(p.img?adImg(p.id,"p"):"")+'<div class="ar"><button type="button" class="btn gh sm" data-adis="'+esc(p.id)+'">'+((+p.rc||0)>=3?"Restore post (reports were wrong)":"Dismiss reports")+'</button><button type="button" class="btn sm" style="color:var(--loss)" data-adel="'+esc(p.id)+'">Delete post</button></div></div>'});
+    rep.forEach(function(p){var n=Object.keys(ADR[p.id]).length;body+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+n+" report"+(n>1?"s":"")+(p.img?" \u00B7 has chart":"")+((+p.rc||0)>=3?" \u00B7 HIDDEN from the feed":"")+"</small><p>"+esc(String(p.text||"").slice(0,400))+'</p>'+(p.img?adImg(p.id,"p"):"")+'<div class="ar"><button type="button" class="btn gh sm" data-adis="'+esc(p.id)+'">'+((+p.rc||0)>=3?"Restore post (reports were wrong)":"Dismiss reports")+'</button><button type="button" class="btn sm dgr" data-adel="'+esc(p.id)+'">Delete post</button></div></div>'});
     body+="</div>";
     body+='<div class="adg"><div class="adc"><h3>Top posters</h3>'+(top.length?adDist(top.map(function(x){return[x.un,x.n]})):'<p class="adz">No posts yet.</p>')+'</div><div class="adc"><h3>Latest posts</h3>';
-    ADP.slice().sort(function(a,b){return(b.ts||0)-(a.ts||0)}).slice(0,8).forEach(function(p){body+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+(p.cc||0)+' comments</small><p>'+esc(String(p.text||"").slice(0,140))+'</p>'+(p.img?adImg(p.id,"p"):"")+'<div class="ar"><button type="button" class="btn sm" style="color:var(--loss)" data-adel="'+esc(p.id)+'">Delete</button></div></div>'});
+    ADP.slice().sort(function(a,b){return(b.ts||0)-(a.ts||0)}).slice(0,8).forEach(function(p){body+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+(p.cc||0)+' comments</small><p>'+esc(String(p.text||"").slice(0,140))+'</p>'+(p.img?adImg(p.id,"p"):"")+'<div class="ar"><button type="button" class="btn sm dgr" data-adel="'+esc(p.id)+'">Delete</button></div></div>'});
     body+='</div></div><p class="adz">Looks at the latest 300 posts.</p>'}
   mb.innerHTML=body;adFill()}
 var ADIM={},ADIF={};
@@ -151,13 +153,15 @@ function adBin(){if(ADB===null){if(!ADBL){ADBL=true;admBinLoad()}return'<p class
   ADB.forEach(function(b){h+='<div class="adr"><small>'+esc(b.un||"(no name)")+" \u00B7 posted "+pAgo(b.ts)+" \u00B7 deleted "+pAgo(b.at)+(b.adm?" by an admin":" by the author")+(b.img?" \u00B7 has chart":"")+(b.cc?" \u00B7 "+b.cc+" comments":"")+"</small><p>"+esc(b.text)+'</p>'+(b.img?adImg(b.id,"b"):"")+'<div class="ar"><button type="button" class="btn sm" data-abr="'+esc(b.id)+'">Restore</button><button type="button" class="btn gh sm" style="color:var(--loss)" data-abp="'+esc(b.id)+'">Delete forever</button></div></div>'});
   return h+"</div>"}
 function admBinLoad(){admCall("binlist","").then(function(j){ADB=j.items||[];ADBL=false;if(ADT==="bn")admDraw()}).catch(function(e){ADB=[];ADBL=false;msg("Could not load the Bin: "+((e&&e.message)||"error"));if(ADT==="bn")admDraw()})}
-function admBinAct(id,a){if(a==="purge"&&!confirm("Delete this post forever? This cannot be undone."))return;
+function admBinAct(id,a){if(a==="purge"){adAsk("Delete forever?","This post and its chart will be removed for good. This cannot be undone.","Delete forever",true).then(function(y){if(y)admBinGo(id,a)});return}admBinGo(id,a)}
+function admBinGo(id,a){
   admCall(a,"",{id:id}).then(function(){ADB=(ADB||[]).filter(function(b){return b.id!==id});if(a==="restore"){msg("Post restored. It is visible again.");ADLD=false;admLoad()}else{msg("Deleted forever.");admDraw()}}).catch(function(e){msg("Could not do it: "+((e&&e.message)||"error"))})}
 function adPosts(){var q=ADPQ.trim().toLowerCase(),L=ADP.filter(function(p){return!q||String(p.text||"").toLowerCase().indexOf(q)>=0||String(p.un||"").toLowerCase().indexOf(q)>=0}).sort(function(a,b){return(b.ts||0)-(a.ts||0)}),sh=L.slice(0,ADPL),h="";
-  sh.forEach(function(p){var n=ADR[p.id]?Object.keys(ADR[p.id]).length:0,hid=(+p.rc||0)>=3;h+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+(p.cc||0)+" comments"+(p.img?" \u00B7 has chart":"")+(n?" \u00B7 "+n+" report"+(n>1?"s":""):"")+(hid?" \u00B7 HIDDEN from the feed":"")+"</small><p>"+esc(String(p.text||"").slice(0,300))+'</p>'+(p.img?adImg(p.id,"p"):"")+'<div class="ar">'+(n||hid?'<button type="button" class="btn gh sm" data-adis="'+esc(p.id)+'">'+(hid?"Restore post":"Dismiss reports")+"</button>":"")+'<button type="button" class="btn sm" style="color:var(--loss)" data-adel="'+esc(p.id)+'">Delete post</button></div></div>'});
+  sh.forEach(function(p){var n=ADR[p.id]?Object.keys(ADR[p.id]).length:0,hid=(+p.rc||0)>=3;h+='<div class="adr"><small>'+esc(p.un||"(no name)")+" \u00B7 "+pAgo(p.ts)+" \u00B7 "+(p.cc||0)+" comments"+(p.img?" \u00B7 has chart":"")+(n?" \u00B7 "+n+" report"+(n>1?"s":""):"")+(hid?" \u00B7 HIDDEN from the feed":"")+"</small><p>"+esc(String(p.text||"").slice(0,300))+'</p>'+(p.img?adImg(p.id,"p"):"")+'<div class="ar">'+(n||hid?'<button type="button" class="btn gh sm" data-adis="'+esc(p.id)+'">'+(hid?"Restore post":"Dismiss reports")+"</button>":"")+'<button type="button" class="btn sm dgr" data-adel="'+esc(p.id)+'">Delete post</button></div></div>'});
   if(!sh.length)h='<p class="adz">No posts found.</p>';if(L.length>sh.length)h+='<button type="button" class="btn gh sm" id="adpmore">Show more ('+(L.length-sh.length)+" left)</button>";
   return h+'<p class="adz">Showing '+sh.length+" of "+L.length+" (latest 300 posts).</p>"}
-function admDel(id){if(!confirm("Delete this post?\n\nIt moves to the Bin, where you can restore it."))return;
+function admDel(id){adAsk("Delete this post?","It moves to the Bin, where you can restore it.","Delete post",true).then(function(y){if(y)admDelGo(id)})}
+function admDelGo(id){
   wcall({k:"pdel",id:id}).then(function(){ADP=ADP.filter(function(p){return p.id!==id});delete ADR[id];ADB=null;admDraw();msg("Post moved to the Bin.")}).catch(function(e){msg("Could not delete: "+((e&&e.message)||"error"))})}
 function admDis(id){pinAsk("Enter your PIN to restore this post or dismiss its reports.").then(function(){return Promise.all([remove(ref(db,"postreports/"+id)),set(ref(db,"posts/"+id+"/rc"),0)])}).then(function(){delete ADR[id];ADP.forEach(function(p){if(p.id===id)p.rc=0});admDraw();msg("Reports cleared. The post is visible again.")}).catch(function(e){msg("Could not dismiss: "+((e&&e.message)||"error"))})}
 
@@ -170,6 +174,12 @@ var MU=null;
 function wraw(body){var cu=auth.currentUser,url=firebaseConfig.pushUrl;if(!cu)return Promise.reject(new Error("You are signed out."));if(!url)return Promise.reject(new Error("pushUrl is missing in firebase-config.js"));
   return cu.getIdToken().then(function(tok){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||("Error "+r.status));e.status=r.status;throw e}return j})})}
 /* Every change asks for your PIN first. Looking at data does not. The Worker checks the PIN again, so it cannot be skipped. */
+var CFR=null;
+function adAsk(title,text,okLabel,danger){return new Promise(function(res){CFR=res;$("cft").textContent=title;$("cfm").textContent=text;var ok=$("cfok");ok.textContent=okLabel||"Confirm";ok.className="btn"+(danger?" rd":"");$("cf").hidden=false;setTimeout(function(){(danger?$("cfx"):ok).focus()},40)})}
+function cfDone(v){var f=CFR;CFR=null;$("cf").hidden=true;if(f)f(v)}
+$("cfok").addEventListener("click",function(){cfDone(true)});$("cfx").addEventListener("click",function(){cfDone(false)});
+$("cf").addEventListener("click",function(e){if(e.target===$("cf"))cfDone(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&CFR)cfDone(false)});
 var PNR=null,PFREE={list:1,enrich:1,binlist:1,info:1,pin:1};
 function pinAsk(why){return new Promise(function(res,rej){PNR={res:res,rej:rej,busy:false};$("pnin").value="";$("pne").textContent="";$("pnt").textContent=why||"Enter your PIN to make this change.";$("pn").hidden=false;setTimeout(function(){$("pnin").focus()},40)})}
 function pinClose(){$("pn").hidden=true;$("pnin").value="";$("pnok").disabled=false;PNR=null}
@@ -195,10 +205,10 @@ function mdAct(k){if(!MU||MU.busy)return;var id=MU.id,i=MU.info;
   if(k==="x"){mdClose();return}
   if(k==="back"){MU.cf=null;MU.note="";mdDraw();return}
   if(k==="pw"){MU.busy=true;mdDraw();pinAsk("Enter your PIN to send a password reset email.").then(function(){return sendPasswordResetEmail(auth,i.email)}).then(function(){MU.busy=false;mdDraw();mdNote("Password reset email sent to "+i.email,false)}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not send: "+((e&&e.code)||(e&&e.message)||"error"),true)});return}
-  if(k==="tg"){var a=i.disabled?"enable":"disable";if(!confirm((i.disabled?"Enable":"Disable")+" this account?"+(i.disabled?"":"\n\nThey will not be able to sign in until you enable it again.")))return;
-    MU.busy=true;mdDraw();admCall(a,id).then(function(){MU.busy=false;i.disabled=!i.disabled;mdDraw();mdNote(i.disabled?"Account disabled.":"Account enabled.",false)}).catch(function(e){MU.busy=false;mdDraw();mdNote(e.message,true)});return}
-  if(k==="dp"){var mine=ADP.filter(function(p){return p.uid===id});if(!mine.length){mdNote("No posts found for this person.",true);return}if(!confirm("Delete "+mine.length+" post"+(mine.length>1?"s":"")+" by this person? They move to the Bin and can be restored."))return;
-    MU.busy=true;mdDraw();pinAsk("Enter your PIN to delete these posts.").then(function(pin){return Promise.all(mine.map(function(p){return wcall({k:"pdel",id:p.id,pin:pin})}))}).then(function(){var ids={};mine.forEach(function(p){ids[p.id]=1;delete ADR[p.id]});ADP=ADP.filter(function(p){return!ids[p.id]});MU.busy=false;mdDraw();mdNote("Moved "+mine.length+" post"+(mine.length>1?"s":"")+" to the Bin.",false);admDraw()}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not delete: "+((e&&e.message)||"error"),true)});return}
+  if(k==="tg"){var a=i.disabled?"enable":"disable";adAsk((i.disabled?"Enable":"Disable")+" this account?",i.disabled?"They will be able to sign in again.":"They will not be able to sign in until you enable it again.",i.disabled?"Enable":"Disable",!i.disabled).then(function(y){if(!y)return;
+    MU.busy=true;mdDraw();admCall(a,id).then(function(){MU.busy=false;i.disabled=!i.disabled;mdDraw();mdNote(i.disabled?"Account disabled.":"Account enabled.",false)}).catch(function(e){MU.busy=false;mdDraw();mdNote(e.message,true)})});return}
+  if(k==="dp"){var mine=ADP.filter(function(p){return p.uid===id});if(!mine.length){mdNote("No posts found for this person.",true);return}adAsk("Delete "+mine.length+" post"+(mine.length>1?"s":"")+"?","They move to the Bin and can be restored.","Delete",true).then(function(y){if(!y)return;
+    MU.busy=true;mdDraw();pinAsk("Enter your PIN to delete these posts.").then(function(pin){return Promise.all(mine.map(function(p){return wcall({k:"pdel",id:p.id,pin:pin})}))}).then(function(){var ids={};mine.forEach(function(p){ids[p.id]=1;delete ADR[p.id]});ADP=ADP.filter(function(p){return!ids[p.id]});MU.busy=false;mdDraw();mdNote("Moved "+mine.length+" post"+(mine.length>1?"s":"")+" to the Bin.",false);admDraw()}).catch(function(e){MU.busy=false;mdDraw();mdNote("Could not delete: "+((e&&e.message)||"error"),true)})});return}
   if(k==="rs"){MU.cf={a:"reset",word:"RESET",btn:"Reset journal data",text:"This erases all trades, accounts, payouts, settings and share links for this person. Their login and username stay. It cannot be undone."};MU.note="";mdDraw();return}
   if(k==="dl"){MU.cf={a:"delete",word:"DELETE",btn:"Delete this user",text:"This deletes the login and every piece of data for this person. Their posts stay until you delete them in the Community tab. It cannot be undone."};MU.note="";mdDraw();return}
   if(k==="go"){var c=MU.cf;MU.busy=true;$("mdgo").disabled=true;mdNote("Working\u2026",false);
@@ -206,7 +216,7 @@ function mdAct(k){if(!MU||MU.busy)return;var id=MU.id,i=MU.info;
 $("md").addEventListener("click",function(e){if(e.target===$("md")&&!(MU&&MU.busy)){mdClose();return}var b=e.target.closest("[data-m],#mdgo");if(!b)return;mdAct(b.id==="mdgo"?"go":b.dataset.m)});
 $("md").addEventListener("input",function(e){if(e.target.id==="mdw"&&MU&&MU.cf)$("mdgo").disabled=e.target.value.trim()!==MU.cf.word});
 
-function out(note){try{if(PNR)pinCancel()}catch(e){}$("iv").hidden=true;mnClose();mdClose();uid=null;ADU=[];ADP=[];ADR={};ADLD=false;clearTimeout(idle);try{signOut(auth)}catch(e){}$("app").hidden=true;$("lg").hidden=false;$("pw").value="";if(note)$("ler").textContent=note}
+function out(note){try{if(PNR)pinCancel()}catch(e){}try{if(CFR)cfDone(false)}catch(e){}$("iv").hidden=true;mnClose();mdClose();uid=null;ADU=[];ADP=[];ADR={};ADLD=false;clearTimeout(idle);try{signOut(auth)}catch(e){}$("app").hidden=true;$("lg").hidden=false;$("pw").value="";if(note)$("ler").textContent=note}
 var IDLEMS=3e5,lastAct=Date.now(),warnT=null;
 function bump(){lastAct=Date.now();clearTimeout(idle);clearTimeout(warnT);warnT=setTimeout(function(){if(uid)msg("No activity. You will be signed out in 30 seconds.")},IDLEMS-3e4);idle=setTimeout(function(){out("Signed out after 5 minutes of no activity.")},IDLEMS)}
 function idleCheck(){if(uid&&Date.now()-lastAct>=IDLEMS)out("Signed out after 5 minutes of no activity.")}
