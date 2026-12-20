@@ -1870,15 +1870,17 @@ function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT,unPR,unPy].forEach(function(f)
 function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;var w=1800-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
 function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
 /* Fast start: keep a copy of your last data on this device and show it at once, then update from the server */
+var TL=false,PL=false,SL=false,DREADY=false,dcT=0;
 function dcKey(){return "pm_dc_"+uid+"_"+ACC}
 function dcSave(){if(!uid||!TLOAD||VIEWER)return;try{localStorage.setItem(dcKey(),JSON.stringify({t:S.trades,p:S.pay||[],s:S.start,n:S.nt||{}},function(k,v){return typeof v==="string"&&v.length>3000&&v.indexOf("data:")===0?undefined:v}));localStorage.setItem("pm_lastuid",uid)}catch(e){}}
 function dcLoad(){try{var d=JSON.parse(localStorage.getItem(dcKey())||"null");if(!d||!Array.isArray(d.t))return false;S.trades=d.t;S.pay=d.p||[];S.start=d.s==null?100:d.s;S.nt=d.n||{};return true}catch(e){return false}}
 function sub(){
-  unsub();TLOAD=false;if(!S.trades.length&&!(S.pay||[]).length)dcLoad();
-  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;render();dcSave();pmReady();try{pyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
+  unsub();TLOAD=false;TL=PL=SL=false;if(!S.trades.length&&!(S.pay||[]).length)dcLoad();
+  DREADY=!!(S.trades.length||(S.pay||[]).length);clearTimeout(dcT);dcT=setTimeout(function(){if(!DREADY){DREADY=true;render()}},4000);
+  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;TL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave();pmReady();try{pyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
   unNT=onValue(ref(db,base()+"/notrade"),function(sn){S.nt=sn.val()||{};render();dcSave()},err);
-  unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});render();dcSave();try{usCount()}catch(e){}if(CV==="payouts")try{pyRender()}catch(e){}},err);
-  unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;render();dcSave()},err);
+  unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});PL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave();try{usCount()}catch(e){}if(CV==="payouts")try{pyRender()}catch(e){}},err);
+  unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;SL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave()},err);
   unC=onValue(ref(db,base()+"/settings/consistency"),function(sn){S.cons=sn.val()||null;kT=false;render()},err);
   unR=onValue(ref(db,base()+"/settings/rules"),function(sn){applyRules(sn.val())},err);
   unPR=onValue(ref(db,base()+"/settings/planRules"),function(sn){applyPlanRules(sn.val())},err);
@@ -2914,6 +2916,7 @@ function renderRecap(c){
 }
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rm]");if(!b)return;var v=+b.dataset.rm,d=new Date();if(v===0){RM={y:d.getFullYear(),m:d.getMonth()}}else{var n=new Date(RM.y,RM.m+v,1);RM={y:n.getFullYear(),m:n.getMonth()}}renderRecap()});
 function render(){
+  if(uid&&!VIEWER&&!DREADY)return;
   var C0=calc(),c=viewC(C0),w=c.cs.filter(function(t){return t.res==="P"}).length,l=c.cs.filter(function(t){return t.res==="L"}).length,be=c.cs.length-w-l,n=c.cs.length,dn=w+l;
   var net=c.net,open=c.vtrades.length-n;
   var avg=dn?c.cs.filter(function(t){return t.res!=="BE"}).reduce(function(s,t){return s+num(t.rr)},0)/dn:0,rl=n?c.cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/n:0;
@@ -3971,7 +3974,7 @@ else{
   setInterval(sessionCheck,120000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(sessionCheck,800)});
   window.addEventListener("online",function(){setTimeout(sessionCheck,800)});
-  if(!VIEWER){try{var lu=localStorage.getItem("pm_in")&&localStorage.getItem("pm_lastuid");if(lu){uid=lu;try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}if(dcLoad())render();else uid=null}}catch(e){uid=null}}
+  if(!VIEWER){try{var lu=localStorage.getItem("pm_in")&&localStorage.getItem("pm_lastuid");if(lu){uid=lu;try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}if(dcLoad()){DREADY=true;render()}else uid=null}}catch(e){uid=null}}
   if(VIEWER)startViewer();
   else onAuthStateChanged(auth,function(u){
     window.__pmAuth=1;if(!u)document.documentElement.classList.remove("pmsi");document.documentElement.classList.remove("pmwait");unsub();if(unP){unP();unP=null}if(unPh){unPh();unPh=null}if(!u)applyPhoto("");if(unA){unA();unA=null}if(unSh){unSh();unSh=null}
