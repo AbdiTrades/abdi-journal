@@ -3847,7 +3847,7 @@ else{
   var RECAPTCHA_KEY="6LeRlD4uAAAAABa95L77qXp0CQrN_bRicHxUzWD6";
   if(RECAPTCHA_KEY.indexOf("PASTE")!==0){try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn("App Check not started",e)}}
   /* Sign-up checkbox: paste the CHECKBOX-type reCAPTCHA Key ID below */
-  var CHECK_KEY="6LeTlD4uAAAAAAkNDGWbJ636Ys-hSD0WldUzXXmp",rcId=null,rcId2=null,rcId3=null;
+  var CHECK_KEY="6LcW20suAAAAAJFVHYm3U-YjMTllVq5GhOe2nST0",rcId=null,rcId2=null,rcId3=null;
   function rcReset(){try{if(rcId!==null)grecaptcha.enterprise.reset(rcId)}catch(e){}try{if(rcId2!==null)grecaptcha.enterprise.reset(rcId2)}catch(e){}try{if(rcId3!==null)grecaptcha.enterprise.reset(rcId3)}catch(e){}}
   if(CHECK_KEY.indexOf("PASTE")!==0&&!VIEWER){var rcT=0;(function rcW(){
     if(window.grecaptcha&&grecaptcha.enterprise&&grecaptcha.enterprise.render){grecaptcha.enterprise.ready(function(){try{rcId=grecaptcha.enterprise.render("rcbox",{sitekey:CHECK_KEY});rcId2=grecaptcha.enterprise.render("rcbox2",{sitekey:CHECK_KEY});rcId3=grecaptcha.enterprise.render("rcbox3",{sitekey:CHECK_KEY});setTimeout(fitAuth,400);setTimeout(fitAuth,1500)}catch(e){console.warn("Checkbox not shown",e)}})}
