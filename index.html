@@ -857,7 +857,14 @@ html .sav.nop{box-shadow:0 0 0 2px #fbbd23}
 .pcact{display:flex;align-items:center;gap:10px;margin-top:10px}.pcact .btn{margin:0}.pcact .ico{width:16px;height:16px;vertical-align:-3px}
 .pcnt{margin-left:auto;font-size:12px;color:var(--mute)}
 .prul{margin:8px 0 0;font-size:12px;color:var(--mute)}
-.pimw{position:relative;margin:10px 0 0 48px;max-width:360px}.pimw[hidden]{display:none}.pimw img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.pimw{position:relative;margin:10px 0 0 48px;max-width:360px}.pstrip{display:flex;gap:8px;flex-wrap:wrap;max-width:none;align-items:center}.pstrip[hidden]{display:none}.pst{position:relative;width:86px;height:86px}.pimw .pst img{width:100%;height:100%;object-fit:cover;border-radius:10px}.pimw .pst button{top:4px;right:4px;width:22px;height:22px;font-size:11px;line-height:22px;padding:0}.pstc{font-size:12px;color:var(--mute);font-weight:600}.pstc small{font-weight:400}
+.pcw{position:relative;margin-top:10px}.pcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;background:#000;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.pcar::-webkit-scrollbar{display:none}
+.pcar .pim{flex:0 0 100%;scroll-snap-align:center;margin-top:0;border-radius:0;aspect-ratio:auto!important;min-height:0;background:#000;color:#9aa}.pcar .pim img{width:100%;height:100%;max-height:none;object-fit:contain}
+.pcn{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;pointer-events:none}
+.pdots{display:flex;gap:5px;justify-content:center;margin-top:8px}.pdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .15s,transform .15s}.pdots i.on{background:var(--gold);transform:scale(1.25)}
+.pvnav{position:fixed;top:50%;left:12px;transform:translateY(-50%);z-index:10001;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:28px;line-height:42px;cursor:pointer}.pvnav.r{left:auto;right:12px}.pvnav:disabled{opacity:.25;cursor:default}.pvnav[hidden]{display:none}
+#pvct{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10001;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}#pvct[hidden]{display:none}
+.pimw[hidden]{display:none}.pimw img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
 .pimw button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
 .psug{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 48px}.psug:empty{display:none}
 .psug button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:3px 10px;font-size:13px;cursor:pointer}
@@ -1170,9 +1177,9 @@ body.ppon #pcomp,body.ppon #phint{display:none}
 <p class="hint" id="phint" style="margin:0 0 12px">Share your market view with other PipsMind traders. Posts are public to everyone who uses PipsMind. It is your view, not financial advice.</p>
 <div class="p pcomp" id="pcomp"><div class="pcrow"><span class="pcav" id="pcav" aria-hidden="true"></span><textarea id="ptx" rows="4" maxlength="20000" placeholder="Share your view… use @name to mention a trader" aria-label="Write a post"></textarea></div>
 <div class="psug" id="psug"></div>
-<div class="pimw" id="pimw" hidden><img id="pimg" alt="Chart to post"><button type="button" id="pimx" aria-label="Remove the chart">✕</button></div>
+<div class="pimw pstrip" id="pimw" hidden></div>
 <div class="pcact"><button type="button" class="btn gh sm" id="pimb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg> Add chart</button><span id="pcnt" class="pcnt">0/500</span><button type="button" class="btn" id="ppost">Post</button></div>
-<input type="file" id="pfl" accept="image/*" hidden><div class="nc" id="perr" style="min-height:18px"></div>
+<input type="file" id="pfl" accept="image/*" multiple hidden><div class="nc" id="perr" style="min-height:18px"></div>
 <p class="prul">Be respectful. No spam, paid signals or personal details in posts. You can share your own links and contact in your profile bio. Posts and comments can be reported and removed.</p></div>
 <div id="pfeed" aria-live="polite"></div><button type="button" class="btn gh" id="pmore" hidden style="width:100%;margin-top:10px">Load older posts</button></section>
 <section id="v-guide" class="view"><button type="button" class="btn gh sm bkb" data-back="1">← Back</button>
@@ -1678,7 +1685,8 @@ function pSearch(q){var box=$("psres");q=String(q||"").trim().replace(/^@/,"").t
  draw();
  get(query(ref(db,"pubusers"),orderByChild("unl"),startAt(q),endAt(q+"\uf8ff"),limitToFirst(8))).then(function(sn){if(tk!==PSQT)return;var v=sn.val()||{};Object.keys(v).forEach(function(u){var d=v[u];if(d&&d.un&&String(d.unl||"").indexOf(q)===0){PDIR[u]=d;add(u,d.un)}});done=true;draw()}).catch(function(){if(tk!==PSQT)return;done=true;draw()})}
 function pProfSubOff(){if(PPSUB){try{PPSUB()}catch(e){}PPSUB=null}}
-function pMergeX(){if(!PPROF)return;Object.keys(PFX).forEach(function(k){if(!PF[k])PF[k]=PFX[k]})}
+var PFJ={};
+function pMergeX(){Object.keys(PFJ).forEach(function(k){if(!PF[k])PF[k]=PFJ[k]});if(!PPROF)return;Object.keys(PFX).forEach(function(k){if(!PF[k])PF[k]=PFX[k]})}
 function pOpenProfile(u,n){if(!u||!uid)return;
  pProfSubOff();PPROF={uid:u,un:n||pNameOf(u)};PFX={};
  var bx=$("psres");if(bx){bx.hidden=true;bx.innerHTML=""}var sq=$("psq");if(sq)sq.value="";PSQT++;
@@ -1859,7 +1867,7 @@ function msgsInit(){
   var im=e.target.closest(".mimg");if(im){mFull(im.getAttribute("data-mi"),im.src);return}
   var dl=e.target.closest("[data-dl]");if(dl){var dk=dl.getAttribute("data-dl");ask({t:"Delete this message for you?",m:"It disappears only from your chat. "+MCH.name+" can still see it.",ok:"Delete for me",danger:true},function(v){var gg=mGhost();if(v&&gg[dk]){delete gg[dk];mGhostSave(gg);mMsgs(false);return}if(v&&MCH){var p={};p["dmhide/"+uid+"/"+MCH.cid+"/"+dk]=true;update(ref(db),p).catch(function(){msg("Could not delete that message.")})}});return}
   if(e.target.closest("a"))return;var r=e.target.closest(".mrow");if(r){var was=r.classList.contains("sel");[].forEach.call($("mmsgs").querySelectorAll(".mrow.sel"),function(x){x.classList.remove("sel")});if(!was)r.classList.add("sel")}})}
-function pStop(){try{pProfReset()}catch(e){}try{msgsStop()}catch(e){}if(PUNF){PUNF();PUNF=null}if(PUNN){PUNN();PUNN=null}Object.keys(PUNS).forEach(function(k){try{PUNS[k]()}catch(e){}});PUNS={};PF={};PCM={};PN={};POPEN={};PON=false;PNL=false;PLIM=30;PSK="";PMAX="";PNMAX="";PMY={};PTRAY={};if(PUNR){PUNR();PUNR=null}PEDIT=null;PPEDIT=null;PRPL=null;PRO={};pBadge();var f=$("pfeed");if(f)f.innerHTML=""}
+function pStop(){try{pProfReset()}catch(e){}try{msgsStop()}catch(e){}if(PUNF){PUNF();PUNF=null}if(PUNN){PUNN();PUNN=null}Object.keys(PUNS).forEach(function(k){try{PUNS[k]()}catch(e){}});PUNS={};PF={};PFJ={};PCM={};PN={};POPEN={};PON=false;PNL=false;PLIM=30;PSK="";PMAX="";PNMAX="";PMY={};PTRAY={};if(PUNR){PUNR();PUNR=null}PEDIT=null;PPEDIT=null;PRPL=null;PRO={};pBadge();var f=$("pfeed");if(f)f.innerHTML=""}
 function pStart(){if(VIEWER||!uid)return;pStop();pPushOn();try{PSEEN=+localStorage.getItem("pm_pns_"+uid)||0}catch(e){PSEEN=0}try{PREP=JSON.parse(localStorage.getItem("pm_prep_"+uid)||"{}")||{}}catch(e){PREP={}}
  PUNR=onValue(ref(db,"users/"+uid+"/preacts"),function(sn){PMY=sn.val()||{};if(CV==="posts")pRender()},function(){});
  PUNN=onValue(query(ref(db,"notifs/"+uid),limitToLast(60)),function(sn){PN=sn.val()||{};pNAlert();pBadge();if($("pnm").classList.contains("on"))pNList()},function(){});
@@ -1883,28 +1891,32 @@ function pCount(){var c=$("pcnt"),t=$("ptx");if(c&&t)c.textContent=t.value.lengt
 function pErr(t){var e=$("perr");if(e)e.textContent=t||""}
 function pEnc(im,max,q,lim){var w=im.width,h=im.height,m=Math.max(w,h),k=m>max?max/m:1,c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.35){q-=.08;d=c.toDataURL("image/jpeg",q)}return d.length>lim+10000?null:d}
 function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var f=pEnc(im,2400,.9,900000),t=pEnc(im,1600,.86,380000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
-function pClearComp(){$("ptx").value="";PIMG=null;$("pimw").hidden=true;$("pimg").removeAttribute("src");$("psug").innerHTML="";pCount()}
+var PIMGS=[],PCI={},PMAXI=10;
+function pKey(id,i){return i?id+"~"+i:id}
+function pStrip(){var w=$("pimw");if(!PIMGS.length){w.hidden=true;w.innerHTML="";return}w.hidden=false;
+ w.innerHTML=PIMGS.map(function(m,i){return '<div class="pst"><img src="'+esc(m.t)+'" alt="Photo '+(i+1)+'"><button type="button" data-px="'+i+'" aria-label="Remove photo '+(i+1)+'">\u2715</button></div>'}).join("")+'<div class="pstc">'+PIMGS.length+' / '+PMAXI+' photos<br><small>Tap the photo button to add more</small></div>'}
+function pClearComp(){$("ptx").value="";PIMGS=[];pStrip();$("psug").innerHTML="";pCount()}
 function pSend(){
  if(!uid)return;if(!UN){pErr("Choose your username first.");try{askName()}catch(e){}return}
  var t=$("ptx").value.replace(/\s+$/,"").replace(/^\s+/,"");pErr("");
- if(!t&&!PIMG){pErr("Write something first.");return}
+ if(!t&&!PIMGS.length){pErr("Write something first.");return}
  if(t.length>20000){pErr("That is too long. Keep it under 20,000 characters.");return}
  if(PLINK.test(t)){pErr("Links are not allowed in posts.");return}
  var wait=30000-(Date.now()-PLAST);if(wait>0){pErr("Please wait "+Math.ceil(wait/1000)+" seconds before posting again.");return}
- var id=Date.now().toString(36)+"_"+uid.slice(0,6)+rid(),b=$("ppost"),img=PIMG;b.disabled=true;b.textContent="Posting…";
- var rec={uid:uid,un:UN,text:t,ts:serverTimestamp(),cc:0,rc:0};if(img){rec.img=1;rec.ar=img.ar}
- (img?Promise.all([set(ref(db,"postthumbs/"+id),{uid:uid,d:img.t}),set(ref(db,"postimgs/"+id),{uid:uid,d:img.f})]):Promise.resolve()).then(function(){return set(ref(db,"posts/"+id),rec)}).then(function(){
+ var id=Date.now().toString(36)+"_"+uid.slice(0,6)+rid(),b=$("ppost"),imgs=PIMGS.slice();b.disabled=true;b.textContent=imgs.length>1?"Posting "+imgs.length+" photos…":"Posting…";
+ var rec={uid:uid,un:UN,text:t,ts:serverTimestamp(),cc:0,rc:0};if(imgs.length){rec.img=1;rec.ar=imgs[0].ar;if(imgs.length>1)rec.imgs=imgs.length}
+ (imgs.length?Promise.all([].concat.apply([],imgs.map(function(m,i){var k=pKey(id,i);return[set(ref(db,"postthumbs/"+k),{uid:uid,d:m.t}),set(ref(db,"postimgs/"+k),{uid:uid,d:m.f})]}))):Promise.resolve()).then(function(){return set(ref(db,"posts/"+id),rec)}).then(function(){
   PLAST=Date.now();try{localStorage.setItem("pm_plast_"+uid,String(PLAST))}catch(e){}pPush({k:"post",id:id});
   pNames(t).forEach(function(n){var u=PKU[n];if(u&&u!==uid)pNotify(u,"m",id,t)});
   pClearComp();popup({title:"Posted",text:"Your post is now visible to other PipsMind traders.",ms:2200});setTimeout(function(){var e=$("po_"+id);if(e){e.scrollIntoView({block:"center",behavior:"smooth"});e.classList.add("flash");setTimeout(function(){e.classList.remove("flash")},1800)}},350)
- }).catch(function(e){if(img){remove(ref(db,"postimgs/"+id)).catch(function(){});remove(ref(db,"postthumbs/"+id)).catch(function(){})}popErr("Could not post",e)}).then(function(){b.disabled=false;b.textContent="Post"})}
+ }).catch(function(e){imgs.forEach(function(m,i){var k=pKey(id,i);remove(ref(db,"postimgs/"+k)).catch(function(){});remove(ref(db,"postthumbs/"+k)).catch(function(){})});popErr("Could not post",e)}).then(function(){b.disabled=false;b.textContent="Post"})}
 function pCard(id,p){
  var mine=p.uid===uid,rc=+p.rc||0,cc=+p.cc||0,open=!!POPEN[id],hid=rc>=3&&!mine;
  var h='<article class="po'+(hid?" hidr":"")+'" id="po_'+esc(id)+'" data-id="'+esc(id)+'"><header>'+pAv(p.un,p.uid)+'<div><b>'+esc(p.un||"Trader")+'</b><small>'+pAgo(+p.ts)+(p.edited?" · edited":"")+'</small></div></header>';
  h+='<p class="phid">This post was reported and is hidden. <button type="button" class="btn gh sm" data-act="show">Show anyway</button></p><div class="pbody">';
  if(PPEDIT&&PPEDIT.id===id&&mine)h+='<textarea class="pek" rows="5" maxlength="20000" data-pein="1" aria-label="Edit your post">'+esc(PPEDIT.v)+'</textarea><div class="pka"><button type="button" data-act="ps">Save</button><button type="button" data-act="px">Cancel</button></div>';
  else if(p.text){var lg=String(p.text).length>420||String(p.text).split("\n").length>9;h+='<p class="ptx2'+(lg?' clamp':'')+'">'+pTxt(p.text)+'</p>'+(lg?'<button type="button" class="pmore" data-more="1">Read more</button>':'')}
- if(p.img)h+='<div class="pim" data-img="'+esc(id)+'"'+(p.ar>0?' style="aspect-ratio:'+(+p.ar)+'"':"")+'>'+(PIM[id]&&PCK.test(PIM[id])?'<img decoding="async" src="'+esc(PIM[id])+'" alt="Chart shared by '+esc(p.un||"a trader")+'">':"Loading chart…")+'</div>';
+ if(p.img&&+p.imgs>1)h+=pCarHtml(id,p);else if(p.img)h+='<div class="pim" data-img="'+esc(id)+'"'+(p.ar>0?' style="aspect-ratio:'+(+p.ar)+'"':"")+'>'+(PIM[id]&&PCK.test(PIM[id])?'<img decoding="async" src="'+esc(PIM[id])+'" alt="Chart shared by '+esc(p.un||"a trader")+'">':"Loading chart…")+'</div>';
  var rx=p.rx||{},tot=PRK.filter(function(k){return k!=="like"&&(+rx[k]||0)>0}),lc=+rx.like||0,liked=PMY[id]==="like";
  if(tot.length)h+='<div class="prs">'+tot.map(function(k){return'<button type="button" class="prc'+(PMY[id]===k?" me":"")+'" data-act="rx" data-k="'+k+'" aria-label="'+PRN[k]+', '+pNum(+rx[k])+'" aria-pressed="'+(PMY[id]===k)+'">'+PRX[k]+' <b>'+pNum(+rx[k])+'</b></button>'}).join("")+'</div>';
  h+='<div class="pft"><button type="button" class="plk'+(liked?" on":"")+'" data-act="lk" aria-pressed="'+liked+'" aria-label="'+(liked?"Unlike":"Like")+(lc?", "+pNum(lc)+(lc===1?" like":" likes"):"")+'">'+PHRT+(lc?'<b>'+pNum(lc)+'</b>':"")+'</button><button type="button" data-act="rt" aria-expanded="'+(!!PTRAY[id])+'">'+(PMY[id]&&PMY[id]!=="like"?PRX[PMY[id]]:"\uD83D\uDE0A")+' React</button><button type="button" data-act="cm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'+(cc?cc+(cc===1?" comment":" comments"):"Comment")+'</button>';
@@ -1939,8 +1951,15 @@ function pRender(){
  f.innerHTML=ks.map(function(k){return pCard(k,PF[k]||{})}).join("");
  [].forEach.call(f.querySelectorAll("textarea[data-cin]"),function(t){var k=t.getAttribute("data-cin");if(dr[k])t.value=dr[k];if(k===fid){t.focus();try{t.setSelectionRange(fs,fs)}catch(e){}}});
  if(frn){var rt=f.querySelector("textarea[data-rin]");if(rt){rt.focus();try{rt.setSelectionRange(fs,fs)}catch(e){}}}
- $("pmore").hidden=!!PPROF||ks.length<PLIM;pLazy();pApplyPop()}
+ $("pmore").hidden=!!PPROF||ks.length<PLIM;pLazy();pApplyPop();pCarRestore()}
 var PFULL={};
+function pCarHtml(id,p){var n=Math.max(2,Math.min(10,+p.imgs||2)),s="",d="",ci=Math.min(PCI[id]||0,n-1),ar=p.ar>0?Math.max(.75,Math.min(1.8,+p.ar)):1.5;
+ for(var i=0;i<n;i++){var k=pKey(id,i);s+='<div class="pim pcs" data-img="'+esc(k)+'">'+(PIM[k]&&PCK.test(PIM[k])?'<img decoding="async" src="'+esc(PIM[k])+'" alt="Photo '+(i+1)+' shared by '+esc(p.un||"a trader")+'">':"Loading photo\u2026")+'</div>';d+='<i'+(i===ci?' class="on"':"")+'></i>'}
+ return '<div class="pcw"><div class="pcar" data-car="'+esc(id)+'" style="aspect-ratio:'+ar+'">'+s+'</div><span class="pcn">'+(ci+1)+'/'+n+'</span><div class="pdots">'+d+'</div></div>'}
+function pCarRestore(){[].forEach.call(document.querySelectorAll("#pfeed .pcar"),function(c){var i=PCI[c.getAttribute("data-car")]||0;if(i)c.scrollLeft=i*c.clientWidth})}
+document.addEventListener("scroll",function(e){var c=e.target;if(!c||!c.classList||!c.classList.contains("pcar"))return;var w=c.clientWidth||1,i=Math.round(c.scrollLeft/w),id=c.getAttribute("data-car");PCI[id]=i;var wr=c.parentNode;
+ [].forEach.call(wr.querySelectorAll(".pdots i"),function(d,j){d.classList.toggle("on",j===i)});var cn=wr.querySelector(".pcn");if(cn)cn.textContent=(i+1)+"/"+c.children.length;
+ [i,i+1].forEach(function(x){var s=c.children[x];if(s&&PIM[s.getAttribute("data-img")]===undefined)pThumb(s.getAttribute("data-img"),s)})},true);
 function pThumb(id,e){if(PIM[id]!==undefined)return;PIM[id]="";
  function show(d){PIM[id]=d;e=document.querySelector('#pfeed .pim[data-img="'+id+'"]')||e;if(e){e.style.aspectRatio="";e.innerHTML='<img decoding="async" alt="Chart" src="'+esc(d)+'">';var im=e.querySelector("img");if(im)im.onload=function(){pSharp(id,im)}}}
  function fail(){delete PIM[id];var x=document.querySelector('#pfeed .pim[data-img="'+id+'"]');if(x)x.textContent="Chart not available"}
@@ -1959,13 +1978,21 @@ var PZ={s:1,x:0,y:0,pts:{},d0:0,s0:1,mv:false,lt:0,id:""};
 function pzApply(){var i=$("pivi");if(!i)return;i.style.transform="translate("+PZ.x+"px,"+PZ.y+"px) scale("+PZ.s+")";i.style.cursor=PZ.s>1?"grab":"zoom-in";$("pvzl").textContent=Math.round(PZ.s*100)+"%"}
 function pzClamp(){var i=$("pivi"),w=i.offsetWidth*PZ.s,h=i.offsetHeight*PZ.s,mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);PZ.x=Math.max(-mx,Math.min(mx,PZ.x));PZ.y=Math.max(-my,Math.min(my,PZ.y))}
 function pzTo(ns,px,py){ns=Math.max(1,Math.min(6,ns));var k=ns/PZ.s;PZ.x=px-(px-PZ.x)*k;PZ.y=py-(py-PZ.y)*k;PZ.s=ns;if(ns===1){PZ.x=0;PZ.y=0}pzClamp();pzApply()}
-function pFull(id,thumb){PZ={s:1,x:0,y:0,pts:{},d0:0,s0:1,mv:false,lt:0,id:id};var i=$("pivi");i.src=PFULL[id]||thumb;pzApply();$("piv").classList.add("on");document.body.style.overflow="hidden";
+function pFull0(id,thumb){PZ={s:1,x:0,y:0,pts:{},d0:0,s0:1,mv:false,lt:0,id:id};var i=$("pivi");i.src=PFULL[id]||thumb;pzApply();$("piv").classList.add("on");document.body.style.overflow="hidden";
  var hd=$("pvhd");hd.hidden=!!PFULL[id];
  if(PFULL[id])return;get(ref(db,"postimgs/"+id)).then(function(sn){var x=sn.val(),d=x&&x.d;if(d&&PCK.test(d)){PFULL[id]=d;if(PZ.id===id&&$("piv").classList.contains("on")){var im=new Image();im.onload=function(){if(PZ.id===id)$("pivi").src=d;hd.hidden=true};im.src=d}}else hd.hidden=true}).catch(function(){hd.hidden=true})}
+function pFull(id,thumb){pFull0(id,thumb);pvNav(id)}
+function pvNav(id){var s=String(id).split("~"),base=s[0],idx=+s[1]||0,p=PF[base]||{},n=+p.imgs>1?Math.min(10,+p.imgs):1;
+ $("pvpv").hidden=$("pvnx").hidden=$("pvct").hidden=n<2;if(n<2)return;$("pvpv").disabled=idx<=0;$("pvnx").disabled=idx>=n-1;$("pvct").textContent=(idx+1)+" / "+n}
+function pvGo(d){var s=String(PZ.id).split("~"),base=s[0],idx=(+s[1]||0)+d,p=PF[base]||{},n=+p.imgs>1?Math.min(10,+p.imgs):1;if(idx<0||idx>=n)return;var k=pKey(base,idx);
+ if(PIM[k]!==undefined&&PIM[k])pFull(k,PIM[k]);else{pFull(k,"");get(ref(db,"postthumbs/"+k)).then(function(sn){var v=sn.val(),dd=v&&v.d;if(dd&&PCK.test(dd)){PIM[k]=dd;if(PZ.id===k&&!PFULL[k])$("pivi").src=dd}}).catch(function(){})}
+ var nx=pKey(base,Math.min(n-1,idx+1));if(!PFULL[nx])get(ref(db,"postimgs/"+nx)).then(function(sn){var x=sn.val(),dd=x&&x.d;if(dd&&PCK.test(dd))PFULL[nx]=dd}).catch(function(){})}
 function pivClose(){$("piv").classList.remove("on");document.body.style.overflow="";PZ.id=""}
 function pivInit(){
  var st=$("pvs");if(!st)return;
- $("pvx").onclick=pivClose;$("pvdl").onclick=function(){if(PZ.id)pDownload(PZ.id)};$("pvzi").onclick=function(){pzTo(PZ.s*1.6,0,0)};$("pvzo").onclick=function(){pzTo(PZ.s/1.6,0,0)};$("pvzr").onclick=function(){pzTo(1,0,0)};
+ $("pvx").onclick=pivClose;$("pvpv").onclick=function(){pvGo(-1)};$("pvnx").onclick=function(){pvGo(1)};
+ document.addEventListener("keydown",function(e){if(!$("piv").classList.contains("on"))return;if(e.key==="ArrowLeft")pvGo(-1);else if(e.key==="ArrowRight")pvGo(1)});
+ var tx0=0,ty0=0,tk=false;st.addEventListener("touchstart",function(e){tk=e.touches.length===1&&PZ.s<=1.02;if(tk){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY}},{passive:true});st.addEventListener("touchend",function(e){if(!tk)return;tk=false;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;if(Math.abs(dx)>70&&Math.abs(dy)<60&&PZ.s<=1.02)pvGo(dx<0?1:-1)},{passive:true});$("pvdl").onclick=function(){if(PZ.id)pDownload(PZ.id)};$("pvzi").onclick=function(){pzTo(PZ.s*1.6,0,0)};$("pvzo").onclick=function(){pzTo(PZ.s/1.6,0,0)};$("pvzr").onclick=function(){pzTo(1,0,0)};
  function rel(e){return{x:e.clientX-innerWidth/2,y:e.clientY-innerHeight/2}}
  st.addEventListener("wheel",function(e){e.preventDefault();var p=rel(e);pzTo(PZ.s*(e.deltaY<0?1.2:1/1.2),p.x,p.y)},{passive:false});
  st.addEventListener("pointerdown",function(e){try{st.setPointerCapture(e.pointerId)}catch(x){}PZ.pts[e.pointerId]={x:e.clientX,y:e.clientY};PZ.mv=false;var ids=Object.keys(PZ.pts);if(ids.length===2){var a=PZ.pts[ids[0]],b=PZ.pts[ids[1]];PZ.d0=Math.hypot(a.x-b.x,a.y-b.y);PZ.s0=PZ.s}});
@@ -2020,10 +2047,10 @@ function pReply(id,ta){
  var cid=Date.now().toString(36)+rid();ta.disabled=true;
  set(ref(db,"postcomments/"+id+"/"+cid),{uid:uid,un:UN,text:t,ts:serverTimestamp(),par:par}).then(function(){set(ref(db,"posts/"+id+"/cc"),increment(1)).catch(function(){});PRO[id+"/"+par]=true;PRPL=null;pRender();pNotifyReply(id,t,pc.uid)}).catch(function(e){ta.disabled=false;popErr("Could not send the reply",e)})}
 var PDL=false;
-function pDlName(id){if(/^dm_/.test(id))return"PipsMind-photo-"+String(id).slice(-6);var p=PF[id]||{};return"PipsMind-chart-"+(String(p.un||"trader").replace(/[^A-Za-z0-9_-]/g,"")||"trader")+"-"+String(id).slice(-6)}
+function pDlName(id){if(/^dm_/.test(id))return"PipsMind-photo-"+String(id).slice(-6);var s=String(id).split("~"),p=PF[s[0]]||{};return"PipsMind-chart-"+(String(p.un||"trader").replace(/[^A-Za-z0-9_-]/g,"")||"trader")+"-"+String(s[0]).slice(-6)+(s[1]?"-photo"+(+s[1]+1):"")}
 function pDlGet(id){if(PFULL[id])return Promise.resolve(PFULL[id]);return get(ref(db,"postimgs/"+id)).then(function(sn){var x=sn.val(),d=x&&x.d;if(d&&PCK.test(d)){PFULL[id]=d;return d}return PIM[id]&&PCK.test(PIM[id])?PIM[id]:""})}
 function pDownload(id){
- if(!/^dm_/.test(id)&&(!PF[id]||!PF[id].img)){msg("This post has no chart.");return}
+ if(!/^dm_/.test(id)&&(!PF[String(id).split("~")[0]]||!PF[String(id).split("~")[0]].img)){msg("This post has no photo.");return}
  msg("Preparing the HD chart\u2026");
  pDlGet(id).then(function(d){
   if(!d){msg("The chart is not available.");return}
@@ -2035,9 +2062,10 @@ function pDownload(id){
    var u=URL.createObjectURL(new Blob([a],{type:png?"image/png":"image/jpeg"})),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);msg("Chart downloaded.")}
   catch(e){msg("Could not download the chart.")}
  }).catch(function(){msg("Could not load the chart.")})}
-function pBinDel(id){var u=firebaseConfig&&firebaseConfig.pushUrl;if(!u||typeof auth==="undefined"||!auth||!auth.currentUser)return Promise.resolve(false);return auth.currentUser.getIdToken().then(function(t){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify({k:"pdel",id:id})})}).then(function(r){return r.ok}).catch(function(){return false})}
+function pBinDel(id){var u=firebaseConfig&&firebaseConfig.pushUrl;if(!u||typeof auth==="undefined"||!auth||!auth.currentUser)return Promise.resolve(false);return auth.currentUser.getIdToken().then(function(t){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+t},body:JSON.stringify({k:"pdel",id:id}),signal:(window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(10000):undefined)})}).then(function(r){return r.ok}).catch(function(){return false})}
+function pXRem(id){var n=Math.min(10,+((PF[id]||{}).imgs)||1),a=[];for(var i=1;i<n;i++){var k=pKey(id,i);a.push(remove(ref(db,"postthumbs/"+k)).catch(function(){}),remove(ref(db,"postimgs/"+k)).catch(function(){}))}return a}
 function pDelPost(id){ask({t:"Delete this post?",m:"The post, its chart and all its comments will be removed.",ok:"Delete",danger:true},function(v){if(!v)return;var done=function(){delete POPEN[id];if(PUNS[id]){PUNS[id]();delete PUNS[id]}popup({title:"Post deleted",text:"It is no longer visible to others."})};
-  pBinDel(id).then(function(ok){if(ok){done();return}Promise.all([remove(ref(db,"postthumbs/"+id)).catch(function(){}),remove(ref(db,"postimgs/"+id)).catch(function(){}),remove(ref(db,"postcomments/"+id)).catch(function(){})]).then(function(){return remove(ref(db,"posts/"+id))}).then(done).catch(function(e){popErr("Could not delete the post",e)})})})}
+  pBinDel(id).then(function(ok){if(ok){done();return}Promise.all(pXRem(id).concat([remove(ref(db,"postthumbs/"+id)).catch(function(){}),remove(ref(db,"postimgs/"+id)).catch(function(){}),remove(ref(db,"postcomments/"+id)).catch(function(){})])).then(function(){return remove(ref(db,"posts/"+id))}).then(done).catch(function(e){popErr("Could not delete the post",e)})})})}
 function pDelCom(id,cid){var c=PCM[id]||{},x=c[cid]||{},rs=x.par?[]:Object.keys(c).filter(function(k){return(c[k]||{}).par===cid});
  ask({t:"Delete this "+(x.par?"reply":"comment")+"?",m:rs.length?"Its "+rs.length+(rs.length===1?" reply":" replies")+" will be removed too.":"It will be removed for everyone.",ok:"Delete",danger:true},function(v){if(!v)return;
   var u={};u["postcomments/"+id+"/"+cid]=null;rs.forEach(function(k){u["postcomments/"+id+"/"+k]=null});
@@ -2051,7 +2079,12 @@ function pNList(){
  l.innerHTML=ks.map(function(k){var n=PN[k]||{},nw=(+n.ts||0)>PSEEN;return'<div class="pe'+(nw?" nw":"")+'" data-pid="'+esc(n.postId||"")+'">'+pAv(n.from,n.fromUid)+'<div><b>'+esc(n.from||"Someone")+'</b> '+pKindTxt(n)+'<p>'+esc(pSnip(n))+'</p><small>'+pAgo(+n.ts)+'</small></div></div>'}).join("")}
 function pNOpen(){pNList();$("pnm").classList.add("on");var mx=PSEEN;Object.keys(PN).forEach(function(k){mx=Math.max(mx,+(PN[k]&&PN[k].ts)||0)});setTimeout(function(){PSEEN=mx||Date.now();try{localStorage.setItem("pm_pns_"+uid,String(PSEEN))}catch(e){}pBadge()},1200)}
 function pNClose(){$("pnm").classList.remove("on");pNList()}
-function pJump(id){pNClose();if(PPROF)pProfBack();go("posts");var tries=0;(function w(){var e=$("po_"+id);if(e){POPEN[id]=true;pOpenThread(id);setTimeout(function(){var x=$("po_"+id);if(x){x.scrollIntoView({block:"center",behavior:"smooth"});x.classList.add("flash");setTimeout(function(){x.classList.remove("flash")},1800)}},250)}else if(++tries<12)setTimeout(w,250);else msg("That post is no longer available.")})()}
+function pJump(id){pNClose();if(PPROF)pProfBack();go("posts");var tries=0,asked=false,dead=false;(function w(){if(dead)return;var e=$("po_"+id);if(e){POPEN[id]=true;pOpenThread(id);setTimeout(function(){var x=$("po_"+id);if(x){x.scrollIntoView({block:"center",behavior:"smooth"});x.classList.add("flash");setTimeout(function(){x.classList.remove("flash")},1800)}},250)}
+ else if(++tries<40){
+  /* not in the feed yet (still loading, or older than the feed window): fetch that one post directly */
+  if(tries>=5&&!asked&&uid){asked=true;get(ref(db,"posts/"+id)).then(function(sn){var v=sn.val();if(v&&typeof v==="object"){PFJ[id]=v;PF[id]=v;try{pKnow()}catch(x){}try{pRender()}catch(x){}}else{dead=true;msg("That post was deleted.")}}).catch(function(){asked=false})}
+  setTimeout(w,250)}
+ else msg("That post could not be opened. Check your connection and try again.")})()}
 function pSuggest(ta,box){
  var v=ta.value.slice(0,ta.selectionStart),m=v.match(/(^|[^A-Za-z0-9_])@([A-Za-z0-9_]{0,20})$/);if(!m){box.innerHTML="";return}
  var q=m[2].toLowerCase(),seen={},out=[];Object.keys(PKU).forEach(function(n){if(n!==String(UN).toLowerCase()&&n.indexOf(q)===0&&!seen[n]){seen[n]=1;out.push(n)}});
@@ -2065,8 +2098,14 @@ function pInit(){
  $("psug").addEventListener("click",function(e){var b=e.target.closest("button[data-un]");if(b){pInsert(tx,b.getAttribute("data-un"));$("psug").innerHTML="";pCount()}});
  $("ppost").onclick=pSend;
  $("pimb").onclick=function(){$("pfl").click()};
- $("pfl").onchange=function(){var f=this.files&&this.files[0];this.value="";if(!f)return;if(!/^image\//.test(f.type)){pErr("Choose a picture file.");return}pErr("");pReadImg(f,function(d){if(!d){pErr("That picture could not be used. Try a smaller one.");return}PIMG=d;$("pimg").src=d.t;$("pimw").hidden=false})};
- $("pimx").onclick=function(){PIMG=null;$("pimw").hidden=true;$("pimg").removeAttribute("src")};
+ $("pfl").onchange=function(){var fs=[].slice.call(this.files||[]);this.value="";if(!fs.length)return;pErr("");
+  var room=PMAXI-PIMGS.length;if(room<=0){pErr("You can add up to "+PMAXI+" photos to one post.");return}
+  var note="";if(fs.length>room){note="Only "+room+" more photo"+(room===1?"":"s")+" fit in one post (maximum "+PMAXI+").";fs=fs.slice(0,room)}
+  var bad=0,n=0;$("ppost").disabled=true;pErr("Preparing "+fs.length+" HD photo"+(fs.length===1?"":"s")+"\u2026");
+  (function next(){if(n>=fs.length){$("ppost").disabled=false;pStrip();pErr(bad?(bad+" file"+(bad===1?"":"s")+" could not be used (choose pictures under a few MB). "+note):note);return}
+   var f=fs[n++];if(!/^image\//.test(f.type)){bad++;next();return}
+   pReadImg(f,function(d){if(d)PIMGS.push(d);else bad++;next()})})()};
+ $("pimw").addEventListener("click",function(e){var b=e.target.closest("[data-px]");if(!b)return;PIMGS.splice(+b.getAttribute("data-px"),1);pStrip()});
  $("pmore").onclick=function(){PLIM+=30;PON=false;pFeedOn()};pProfInit();msgsInit();
  document.addEventListener("pointerdown",pUnlock,{once:true,passive:true});
  pSndUi();$("psnd").onclick=function(){PSND=!PSND;try{localStorage.setItem("pm_psound",PSND?"1":"0")}catch(e){}pSndUi();if(PSND)pChime()};
@@ -4506,7 +4545,7 @@ inp.addEventListener("focus",function(){inp.select()});
 <div id="pcm" role="dialog" aria-modal="true" aria-labelledby="pct"><div class="pcc"><h3 id="pct">Profile photo</h3><p class="pcs">Drag the picture to place it. Use the slider to zoom.</p><div class="pcw"><canvas id="pcc" width="560" height="560"></canvas></div><div class="pcr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg><input type="range" id="pcz" min="0" max="100" value="0" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true" class="pbig"><path d="M4 16l5-6 4 4 3-3 4 5"/></svg></div><div class="pca"><button type="button" class="btn gh" id="pcx">Cancel</button><button type="button" class="btn" id="pcs">Save photo</button></div><div class="nc" id="pcerr" style="min-height:18px;margin-top:8px;text-align:center"></div></div></div><div id="pvw" role="dialog" aria-modal="true" aria-label="Profile photo"><img id="pvwi" alt="Your profile photo" draggable="false"><button type="button" id="pvwx" aria-label="Close">✕</button></div><div id="okp" role="alertdialog" aria-modal="true" aria-labelledby="okpt" aria-describedby="okps"><div class="okc"><div class="oki" aria-hidden="true"><svg class="okck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="okx" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></div><h3 id="okpt"></h3><p id="okps"></p><div class="oka"><button type="button" class="btn gh" id="okp2" style="display:none"></button><button type="button" class="btn" id="okp1">OK</button></div><i class="okbar" id="okbar"></i></div></div><div id="pnm" role="dialog" aria-modal="true" aria-labelledby="pnt"><div class="pnc2"><div class="pnh"><h3 id="pnt">Mentions and replies</h3><button type="button" id="pnx" aria-label="Close">✕</button></div><div id="pnl"></div><div class="pna"><button type="button" class="btn gh sm" id="pncl">Clear all</button></div></div></div>
 
 <div id="pbn" role="status" aria-live="polite"><span class="pbi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="pbm"><b id="pbt"></b><span id="pbs"></span></div><button type="button" id="pbx" aria-label="Dismiss">✕</button></div>
-<div id="piv" role="dialog" aria-modal="true" aria-label="Chart viewer"><div class="pvs" id="pvs"><img id="pivi" alt="Chart" draggable="false"></div><div class="pvbar"><button type="button" id="pvzo" aria-label="Zoom out">−</button><span id="pvzl">100%</span><button type="button" id="pvzi" aria-label="Zoom in">+</button><button type="button" id="pvzr" aria-label="Reset zoom">Reset</button><button type="button" id="pvdl" aria-label="Download chart" title="Download chart"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg> Save</button></div><button type="button" id="pvx" aria-label="Close">✕</button><div id="pvhd">Loading HD…</div><div class="pvh">Pinch or scroll to zoom · double-tap to zoom in · drag to move</div></div><script>/* Install as an app (Chrome, Edge and other browsers that offer it) */
+<div id="piv" role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="pvs" id="pvs"><img id="pivi" alt="Photo" draggable="false"></div><button type="button" class="pvnav" id="pvpv" aria-label="Previous photo" hidden>‹</button><button type="button" class="pvnav r" id="pvnx" aria-label="Next photo" hidden>›</button><span id="pvct" hidden></span><div class="pvbar"><button type="button" id="pvzo" aria-label="Zoom out">−</button><span id="pvzl">100%</span><button type="button" id="pvzi" aria-label="Zoom in">+</button><button type="button" id="pvzr" aria-label="Reset zoom">Reset</button><button type="button" id="pvdl" aria-label="Download chart" title="Download chart"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg> Save</button></div><button type="button" id="pvx" aria-label="Close">✕</button><div id="pvhd">Loading HD…</div><div class="pvh">Pinch or scroll to zoom · double-tap to zoom in · drag to move</div></div><script>/* Install as an app (Chrome, Edge and other browsers that offer it) */
 (function(){var dp=null,btns=function(){return document.querySelectorAll("[data-pwai]")},note=function(t){var n=document.getElementById("pwan");if(n)n.textContent=t||""};
 function standalone(){try{return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}}
 if(window.AndroidApp||standalone())return;
