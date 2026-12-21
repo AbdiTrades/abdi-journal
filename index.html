@@ -624,6 +624,11 @@ html.pmrev #land,html.pmrev #auth{animation:pmrev .55s cubic-bezier(.2,.7,.2,1) 
 .dsx{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;flex:1;min-width:220px}.dsx div{background:var(--bg);border-radius:10px;padding:8px 10px}.dsx small{display:block;color:var(--mute);font-size:11px;font-weight:700;text-transform:uppercase}.dsx b{font-size:16px}
 .rpb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.rpb>div{flex:1;min-width:180px}.rpb small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.rpb select{width:auto;min-width:150px}
 .tgc{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin:2px 3px 0 0}.tgc.bad{background:var(--lossbg);color:var(--loss)}.tgc.good{background:var(--winbg);color:var(--win)}
+
+.pcb{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pcb:hover{background:rgba(0,0,0,.8)}.pcb.pl{left:10px}.pcb.pr{right:10px}.pcb[hidden]{display:none}
+.pcar{cursor:grab;-webkit-user-select:none;user-select:none}.pcar.drg{cursor:grabbing}.pcar img{-webkit-user-drag:none;user-drag:none}.pcar:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (hover:none){.pcb{display:none}}
 </style>
 <style>/* PipsMind landing v2 */
 #land.v2{--bg:#060d1a;--card:#0e1a2e;--ink:#eef3fb;--mute:#93a4c0;--line:#1d2d48;--gold:#e0b84a;--navy:#0b1f3a;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -1986,10 +1991,10 @@ function pRender(){
 var PFULL={};
 function pCarHtml(id,p){var n=Math.max(2,Math.min(10,+p.imgs||2)),s="",d="",ci=Math.min(PCI[id]||0,n-1),ar=p.ar>0?Math.max(.75,Math.min(1.8,+p.ar)):1.5;
  for(var i=0;i<n;i++){var k=pKey(id,i);s+='<div class="pim pcs" data-img="'+esc(k)+'">'+(PIM[k]&&PCK.test(PIM[k])?'<img decoding="async" src="'+esc(PIM[k])+'" alt="Photo '+(i+1)+' shared by '+esc(p.un||"a trader")+'">':"Loading photo\u2026")+'</div>';d+='<i'+(i===ci?' class="on"':"")+'></i>'}
- return '<div class="pcw"><div class="pcar" data-car="'+esc(id)+'" style="aspect-ratio:'+ar+'">'+s+'</div><span class="pcn">'+(ci+1)+'/'+n+'</span><div class="pdots">'+d+'</div></div>'}
+ return '<div class="pcw"><div class="pcar" tabindex="0" data-car="'+esc(id)+'" style="aspect-ratio:'+ar+'">'+s+'</div><button type="button" class="pcb pl" data-cn="-1" aria-label="Previous photo"'+(ci<=0?" hidden":"")+'>\u2039</button><button type="button" class="pcb pr" data-cn="1" aria-label="Next photo"'+(ci>=n-1?" hidden":"")+'>\u203A</button><span class="pcn">'+(ci+1)+'/'+n+'</span><div class="pdots">'+d+'</div></div>'}
 function pCarRestore(){[].forEach.call(document.querySelectorAll("#pfeed .pcar"),function(c){var i=PCI[c.getAttribute("data-car")]||0;if(i)c.scrollLeft=i*c.clientWidth})}
 document.addEventListener("scroll",function(e){var c=e.target;if(!c||!c.classList||!c.classList.contains("pcar"))return;var w=c.clientWidth||1,i=Math.round(c.scrollLeft/w),id=c.getAttribute("data-car");PCI[id]=i;var wr=c.parentNode;
- [].forEach.call(wr.querySelectorAll(".pdots i"),function(d,j){d.classList.toggle("on",j===i)});var cn=wr.querySelector(".pcn");if(cn)cn.textContent=(i+1)+"/"+c.children.length;
+ [].forEach.call(wr.querySelectorAll(".pdots i"),function(d,j){d.classList.toggle("on",j===i)});var cn=wr.querySelector(".pcn");if(cn)cn.textContent=(i+1)+"/"+c.children.length;var bp=wr.querySelector(".pl"),bn=wr.querySelector(".pr");if(bp)bp.hidden=i<=0;if(bn)bn.hidden=i>=c.children.length-1;
  [i,i+1].forEach(function(x){var s=c.children[x];if(s&&PIM[s.getAttribute("data-img")]===undefined)pThumb(s.getAttribute("data-img"),s)})},true);
 function pThumb(id,e){if(PIM[id]!==undefined)return;PIM[id]="";
  function show(d){PIM[id]=d;e=document.querySelector('#pfeed .pim[data-img="'+id+'"]')||e;if(e){e.style.aspectRatio="";e.innerHTML='<img decoding="async" alt="Chart" src="'+esc(d)+'">';var im=e.querySelector("img");if(im)im.onload=function(){pSharp(id,im)}}}
@@ -4730,6 +4735,33 @@ function repRun(mk){
   },60);
 }
 try{tagDraw()}catch(e){}
+
+
+;
+/* ---- Photo carousel on laptops: arrow buttons, mouse drag, keyboard ---- */
+function carGo(c,d){var w=c.clientWidth||1,n=c.children.length,i=Math.max(0,Math.min(n-1,Math.round(c.scrollLeft/w)+d));c.scrollTo({left:i*w,behavior:"smooth"})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cn]");if(!b)return;e.preventDefault();e.stopPropagation();var c=b.parentNode.querySelector(".pcar");if(c)carGo(c,+b.getAttribute("data-cn"))},true);
+document.addEventListener("keydown",function(e){var c=e.target;if(!c||!c.classList||!c.classList.contains("pcar"))return;if(e.key==="ArrowRight"){e.preventDefault();carGo(c,1)}else if(e.key==="ArrowLeft"){e.preventDefault();carGo(c,-1)}});
+(function(){
+  var dr=null;
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType!=="mouse"||e.button!==0)return;var c=e.target.closest&&e.target.closest(".pcar");if(!c||c.children.length<2)return;
+    dr={c:c,x:e.clientX,s:c.scrollLeft,m:false};
+  });
+  document.addEventListener("pointermove",function(e){
+    if(!dr)return;var dx=e.clientX-dr.x;
+    if(!dr.m&&Math.abs(dx)>6){dr.m=true;dr.c.classList.add("drg");dr.c.style.scrollSnapType="none";dr.c.style.scrollBehavior="auto"}
+    if(dr.m){e.preventDefault();dr.c.scrollLeft=dr.s-dx}
+  },{passive:false});
+  function end(e){
+    if(!dr)return;var c=dr.c,moved=dr.m,dx=(e.clientX||0)-dr.x;dr=null;if(!moved)return;
+    var w=c.clientWidth||1,n=c.children.length,st=c.scrollLeft/w,from=Math.round((c.scrollLeft+dx)/w),i=dx<-60?Math.ceil(st-.02):dx>60?Math.floor(st+.02):Math.round(st);
+    i=Math.max(0,Math.min(n-1,i));c.classList.remove("drg");c.style.scrollSnapType="";c.style.scrollBehavior="";c.scrollTo({left:i*w,behavior:"smooth"});
+    var stop=function(ev){ev.stopPropagation();ev.preventDefault();document.removeEventListener("click",stop,true)};document.addEventListener("click",stop,true);setTimeout(function(){document.removeEventListener("click",stop,true)},350);
+  }
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+  document.addEventListener("dragstart",function(e){if(e.target&&e.target.closest&&e.target.closest(".pcar"))e.preventDefault()});
+})();
 
 </script>
 <script>(function(){
