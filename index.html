@@ -1582,7 +1582,7 @@ function pPhFetch(u){if(PPQ[u]!==undefined)return;PPQ[u]=1;get(ref(db,"pubphotos
 function pPubSync(){if(!uid||VIEWER)return;var k="pm_pubph_"+uid,sig;try{sig=localStorage.getItem(k)||""}catch(e){sig=""}
  if(!PHOTO){if(sig){remove(ref(db,"pubphotos/"+uid)).then(function(){try{localStorage.removeItem(k)}catch(e){}}).catch(function(){})}return}
  var cur=PHOTO.length+":"+PHOTO.slice(-30);if(sig===cur)return;
- var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=192;var x=c.getContext("2d");x.imageSmoothingQuality="high";var m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.drawImage(im,sx,sy,m,m,0,0,192,192);var d=c.toDataURL("image/jpeg",.85);set(ref(db,"pubphotos/"+uid),{d:d}).then(function(){try{localStorage.setItem(k,cur)}catch(e){}PPH[uid]=d}).catch(function(){})};im.src=PHOTO}
+ var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=384;var x=c.getContext("2d");x.imageSmoothingQuality="high";var m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.drawImage(im,sx,sy,m,m,0,0,384,384);var aq=.92,d=c.toDataURL("image/jpeg",aq);while(d.length>100000&&aq>.5){aq-=.06;d=c.toDataURL("image/jpeg",aq)}if(d.length>110000)return;set(ref(db,"pubphotos/"+uid),{d:d}).then(function(){try{localStorage.setItem(k,cur)}catch(e){}PPH[uid]=d}).catch(function(){})};im.src=PHOTO}
 function pAgo(t){if(!t)return"just now";var s=Math.max(0,(Date.now()-t)/1e3);if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";if(s<604800)return Math.floor(s/86400)+" d ago";var d=new Date(t);return d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:d.getFullYear()===new Date().getFullYear()?undefined:"numeric"})}
 var ISADM=false,ADMQ=0;
 function pAdmChk(){if(ISADM||!uid||Date.now()-ADMQ<4000)return;ADMQ=Date.now();get(ref(db,"admins/"+uid)).then(function(a){ISADM=a.val()===true}).catch(function(){})}
@@ -1821,7 +1821,7 @@ function mImgClear(){MIMG=null;$("mimw").hidden=true;$("mimp").removeAttribute("
 function mPick(file){if(!file)return;if(!/^image\//.test(file.type)){msg("Please choose a photo.");return}
  $("mims").textContent="Preparing HD photo\u2026";$("mimw").hidden=false;
  var fr=new FileReader();fr.onerror=function(){mImgClear();msg("Could not read that photo.")};
- fr.onload=function(){var im=new Image();im.onerror=function(){mImgClear();msg("Could not read that photo.")};im.onload=function(){var f=pEnc(im,2400,.9,900000),t=pEnc(im,700,.75,110000);if(!f||!t){mImgClear();msg("That photo is too large. Try another one.");return}MIMG={f:f,t:t};$("mimp").src=t;$("mims").textContent="HD photo ready ("+im.width+"\u00D7"+im.height+")"};im.src=fr.result};fr.readAsDataURL(file)}
+ fr.onload=function(){var im=new Image();im.onerror=function(){mImgClear();msg("Could not read that photo.")};im.onload=function(){var f=pEnc(im,3000,.93,1450000),t=pEnc(im,960,.82,150000);if(!f||!t){mImgClear();msg("That photo is too large. Try another one.");return}MIMG={f:f,t:t};$("mimp").src=t;$("mims").textContent="HD photo ready ("+im.width+"\u00D7"+im.height+")"};im.src=fr.result};fr.readAsDataURL(file)}
 function mSend(){if(MBUSY||!MCH)return;var t=$("mtx").value.replace(/\r/g,"").trim();if(!t&&!MIMG)return;
  if(!UN){msg("Set your username first.");return}
  var d=PDIR[MCH.uid];if(d&&d.dm===false){mNote();return}
@@ -1897,8 +1897,8 @@ function pUnread(){var n=0;Object.keys(PN).forEach(function(k){var t=+(PN[k]&&PN
 function pBadge(){var u=pUnread(),w=pNewCount(),n=u+w,t=n>99?"99+":String(n),tu=u>99?"99+":String(u);var um=pUnreadM(),a=$("pnb"),b=$("pnc"),m=$("mb");if(a){a.textContent=(um?"@":"")+t;a.hidden=!n;a.classList.toggle("atm",!!um)}if(b){b.textContent=(pUnreadM()?"@":"")+tu;b.hidden=!u;b.classList.toggle("atm",!!um)}if(m)m.classList.toggle("pdot",n>0)}
 function pCount(){var c=$("pcnt"),t=$("ptx");if(c&&t)c.textContent=t.value.length>300?t.value.length+" characters":""}
 function pErr(t){var e=$("perr");if(e)e.textContent=t||""}
-function pEnc(im,max,q,lim){var w=im.width,h=im.height,m=Math.max(w,h),k=m>max?max/m:1,c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.35){q-=.08;d=c.toDataURL("image/jpeg",q)}return d.length>lim+10000?null:d}
-function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var f=pEnc(im,2400,.9,900000),t=pEnc(im,1600,.86,380000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
+function pEnc(im,max,q,lim){var w=im.width,h=im.height,m=Math.max(w,h),k=m>max?max/m:1,c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.35){q-=.05;d=c.toDataURL("image/jpeg",q)}return d.length>lim+10000?null:d}
+function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var f=pEnc(im,3000,.93,1450000),t=pEnc(im,1600,.9,460000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
 var PIMGS=[],PCI={},PMAXI=10;
 function pKey(id,i){return i?id+"~"+i:id}
 function pStrip(){var w=$("pimw");if(!PIMGS.length){w.hidden=true;w.innerHTML="";return}w.hidden=false;
@@ -3490,7 +3490,7 @@ async function hdCopy(f){
 async function take(n,f){
   if(!f||f.type.indexOf("image/")!==0)return;
   msg("Adding screenshot (keeping original quality)…");
-  try{var th=await shrink(f,800,150000,.72,.3),hd=await hdCopy(f);D[n]={url:th,hd:true,hdData:hd};msg("");slot(n)}
+  try{var th=await shrink(f,1000,200000,.8,.4),hd=await hdCopy(f);D[n]={url:th,hd:true,hdData:hd};msg("");slot(n)}
   catch(e){msg("Could not add that image.")}
 }
 function cyHint(){var el=$("cyh"),d=$("date")&&$("date").value;if(!el)return;if(!d||edit){el.textContent="";el.className="cyh";return}

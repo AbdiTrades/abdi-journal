@@ -140,7 +140,9 @@ var ADIM={},ADIF={};
 function adImg(id,src){var k=src+":"+id,v=ADIM[k];if(v)return'<div class="adi"><img loading="lazy" alt="Post image" src="'+v+'" data-ai="'+esc(id)+'" data-as="'+src+'"></div>';if(v===0)return'<div class="adi er">Image could not be loaded.</div>';return'<div class="adi ld" data-ai="'+esc(id)+'" data-as="'+src+'">Loading image\u2026</div>'}
 var ADIK=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
 function adPath(src,id,full){return src==="b"?"postbin/"+id+(full?"/img":"/thumb"):(full?"postimgs/":"postthumbs/")+id}
-function adGetImg(src,id,full){return get(ref(db,adPath(src,id,full))).then(function(sn){var v=sn.val(),d=v&&v.d;return d&&ADIK.test(d)?d:null})}
+function adGetImg(src,id,full){function rd(p){return get(ref(db,p)).then(function(sn){var v=sn.val(),d=v&&v.d;return d&&ADIK.test(d)?d:null})}
+ if(src==="b")return rd("postbinimg/"+id+(full?"/img":"/thumb")).then(function(d){return d||rd(adPath(src,id,full))});
+ return rd(adPath(src,id,full))}
 function adFill(){[].forEach.call(document.querySelectorAll(".adi.ld[data-ai]"),function(el){var id=el.dataset.ai,src=el.dataset.as,k=src+":"+id;if(ADIF[k])return;ADIF[k]=1;
   adGetImg(src,id,false).then(function(d){return d||adGetImg(src,id,true)}).then(function(d){ADIM[k]=d||0}).catch(function(){ADIM[k]=0}).then(function(){delete ADIF[k];var a=$("adpl");if(a&&ADT==="po")a.innerHTML=adPosts();else if(ADT!=="us")admDraw()})})}
 function adView(id,src){var k=src+":"+id,iv=$("iv");$("ivi").src=ADIM[k]||"";iv.hidden=false;
