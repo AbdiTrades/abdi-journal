@@ -1898,7 +1898,9 @@ function pBadge(){var u=pUnread(),w=pNewCount(),n=u+w,t=n>99?"99+":String(n),tu=
 function pCount(){var c=$("pcnt"),t=$("ptx");if(c&&t)c.textContent=t.value.length>300?t.value.length+" characters":""}
 function pErr(t){var e=$("perr");if(e)e.textContent=t||""}
 function pEnc(im,max,q,lim){var w=im.width,h=im.height,m=Math.max(w,h),k=m>max?max/m:1,c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);var d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.35){q-=.05;d=c.toDataURL("image/jpeg",q)}return d.length>lim+10000?null:d}
-function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var f=pEnc(im,3000,.93,1450000),t=pEnc(im,1600,.9,460000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
+function pReadImg(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};im.onload=function(){var ok=/^data:image\/(jpeg|png|webp);base64,/.test(fr.result)&&fr.result.length<=4500000;
+ /* keep the ORIGINAL file untouched when it fits (same as the journal); otherwise re-save at the best quality that fits */
+ var f=ok?fr.result:pEnc(im,4096,.95,4400000),t=(ok&&fr.result.length<=600000)?fr.result:pEnc(im,1920,.92,600000);if(!f||!t){cb(null);return}var ar=Math.max(.25,Math.min(4,im.width/im.height));cb({f:f,t:t,ar:Math.round(ar*1000)/1000})};im.src=fr.result};fr.readAsDataURL(file)}
 var PIMGS=[],PCI={},PMAXI=10;
 function pKey(id,i){return i?id+"~"+i:id}
 function pStrip(){var w=$("pimw");if(!PIMGS.length){w.hidden=true;w.innerHTML="";return}w.hidden=false;
