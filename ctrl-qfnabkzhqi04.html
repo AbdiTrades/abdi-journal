@@ -28,7 +28,7 @@
 .lg .btn{width:100%;margin-top:18px}.er{color:var(--loss);font-size:13px;min-height:18px;margin-top:10px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}.top h1{margin:0;font:700 22px Georgia,serif}.top div{display:flex;gap:8px}
 .pys{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 14px}
-.pyc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pyc small{display:block;color:var(--mute);font-size:12px}.pyc b{display:block;font-size:21px;margin:2px 0}
+.pyc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pyc small{display:block;color:var(--mute);font-size:12px}.pyc b{display:block;font-size:21px;margin:2px 0}.pyc.adk{cursor:pointer;transition:border-color .15s,transform .1s;position:relative}.pyc.adk:hover{border-color:#e0b84a}.pyc.adk:active{transform:scale(.98)}.pyc.adk.on{border-color:#e0b84a;box-shadow:0 0 0 1px #e0b84a}.pyc.adk:focus-visible{outline:2px solid #e0b84a;outline-offset:2px}.pyc.adk::after{content:"\203A";position:absolute;right:12px;top:10px;color:var(--mute);font-size:18px}.adkh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.adkh h3{margin:0}.adkn{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);margin-left:6px}.adk .adz{margin:6px 0}
 #tst{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}#tst.on{opacity:1}
 [hidden]{display:none!important}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.mb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:480px;width:100%;max-height:92vh;overflow:auto}
@@ -94,7 +94,7 @@ function adBars(v,lab){var w=600,h=150,p=22,mx=Math.max(1,Math.max.apply(null,v)
   v.forEach(function(n,i){var bh=Math.round(n/mx*(h-16));s+='<rect x="'+(p+i*bw+2)+'" y="'+(h-bh)+'" width="'+(bw-4)+'" height="'+bh+'" rx="3" fill="'+(i===v.length-1?"var(--gold)":"var(--navy)")+'"><title>'+lab[i]+": "+n+" new</title></rect>"});
   return s+'<text x="'+p+'" y="'+(h+17)+'" font-size="11" fill="var(--mute)">'+lab[0]+'</text><text x="'+(w-p)+'" y="'+(h+17)+'" font-size="11" text-anchor="end" fill="var(--mute)">'+lab[lab.length-1]+'</text><text x="'+p+'" y="11" font-size="11" fill="var(--mute)">most in a day: '+mx+"</text></svg>"}
 function adDist(rows){var mx=Math.max(1,Math.max.apply(null,rows.map(function(x){return x[1]})));return rows.map(function(x){return '<div class="adb"><span>'+esc(x[0])+'</span><em><i style="width:'+Math.round(x[1]/mx*100)+'%"></i></em><b>'+x[1]+"</b></div>"}).join("")}
-function adKc(l,v,s){return '<div class="pyc"><small>'+l+"</small><b>"+v+"</b>"+(s?"<small>"+s+"</small>":"")+"</div>"}
+function adKc(l,v,s,k){var a=k?' role="button" tabindex="0" data-adk="'+k+'" aria-label="'+esc(l)+": "+v+'. Tap to see the list."':"";return '<div class="pyc'+(k?" adk"+(ADK===k?" on":""):"")+'"'+a+"><small>"+l+"</small><b>"+v+"</b>"+(s?"<small>"+s+"</small>":"")+"</div>"}
 function adDate(t){return t?new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"\u2014"}
 function adUses(x){if(!x.sa&&!x.sw)return x.plat?(x.plat==="app"?"App":"Web"):"\u2014";return(x.sa&&x.sw)?"App + Web":(x.sa?"App only":"Web only")}
 function adUsesTag(x){return'<span title="'+esc("App: "+(x.sa?pAgo(x.sa):"never")+"  |  Web: "+(x.sw?pAgo(x.sw):"never"))+'">'+adUses(x)+"</span>"}
@@ -121,7 +121,7 @@ function admDraw(){var st=$("adst"),mb=$("admain");if(!st||!mb)return;
   [].forEach.call(document.querySelectorAll("#mn [data-adt]"),function(b){b.classList.toggle("on",b.dataset.adt===ADT)});
   var body="";
   if(ADT==="ov"){
-    body='<div class="pys">'+adKc("Total users",ADU.length)+adKc("New in 7 days",n7)+adKc("New in 30 days",n30)+adKc("Active today",a1)+adKc("Active in 7 days",a7)+adKc("Active in 30 days",a30)+adKc("App users active (7 days)",aa7)+adKc("Website users active (7 days)",aw7)+adKc("Trades logged",trs,ADU.length?"about "+(trs/ADU.length).toFixed(1)+" per user":"")+adKc("Payouts recorded",pys)+adKc("Posts",ADP.length,p7+" in the last 7 days")+adKc("Comments",cm)+adKc("Reactions",rx)+adKc("Open reports",rep.length)+"</div>"
+    body='<div class="pys">'+adKc("Total users",ADU.length,"","us")+adKc("New in 7 days",n7,"","n7")+adKc("New in 30 days",n30,"","n30")+adKc("Active today",a1,"","a1")+adKc("Active in 7 days",a7,"","a7")+adKc("Active in 30 days",a30,"","a30")+adKc("App users active (7 days)",aa7,"","aa7")+adKc("Website users active (7 days)",aw7,"","aw7")+adKc("Trades logged",trs,ADU.length?"about "+(trs/ADU.length).toFixed(1)+" per user":"","tr")+adKc("Payouts recorded",pys,"","py")+adKc("Posts",ADP.length,p7+" in the last 7 days","po")+adKc("Comments",cm,"","cm")+adKc("Reactions",rx,"","rx")+adKc("Open reports",rep.length,"","rep")+"</div>"+adDetail()
     +'<div class="adc"><h3>New users per day (last 30 days)</h3>'+adBars(days,lab)+"</div>"
     +'<div class="adg"><div class="adc"><h3>Where people use it</h3>'+adDist([["App only",ap],["Website only",wb],["App and website",bo],["Not known yet",uk]])+'</div><div class="adc"><h3>Last active</h3>'+adDist([["Today",bk[0]],["2\u20137 days",bk[1]],["8\u201330 days",bk[2]],["Over 30 days",bk[3]]])+'</div><div class="adc"><h3>Trades per user</h3>'+adDist([["None yet",tb[0]],["1\u20139",tb[1]],["10\u201349",tb[2]],["50 or more",tb[3]]])+"</div></div>"}
   else if(ADT==="bn"){body=adBin()}
@@ -244,6 +244,46 @@ $("scr").addEventListener("click",mnClose);
 function adTheme(v){var d=document.documentElement;if(v==="dark"||v==="light")d.setAttribute("data-th",v);else d.removeAttribute("data-th");try{if(v==="auto")localStorage.removeItem("adm_th");else localStorage.setItem("adm_th",v)}catch(e){}adThemeMark()}
 function adThemeMark(){var c=document.documentElement.getAttribute("data-th")||"auto";[].forEach.call(document.querySelectorAll("#mn [data-th]"),function(b){b.classList.toggle("on",b.dataset.th===c)})}
 adThemeMark();
+
+var ADK="",ADKL=50;
+var ADKT={us:"All users",n7:"New users in the last 7 days",n30:"New users in the last 30 days",a1:"Active today",a7:"Active in the last 7 days",a30:"Active in the last 30 days",aa7:"App users active in the last 7 days",aw7:"Website users active in the last 7 days",tr:"Users with trades, most first",py:"Users with payouts, most first",po:"All posts, newest first",cm:"Posts with comments, most first",rx:"Posts with reactions, most first"};
+function adRx(p){var n=0;Object.keys(p.rx||{}).forEach(function(k){n+=+p.rx[k]||0});return n}
+function adUTab(L,extra){
+  if(!L.length)return '<p class="adz">Nobody here yet.</p>';
+  var sh=L.slice(0,ADKL);
+  var t='<div class="adw"><table class="adt"><thead><tr><th>Username</th><th>Email</th><th>Joined</th><th>Last active</th>'+(extra?"<th>"+extra[0]+"</th>":"")+'<th>Uses</th><th></th></tr></thead><tbody>'+sh.map(function(x){return "<tr><td>"+(x.un?esc(x.un):"<small>(no name yet)</small>")+"</td><td>"+(x.em?esc(x.em):"\u2014")+"</td><td>"+adDate(x.joined)+"</td><td>"+pAgo(x.seen)+"</td>"+(extra?"<td>"+extra[1](x)+"</td>":"")+"<td>"+adUsesTag(x)+'</td><td><button type="button" class="btn gh sm" data-adm="'+esc(x.id)+'">Manage</button></td></tr>'}).join("")+"</tbody></table></div>";
+  if(L.length>sh.length)t+='<button type="button" class="btn gh sm" data-adkm="1" style="margin-top:10px">Show more ('+(L.length-sh.length)+" left)</button>";
+  return t;
+}
+function adPTab(P){
+  if(!P.length)return '<p class="adz">Nothing here yet.</p>';
+  var sh=P.slice(0,ADKL);
+  var t='<div class="adw"><table class="adt"><thead><tr><th>Author</th><th>Posted</th><th>Post</th><th>Comments</th><th>Reactions</th></tr></thead><tbody>'+sh.map(function(p){return "<tr><td>"+esc(p.un||"(no name)")+"</td><td>"+pAgo(p.ts)+"</td><td>"+esc(String(p.text||"").slice(0,110))+(p.img?" <small>\uD83D\uDCCA chart</small>":"")+(p.imgs?" <small>\uD83D\uDCF7 "+p.imgs+" photos</small>":"")+"</td><td>"+(+p.cc||0)+"</td><td>"+adRx(p)+"</td></tr>"}).join("")+"</tbody></table></div>";
+  if(P.length>sh.length)t+='<button type="button" class="btn gh sm" data-adkm="1" style="margin-top:10px">Show more ('+(P.length-sh.length)+" left)</button>";
+  return t+'<p class="adz">To delete or restore a post, use the All posts tab.</p>';
+}
+function adDetail(){
+  if(!ADK||!ADKT[ADK])return"";
+  var now=Date.now(),D=864e5,L,h,n,by=function(f,d){return ADU.filter(function(x){var v=+x[f]||0;return v&&now-v<d})},seen=function(a,b){return(b.seen||0)-(a.seen||0)},num=function(f){return function(a,b){return(+b[f]||0)-(+a[f]||0)}};
+  var W={n7:["joined",7],n30:["joined",30],a1:["seen",1],a7:["seen",7],a30:["seen",30]};
+  if(ADK==="us"){L=ADU.slice().sort(seen);h=adUTab(L);n=L.length}
+  else if(W[ADK]){L=by(W[ADK][0],W[ADK][1]*D).sort(num(W[ADK][0]));h=adUTab(L);n=L.length}
+  else if(ADK==="aa7"){L=by("sa",7*D).sort(num("sa"));h=adUTab(L,["Last app use",function(x){return pAgo(x.sa)}]);n=L.length}
+  else if(ADK==="aw7"){L=by("sw",7*D).sort(num("sw"));h=adUTab(L,["Last website use",function(x){return pAgo(x.sw)}]);n=L.length}
+  else if(ADK==="tr"){L=ADU.filter(function(x){return!x.ns&&(+x.tr||0)>0}).sort(num("tr"));h=adUTab(L,["Trades",function(x){return x.tr}]);n=L.length}
+  else if(ADK==="py"){L=ADU.filter(function(x){return!x.ns&&(+x.pays||0)>0}).sort(num("pays"));h=adUTab(L,["Payouts",function(x){return x.pays}]);n=L.length}
+  else if(ADK==="po"){L=ADP.slice().sort(num("ts"));h=adPTab(L);n=L.length}
+  else if(ADK==="cm"){L=ADP.filter(function(p){return(+p.cc||0)>0}).sort(num("cc"));h=adPTab(L);n=L.length}
+  else{L=ADP.filter(function(p){return adRx(p)>0}).sort(function(a,b){return adRx(b)-adRx(a)});h=adPTab(L);n=L.length}
+  return '<div class="adc adk" id="adkp"><div class="adkh"><h3>'+ADKT[ADK]+'<span class="adkn">'+n+'</span></h3><button type="button" class="btn gh sm" data-adkx="1">Close</button></div>'+h+"</div>";
+}
+document.addEventListener("click",function(e){
+  if(!uid)return;var c=e.target.closest&&e.target.closest("[data-adk]");
+  if(c){var k=c.getAttribute("data-adk");if(k==="rep"){ADT="co";ADK="";admDraw();return}ADK=ADK===k?"":k;ADKL=50;admDraw();if(ADK){var el=$("adkp");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"nearest"})}return}
+  if(e.target.closest&&e.target.closest("[data-adkx]")){ADK="";admDraw();return}
+  if(e.target.closest&&e.target.closest("[data-adkm]")){ADKL+=50;admDraw()}
+});
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&e.target.getAttribute("data-adk")){e.preventDefault();e.target.click()}});
 (function(){var sec=$("app");
   sec.addEventListener("click",function(e){var im=e.target.closest(".adi img");if(im&&uid){adView(im.dataset.ai,im.dataset.as);return}var t=e.target.closest("button,th");if(!t||!uid)return;
     if(t.id==="adrf"){ADLD=false;admLoad();return}

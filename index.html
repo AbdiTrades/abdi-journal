@@ -4621,18 +4621,35 @@ document.addEventListener("click",function(e){
 /* ---- Monthly report (A4, HD) ---- */
 function repMonths(){var o={};S.trades.forEach(function(t){if(t.res!=="O"&&/^\d{4}-\d{2}/.test(t.date||""))o[t.date.slice(0,7)]=1});return Object.keys(o).sort().reverse()}
 function repLab(mk){return new Date(mk+"-01T00:00:00").toLocaleDateString(undefined,{month:"long",year:"numeric"})}
+var REPQ=[["r7","Last 7 days"],["r30","Last 30 days"],["r3m","Last 3 months"],["r6m","Last 6 months"],["r1y","Last 1 year"],["rytd","This year"],["rall","All time"]];
+function repIso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function repRange(key){
+  var now=new Date(),to=repIso(now),f=new Date(now.getFullYear(),now.getMonth(),now.getDate()),lab="",title="Trading report",fn=key;
+  if(/^\d{4}-\d{2}$/.test(key)){var y=+key.slice(0,4),m=+key.slice(5,7);return {from:key+"-01",to:key+"-"+p2(new Date(y,m,0).getDate()),label:repLab(key),title:"Monthly trading report",file:key,span:"",month:true}}
+  if(key==="r7"){f.setDate(f.getDate()-6);lab="Last 7 days"}
+  else if(key==="r30"){f.setDate(f.getDate()-29);lab="Last 30 days"}
+  else if(key==="r3m"){f.setMonth(f.getMonth()-3);f.setDate(f.getDate()+1);lab="Last 3 months"}
+  else if(key==="r6m"){f.setMonth(f.getMonth()-6);f.setDate(f.getDate()+1);lab="Last 6 months"}
+  else if(key==="r1y"){f.setFullYear(f.getFullYear()-1);f.setDate(f.getDate()+1);lab="Last 1 year"}
+  else if(key==="rytd"){f=new Date(now.getFullYear(),0,1);lab="Year "+now.getFullYear()+" so far"}
+  else{var ds=S.trades.filter(function(t){return /^\d{4}-\d{2}-\d{2}/.test(t.date||"")}).map(function(t){return t.date}).sort();f=ds.length?new Date(ds[0]+"T00:00:00"):f;lab="All time"}
+  var fr=repIso(f),sp=pyD(fr)+" \u2013 "+pyD(to);
+  return {from:fr,to:to,label:lab,title:title,file:key==="rall"?"all-time":key==="rytd"?"year-"+now.getFullYear():lab.toLowerCase().replace(/\s+/g,"-"),span:sp,month:false};
+}
 function repBar(){
   var ms=repMonths();if(!ms.length)return"";
-  if(!REPM||ms.indexOf(REPM)<0)REPM=ms[0];
-  return '<div class="p rpb"><div><b>Monthly report</b><small>A clean statement with your numbers, equity curve and mistakes. Choose a month.</small></div><select id="repm" aria-label="Report month">'+ms.map(function(m){return '<option value="'+m+'"'+(m===REPM?" selected":"")+'>'+esc(repLab(m))+'</option>'}).join("")+'</select><button type="button" class="btn" data-rep="1">\uD83D\uDCC4 Download report</button></div>';
+  var okq=REPQ.some(function(q){return q[0]===REPM});
+  if(!REPM||(ms.indexOf(REPM)<0&&!okq))REPM=ms[0];
+  return '<div class="p rpb"><div><b>Trading report</b><small>A clean statement with your numbers, equity curve and mistakes. Choose a period.</small></div><select id="repm" aria-label="Report period"><optgroup label="Quick ranges">'+REPQ.map(function(q){return '<option value="'+q[0]+'"'+(q[0]===REPM?" selected":"")+'>'+q[1]+'</option>'}).join("")+'</optgroup><optgroup label="By month">'+ms.map(function(m){return '<option value="'+m+'"'+(m===REPM?" selected":"")+'>'+esc(repLab(m))+'</option>'}).join("")+'</optgroup></select><button type="button" class="btn" data-rep="1">\uD83D\uDCC4 Download report</button></div>';
 }
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="repm")REPM=e.target.value});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rep]");if(!b)return;var s=$("repm");repRun(s?s.value:REPM)});
 function rpAcc(){try{return accName(ACC)}catch(e){return"Account"}}
-function repPages(mk){
+function repPages(key){
+  var R=repRange(key),inR=function(d){d=String(d||"").slice(0,10);return d>=R.from&&d<=R.to};
   var C0=calc(),RW=1654,RH=2339,M=96,pgs=[],cv,x,y;
-  var cs=S.trades.filter(function(t){return t.res!=="O"&&(t.date||"").slice(0,7)===mk}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(+a.ts||0)-(+b.ts||0)});
-  var days=C0.days.filter(function(d){return d.date.slice(0,7)===mk}),pays=(C0.pays||[]).filter(function(p){return p.date.slice(0,7)===mk});
+  var cs=S.trades.filter(function(t){return t.res!=="O"&&inR(t.date)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(+a.ts||0)-(+b.ts||0)});
+  var days=C0.days.filter(function(d){return inR(d.date)}),pays=(C0.pays||[]).filter(function(p){return inR(p.date)});
   var n=cs.length,W=cs.filter(function(t){return t.res==="P"}),L=cs.filter(function(t){return t.res==="L"}),net=cs.reduce(function(s,t){return s+amt(t)},0);
   var gw=W.reduce(function(s,t){return s+amt(t)},0),gl=-L.reduce(function(s,t){return s+amt(t)},0),am=cs.map(amt);
   var st=days.length?days[0].init:num(S.start),en=days.length?days[days.length-1].close:st,pk=st,dd=0;
@@ -4659,12 +4676,12 @@ function repPages(mk){
   }
   np();
   x.fillStyle="#0b1f3a";x.fillRect(0,0,RW,250);x.fillStyle="#c9a227";x.fillRect(0,250,RW,8);
-  tx("PipsMind",M,112,64,"800","#fff");tx("Monthly trading report",M,168,32,"400","#e0b84a");
-  tx(repLab(mk),RW-M,112,48,"700","#fff","right");tx(rpAcc()+(UN?"  \u00B7  @"+UN:""),RW-M,168,26,"400","#cfd8e6","right");
+  tx("PipsMind",M,112,64,"800","#fff");tx(R.title+(R.span?"  \u00B7  "+R.span:""),M,168,30,"400","#e0b84a");
+  tx(R.label,RW-M,112,R.label.length>16?40:48,"700","#fff","right");tx(rpAcc()+(UN?"  \u00B7  @"+UN:""),RW-M,168,26,"400","#cfd8e6","right");
   tx("Generated "+new Date().toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}),RW-M,214,22,"400","#9fb0c6","right");
   y=310;
   var k=[["Net profit / loss",sm(net),cc(net)],["Trades",String(n),null],["Win rate",(W.length+L.length?Math.round(W.length/(W.length+L.length)*100):0)+"%  ("+W.length+"W / "+L.length+"L)",null],["Profit factor",gl?(gw/gl).toFixed(2):gw?"\u221E":"0",null],
-    ["Start balance",mo(st),null],["End balance",mo(en),cc(en-st)],["Max drawdown",mo(dd),dd?"#b3261e":null],["Payouts this month",pays.length?mo(pays.reduce(function(s,p){return s+p.amt},0)):"None",null],
+    ["Start balance",mo(st),null],["End balance",mo(en),cc(en-st)],["Max drawdown",mo(dd),dd?"#b3261e":null],["Payouts in period",pays.length?mo(pays.reduce(function(s,p){return s+p.amt},0)):"None",null],
     ["Average RR","1 : "+avgrr.toFixed(2),null],["Expectancy",sm(n?net/n:0)+" / trade",cc(net)],["Best trade",sm(am.length?Math.max.apply(null,am):0),"#1b7a4b"],["Worst trade",sm(am.length?Math.min.apply(null,am):0),"#b3261e"]];
   var cw=(RW-2*M-3*20)/4;
   k.forEach(function(c,i){var cx=M+(i%4)*(cw+20),cy=y+Math.floor(i/4)*150;x.strokeStyle="#d9e0ea";x.lineWidth=2;x.fillStyle="#fff";x.beginPath();x.roundRect?x.roundRect(cx,cy,cw,130,16):x.rect(cx,cy,cw,130);x.fill();x.stroke();tx(c[0].toUpperCase(),cx+22,cy+40,19,"700","#667085");tx(fit(c[1],cw-40,c[1].length>14?28:34,"800"),cx+22,cy+92,c[1].length>14?28:34,"800",c[2]||"#14213d")});
@@ -4693,11 +4710,11 @@ function repPages(mk){
     var tk=Object.keys(ds.tc).sort(function(a,b){return ds.tc[b].cost-ds.tc[a].cost});
     if(tk.length)table([{h:"Mistake",w:.4},{h:"Trades",w:.2,r:1},{h:"Net P/L",w:.2,r:1},{h:"Lost to it",w:.2,r:1}],tk.map(function(q){var o=ds.tc[q];return [q,String(o.n),{t:sm(o.net),c:cc(o.net)},{t:(o.cost?"-":"")+mo(o.cost),c:o.cost?"#b3261e":"#14213d"}]}));
   }
-  var fs=null;try{if(mk===todayKey().slice(0,7))fs=firmStat(C0)}catch(e){}
+  var fs=null;try{if(R.to>=todayKey())fs=firmStat(C0)}catch(e){}
   if(fs&&fs.rows.length){head("Prop firm rules (current cycle)");table([{h:"Rule",w:.45},{h:"Used",w:.15,r:1},{h:"Detail",w:.4,r:1}],fs.rows.map(function(r){return [r.n,r.pct+"%",r.txt]}))}
   head("Trade list");
-  if(!cs.length)tx("No closed trades this month.",M,y+20,24,"400","#667085");
-  else table([{h:"Date",w:.13},{h:"Pair",w:.12},{h:"Result",w:.1},{h:"RR",w:.07,r:1},{h:"P/L",w:.13,r:1},{h:"Tags / emotion",w:.45}],cs.map(function(t){var a=amt(t);return [t.date.slice(5),t.pair||"XAUUSD",t.res==="P"?"Profit":t.res==="L"?"Loss":"Break even",String(num(t.rr)),{t:sm(a),c:cc(a)},(tgOf(t).concat(t.emo?[t.emo]:[])).join(", ")||"-"]}));
+  if(!cs.length)tx("No closed trades in this period.",M,y+20,24,"400","#667085");
+  else{var ls=cs.length>300?cs.slice(-300):cs;if(ls!==cs)tx("Showing your latest 300 of "+cs.length+" trades.",M,y+10,22,"400","#667085");if(ls!==cs)y+=40;table([{h:"Date",w:.13},{h:"Pair",w:.12},{h:"Result",w:.1},{h:"RR",w:.07,r:1},{h:"P/L",w:.13,r:1},{h:"Tags / emotion",w:.45}],ls.map(function(t){var a=amt(t);return [R.month?t.date.slice(5):t.date,t.pair||"XAUUSD",t.res==="P"?"Profit":t.res==="L"?"Loss":"Break even",String(num(t.rr)),{t:sm(a),c:cc(a)},(tgOf(t).concat(t.emo?[t.emo]:[])).join(", ")||"-"]}))}
   pgs.forEach(function(p,i){var g=p.getContext("2d");g.strokeStyle="#d9e0ea";g.lineWidth=2;g.beginPath();g.moveTo(M,RH-96);g.lineTo(RW-M,RH-96);g.stroke();g.font="400 20px Helvetica,Arial,sans-serif";g.fillStyle="#667085";g.textBaseline="alphabetic";g.textAlign="left";g.fillText("PipsMind \u00B7 Abdi Trades \u00B7 pipsmind.com",M,RH-56);g.textAlign="right";g.fillText("Page "+(i+1)+" of "+pgs.length,RW-M,RH-56)});
   return pgs;
 }
@@ -4724,7 +4741,7 @@ function repRun(mk){
   msg("Building your report\u2026");
   setTimeout(function(){
     try{
-      var pgs=repPages(mk),name="PipsMind-report-"+mk;
+      var pgs=repPages(mk),name="PipsMind-report-"+repRange(mk).file;
       if(window.AndroidApp&&typeof window.AndroidApp.savePdf==="function"){
         var blob0=pdfFromJpegs(pgs.map(function(p){var d=p.toDataURL("image/jpeg",.93),b=atob(d.split(",")[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return {u8:u,w:p.width,h:p.height}})),fr=new FileReader();
         fr.onload=function(){try{window.AndroidApp.savePdf(String(fr.result),name+".pdf");msg("Report saved to your Downloads folder.")}catch(x){msg("Could not save the report.")}};
