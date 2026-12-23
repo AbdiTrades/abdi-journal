@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<title>Join a group on PipsMind</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b0b0b;color:#f3f4f6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.c{width:100%;max-width:420px;text-align:center;background:#141414;border:1px solid #2a2a2a;border-radius:24px;padding:30px 22px}
+.lg{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#fdd04d,#e0a200);color:#1a1405;font:800 34px/72px system-ui,sans-serif}
+h1{margin:0 0 6px;font-size:22px}
+p{margin:0 0 18px;color:#a3a3a3;font-size:14px}
+.b{display:block;width:100%;padding:14px 16px;border-radius:14px;border:0;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:0 0 10px}
+.p{background:#fbbd23;color:#1a1405}
+.s{background:transparent;color:#f3f4f6;border:1px solid #3a3a3a}
+.sm{font-size:12px;color:#777;margin:14px 0 0}
+.sm a{color:#fbbd23}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="c">
+  <div class="lg" aria-hidden="true">A</div>
+  <h1>You are invited to a group</h1>
+  <p id="t">Opening PipsMind&hellip;</p>
+  <a class="b p" id="app" href="#" hidden>Open in the PipsMind app</a>
+  <a class="b s" id="web" href="/">Continue in the browser</a>
+  <p class="sm" id="get" hidden>Do not have the app? <a href="/downloads/PipsMind.apk">Download PipsMind for Android</a></p>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),tok=q.get("c")||q.get("join")||(location.hash||"").replace(/^#/,"");
+  var ok=/^[A-Za-z0-9]{20,40}$/.test(tok||"");
+  var web=ok?"/?join="+tok:"/";
+  document.getElementById("web").href=web;
+  var ua=navigator.userAgent||"",android=/Android/i.test(ua),inApp=!!window.AndroidApp||/; wv\)/.test(ua);
+  if(!ok||inApp||!android){location.replace(web);return}
+  /* Android phone in a normal browser: offer the app first, the website second */
+  document.getElementById("t").textContent="Open this group in the PipsMind app, or continue in your browser.";
+  var a=document.getElementById("app");
+  a.href="intent://pipsmind.com/join/?c="+tok+"#Intent;scheme=https;package=com.abditrades.atradesjournal;S.browser_fallback_url="+encodeURIComponent(location.origin+web)+";end";
+  a.hidden=false;document.getElementById("get").hidden=false;
+})();
+</script>
+</body>
+</html>
