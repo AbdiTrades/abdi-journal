@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.abditrades.atradesjournal",
+    "sha256_cert_fingerprints": ["A6:B3:E0:60:A3:D5:55:A0:AF:FC:FB:1C:FE:48:7F:58:A9:27:E1:A2:EE:9E:AD:F3:CC:AD:5D:12:46:6A:BE:6B"]
+  }
+}]
