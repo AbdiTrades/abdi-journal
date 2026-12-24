@@ -7,7 +7,7 @@
 window.__pmRc=function(n){var s="pm:"+String(n||"").toLowerCase(),x=2166136261,i,a="ABCDEFGHJKMNPQRSTUVWXYZ23456789",o="";for(i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}for(i=0;i<6;i++){o+=a[x%31];x=Math.floor(x/31)||Math.imul(x,2654435761)>>>0}return o};
 try{var __r=new URLSearchParams(location.search).get("ref"),__i=__r?__r.indexOf("-"):-1;if(__r&&__i===6){var __n=__r.slice(7);if(/^(?:[A-Za-z0-9_]|\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F|[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]){3,40}$/u.test(__n)&&__r.slice(0,6).toUpperCase()===window.__pmRc(__n)){localStorage.setItem("pm_ref",__n);window.__pmInv=__n}}else if(__r&&/^(?:[A-Za-z0-9_]|\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F|[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]){3,40}$/u.test(__r)){localStorage.setItem("pm_ref",__r);window.__pmInv=__r}if(window.__pmInv&&!/[?&]view=/.test(location.search))document.documentElement.className+=" pminv"}catch(e){}</script>
 <script>try{if(window.AndroidApp||/; wv\)/.test(navigator.userAgent))document.documentElement.className+=" pmapp"}catch(e){}</script>
-<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();document.documentElement.className+=pc;var APP=!!window.AndroidApp;if(APP)document.documentElement.className+=" pmapp";try{if(APP){if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!localStorage.getItem("pm_ob"))document.documentElement.className+=" pmob"}else if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!sessionStorage.getItem("pm_intro"))document.documentElement.className+=" pmintro"}catch(e){}try{if(!pv&&localStorage.getItem("pm_in"))document.documentElement.className+=" pmwait pmsi"}catch(e){}setTimeout(function chk(){var c=document.documentElement.classList;if(window.__pmAcc||Date.now()-(window.__pm0||0)>=8000){c.remove("pmwait");c.remove("pmin")}else setTimeout(chk,200)},3000);setTimeout(function(){var c=document.documentElement.classList;c.remove("pmwait");c.remove("pmin");c.remove("pmsi")},30000)}catch(e){}</script>
+<script>try{var pv=/[?&]view=/.test(location.search),pc=" pmin";if(pv)pc+=" pmv";else if(localStorage.getItem("pm_lock"))pc+=" pmlk";window.__pm0=Date.now();window.__pmJ=/[?&]join=/.test(location.search)||/^\/join\/?$/.test(location.pathname);document.documentElement.className+=pc;var APP=!!window.AndroidApp;if(APP)document.documentElement.className+=" pmapp";try{if(APP){if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!localStorage.getItem("pm_ob"))document.documentElement.className+=" pmob"}else if(!pv&&!location.hash&&!localStorage.getItem("pm_in")&&!localStorage.getItem("pm_lock")&&!sessionStorage.getItem("pm_intro"))document.documentElement.className+=" pmintro"}catch(e){}try{if(!pv&&localStorage.getItem("pm_in"))document.documentElement.className+=" pmwait pmsi"}catch(e){}setTimeout(function chk(){var c=document.documentElement.classList;if(window.__pmAcc||Date.now()-(window.__pm0||0)>=8000){c.remove("pmwait");c.remove("pmin")}else setTimeout(chk,200)},(window.__pmJ?400:3000));setTimeout(function(){var c=document.documentElement.classList;c.remove("pmwait");c.remove("pmin");c.remove("pmsi")},30000)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030303">
@@ -640,11 +640,11 @@ html.pmrev #land,html.pmrev #auth{animation:pmrev .55s cubic-bezier(.2,.7,.2,1) 
 .mrow .gsn{font-size:11px;font-weight:800;margin:0 0 2px 4px;cursor:pointer}.mrow.me .gsn{display:none}
 #dlg{z-index:9600}#toast{z-index:9700}
 .mrx{display:flex;flex-wrap:wrap;gap:4px;margin:3px 2px 0}.mrow.me .mrx{justify-content:flex-end}
-.rxc{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:1px 9px;font:600 12px/20px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer}.rxc.on{border-color:#fbbd23;background:rgba(251,189,35,.2)}
+.rxc{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:1px 9px;font:600 12px/20px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;cursor:pointer}.rxc.on{border-color:#14b8a6;background:rgba(20,184,166,.24)}
 .rxm{position:fixed;inset:0;z-index:9400;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}.rxm[hidden]{display:none}
 .rxb{width:100%;max-width:440px;max-height:80dvh;overflow-y:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:14px 14px 18px}
 @media(min-width:700px){.rxm{align-items:center}.rxb{border-radius:20px}}
-.rxq{display:flex;justify-content:space-between;gap:4px;margin:0 0 10px}.rxq button,.rxg button{border:0;background:none;cursor:pointer;font:26px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;padding:4px 6px;border-radius:12px}.rxq button:hover,.rxg button:hover{background:var(--bg)}.rxq button.on{background:rgba(251,189,35,.25)}
+.rxq{display:flex;justify-content:space-between;gap:4px;margin:0 0 10px}.rxq button,.rxg button{border:0;background:none;cursor:pointer;font:26px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;padding:4px 6px;border-radius:12px}.rxq button:hover,.rxg button:hover{background:var(--bg)}.rxq button.on{background:rgba(20,184,166,.3)}
 .rxi{display:flex;gap:8px;margin:0 0 10px}.rxi input{flex:1;min-width:0;margin:0;font-size:20px}
 .rxg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:200px;overflow-y:auto}.rxg button{font-size:24px}
 .mrow{-webkit-touch-callout:none}
@@ -652,7 +652,7 @@ html.pmrev #land,html.pmrev #auth{animation:pmrev .55s cubic-bezier(.2,.7,.2,1) 
 .mmsgs{overflow-x:hidden}.mrow{position:relative;touch-action:pan-y}.mrow .mbub{transition:transform .18s ease}.mrow.swp .mbub{transition:none}
 .mrow.swp::before{content:"\21A9";position:absolute;left:4px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--mute);font:700 16px/26px system-ui,sans-serif;text-align:center;opacity:var(--sw,0);transform:scale(calc(.5 + var(--sw,0)*.5))}.mrow.swp.go::before{background:#14b8a6;border-color:#14b8a6;color:#fff}
 .mq{border-left:3px solid var(--q,#14b8a6);background:rgba(127,127,127,.16);border-radius:8px;padding:4px 8px;margin:0 0 6px;font-size:12px;cursor:pointer;max-width:100%;text-align:left}.mq b{display:block;font-size:11px;font-weight:800}.mq span{display:block;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
-.mrow.me .mq{background:rgba(0,0,0,.12);border-left-color:#1a1405}.mrow.me .mq b{color:#1a1405!important}
+.mq b{color:#0d9488}.mrow.me .mq{background:rgba(0,0,0,.16);border-left-color:#0f766e}.mrow.me .mq b{color:#115e59}.mrow.me .mq span{color:#1a1405;opacity:.8}
 .mrow.mflash .mbub{animation:mfl 1.2s ease}@keyframes mfl{0%,60%{box-shadow:0 0 0 3px #14b8a6}100%{box-shadow:0 0 0 0 transparent}}
 .mrpb{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:6px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);border-left:3px solid #14b8a6}.mrpb[hidden]{display:none}.mrpb .q{flex:1;min-width:0}.mrpb b{display:block;font-size:12px}.mrpb span{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -1075,6 +1075,7 @@ body.ppon #pcomp,body.ppon #phint{display:none}
 .mrow.me .mbub{background:#fbbd23;border-color:#fbbd23;color:#1a1405}.mrow.me .mbub a{color:#1a1405;text-decoration:underline}.mbub a{color:var(--gold)}
 .mbub .mimg{display:block;max-width:100%;width:260px;border-radius:12px;margin:0 0 6px;cursor:zoom-in;background:rgba(127,127,127,.15);min-height:60px}.mbub .mtm{font-size:10px;opacity:.65;margin-top:3px;text-align:right}
 .macts{display:none;gap:14px;margin-top:4px}.mrow.sel .macts{display:flex}.mun,.mdl{border:0;background:none;font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px}.mun{color:var(--loss)}.mdl{color:var(--mute)}.mrow{cursor:pointer}
+.gdsc{display:block;width:100%;text-align:left;margin:0 0 8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--mute);font:inherit;font-size:13px;line-height:1.4;cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;white-space:pre-wrap;word-break:break-word}.gdsc[hidden]{display:none}.gdsc b{color:var(--text);font-weight:700;font-size:12px;letter-spacing:.2px}.gdl{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px}
 .mnote{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13px}
 #pmptr{position:fixed;top:0;left:50%;z-index:9000;width:40px;height:40px;border-radius:50%;background:var(--card,#141414);color:var(--gold);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:translate(-50%,-60px);opacity:0;pointer-events:none}#pmptr.spin svg{animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}.mseen{align-self:flex-end;font-size:11px;color:var(--mute);margin:-2px 4px 4px}.mseen.on{color:var(--gold);font-weight:600}.mimw[hidden]{display:none}.mimw{position:relative;display:inline-block;margin:8px 0 0}.mimw img{max-height:110px;max-width:200px;border-radius:12px;display:block;border:1px solid var(--line)}.mimw button{position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--loss);color:#fff;cursor:pointer;line-height:1}.mimw small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
 .mcomp{display:flex;align-items:flex-end;gap:8px;margin-top:8px}.mcomp textarea{flex:1;margin:0;resize:none;max-height:140px;min-height:42px;line-height:1.4}.mcomp .btn{margin:0;flex:none}
@@ -1250,6 +1251,7 @@ body.ppon #pcomp,body.ppon #phint{display:none}
  <div id="glistw" hidden><div class="gtop"><button type="button" class="btn sm" id="gnew">＋ New group</button><button type="button" class="btn gh sm" id="gjoin">Join with a link</button></div><p class="hint" style="margin:0 0 12px">Group chats for you and your friends. Create a group, add traders by username, or share a join link. Up to 40 people per group.</p><div id="glist"></div></div>
  <div id="gchat" hidden>
   <div class="mch"><button type="button" class="btn gh sm" id="gback" aria-label="Back to groups">←</button><button type="button" class="mwho" id="gwho"><span id="gav"></span><span><b id="gnm"></b><small id="gsub" style="display:block;color:var(--mute);font-weight:500"></small></span></button><div class="mmenu"><button type="button" class="btn gh sm" id="ginfo" aria-label="Group info">ℹ</button></div></div>
+  <button type="button" id="gdsc" class="gdsc" hidden aria-label="Read the group description"></button>
   <div id="gmsgs" class="mmsgs" role="log" aria-live="polite"></div>
   <div class="mnote" id="gnote" hidden></div>
   <div id="gcw"><div class="mrpb" id="grpb" hidden><div class="q"><b id="grpn"></b><span id="grpt"></span></div><button type="button" class="btn gh sm" id="grpx" aria-label="Cancel reply">✕</button></div><div class="mimw" id="gimw" hidden><img id="gimp" alt="Photo to send"><button type="button" id="gimx" aria-label="Remove photo">✕</button><small id="gims"></small></div>
@@ -1650,6 +1652,8 @@ function tradeLine(t){
   var r=t.res==="P"?"Profit "+sg(amt(t)):t.res==="L"?"Loss "+sg(amt(t)):t.res==="BE"?"Break even":"Open trade";
   return (t.pair||"Trade")+" · "+r+" · "+fdate(t.date);
 }
+function fmWrite(v){var p=base()+"/settings/firm";return set(ref(db,p),v).catch(function(e){if(!/permission|denied/i.test(String(e&&e.message||e)))throw e;var u=auth&&auth.currentUser;return(u&&u.getIdToken?u.getIdToken(true):Promise.resolve()).then(function(){return set(ref(db,p),v)})})}
+function fmErr(title,x){var m=String(x&&x.message||"");if(/permission|denied/i.test(m)){popup({bad:true,title:title,text:"The database refused this save (permission denied). Please sign out and sign in again. If it keeps happening, the latest Firebase rules may not be published yet."});return}popErr(title,x)}
 function popErr(title,e){popup({bad:true,title:title,text:(e&&e.message)?String(e.message).replace(/^Firebase: /,""):"Please check your connection and try again."})}
 /* ---- Posts ---- */
 var PTAP={id:"",t:0,h:0},PHRT='<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 4.5 6.3 4.5c2.1 0 3.6 1.1 4.4 2.5.4.7 1.2.7 1.6 0 .8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.4 3.9 3.9 7.3C19.5 16.4 12 21 12 21z"/></svg>',PRX={like:"\u2764\uFE0F",up:"\uD83D\uDC4D",fire:"\uD83D\uDD25",haha:"\uD83D\uDE02",bull:"\uD83D\uDCC8",bear:"\uD83D\uDCC9"},PRK=["like","up","fire","haha","bull","bear"],PRN={like:"Like",up:"Thumbs up",fire:"Fire",haha:"Haha",bull:"Bullish",bear:"Bearish"},PMY={},PTRAY={},PUNR=null,PSND=true,PAC=null,PNMAX="",PBT=null,PPEDIT=null,PEDIT=null,PSK="",PMAX="",PPH={},PPQ={},PLIM=30,PF={},PCM={},PIM={},PUNS={},PCU={},PON=false,PN={},PSEEN=0,PUNF=null,PUNN=null,POPEN={},PREP={},PIMG=null,PLAST=0,PIO=null,PKU={},PNL=false;
@@ -2379,7 +2383,7 @@ var PLAN=null,unPl=null,FIRM=null,unFi=null,FEDIT=false,TGS=[],REPM="";
 var unAl2=null,unNT=null;
 var unPR=null,unPy=null;
 function unsub(){[unT,unS,unC,unR,unPl,unAl2,unNT,unPR,unPy,unFi].forEach(function(f){if(f)f()});unT=unS=unC=unR=unPl=unAl2=unNT=unPR=unPy=unFi=null}
-function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;if(uid&&!window.__pmAcc){setTimeout(pmReady,150);return}var w=1800-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
+function pmReady(){if(document.documentElement.classList.contains("pmwait"))return;if(uid&&!window.__pmAcc){setTimeout(pmReady,150);return}var w=(window.__pmJ?0:1800)-(Date.now()-(window.__pm0||0));if(w>0)setTimeout(function(){document.documentElement.classList.remove("pmin")},w);else document.documentElement.classList.remove("pmin")}
 function pmGreet(){var g=new Date().getHours();return g<12?"Good morning":g<17?"Good afternoon":"Good evening"}
 /* Fast start: keep a copy of your last data on this device and show it at once, then update from the server */
 var TL=false,PL=false,SL=false,DREADY=false,dcT=0;
@@ -4558,7 +4562,7 @@ else{
     try{var pws=$("spwst");if(pws){pws.textContent="";pws.style.color=""}}catch(e){}
     if(!u){try{if(window.AndroidApp&&typeof AndroidApp.setAlarms==="function")AndroidApp.setAlarms('{"items":[]}')}catch(e){}DELMODE=false;try{pStop()}catch(e){}try{pPushOff()}catch(e){}lockClear();uid=null;HDC.clear();HDQ.length=0;SHARES={};S={start:100,trades:[]};try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("pm_dc_")===0||k.indexOf("pm_accs_")===0||k==="pm_lastuid")localStorage.removeItem(k)})}catch(e){}sT=false;ACC="main";ACCS=[{id:"main",name:"Main account"}];applyRules(null);renderAcc();$("auth").style.display="flex";UN="";EM="";asked=false;showName();authView(location.hash==="#signup"?"signup":"signin");showLand(landOn&&location.hash!=="#signup"&&location.hash!=="#signin");drawer(false);render();return}
     if(uid&&uid!==u.uid){S={start:100,trades:[],pay:[],nt:{}}}
-    uid=u.uid;if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
+    uid=u.uid;try{pmJoinBoot()}catch(e){}if(LK&&LK.u!==uid)lockClear();EM=u.email||"";emUI();dashLoad();navLoad();$("auth").style.display="none";showLand(false);showName();$("aerr").textContent="";msg("Saved to your account.");
     try{ACC=localStorage.getItem("xj_acc_"+uid)||"main"}catch(e){ACC="main"}
     accsLoad();
     unA=onValue(ref(db,"users/"+uid+"/accountList"),function(sn){onAccList(sn.val())},err);
@@ -4678,14 +4682,14 @@ document.addEventListener("click",function(e){
   var a=b.getAttribute("data-fm");
   if(a==="edit"){FEDIT=true;firmForm();return}
   if(a==="cancel"){FEDIT=false;if(lastC)renderFirm(lastC);return}
-  if(a==="rm"){ask({t:"Remove prop firm rules?",m:"Your trades stay. Only the rule limits are removed.",ok:"Remove",danger:true},function(v){if(!v)return;set(ref(db,base()+"/settings/firm"),null).then(function(){FEDIT=false;msg("Rules removed.")}).catch(function(x){popErr("Could not remove the rules",x)})});return}
+  if(a==="rm"){ask({t:"Remove prop firm rules?",m:"Your trades stay. Only the rule limits are removed.",ok:"Remove",danger:true},function(v){if(!v)return;fmWrite(null).then(function(){FEDIT=false;msg("Rules removed.")}).catch(function(x){fmErr("Could not remove the rules",x)})});return}
   if(a==="save"){
     var u=$("fmU").value==="$"?"$":"%",g=function(id){var x=$(id).value;return x===""?0:num(x)},t=g("fmT"),d=g("fmD"),m=g("fmM"),n=Math.round(g("fmN"));
     if([t,d,m,n].some(function(x){return !isFinite(x)||x<0})){msg("Use numbers of zero or more.");return}
     if(u==="%"&&(t>100||d>100||m>100)){msg("A percentage cannot be above 100.");return}
     if(n>365){msg("Minimum trading days cannot be above 365.");return}
     if(!(t>0||d>0||m>0||n>0)){msg("Enter at least one rule.");return}
-    set(ref(db,base()+"/settings/firm"),{u:u,t:t,d:d,m:m,n:n,tr:$("fmR").value==="1"?1:0,at:Date.now()}).then(function(){FEDIT=false;msg("Rules saved.")}).catch(function(x){popErr("Could not save the rules",x)});
+    fmWrite({u:u,t:t,d:d,m:m,n:n,tr:$("fmR").value==="1"?1:0,at:Date.now()}).then(function(){FEDIT=false;msg("Rules saved.")}).catch(function(x){fmErr("Could not save the rules",x)});
   }
 });
 /* ---- Monthly report (A4, HD) ---- */
@@ -4882,12 +4886,12 @@ function gPhRow(){var b=$("gpv");if(!b)return;var nm=($("gnn")&&$("gnn").value)|
   var r=$("gprm");if(r)r.hidden=!p;var t=$("gpt");if(t)t.textContent=p?"Change photo":"Add group photo"}
 function gPhHtml(){return '<div class="gpp"><button type="button" class="gavb" id="gpv" data-ga="pickphoto" aria-label="Group photo"></button><div class="gcb2"><button type="button" class="btn gh sm" id="gpt" data-ga="pickphoto">Add group photo</button><button type="button" class="btn gh sm" id="gprm" data-ga="rmphoto" hidden style="color:var(--loss)">Remove photo</button></div></div>'}
 function gViewing(g){return !!(GCH&&GCH.id===g&&CV==="messages"&&!document.hidden)}
-function grpStop(){if(GUSUB){try{GUSUB()}catch(e){}GUSUB=null}Object.keys(GSUBS).forEach(function(g){GSUBS[g].forEach(function(f){try{f()}catch(e){}})});GSUBS={};GUG={};GST={};GGR={};GSEEN={};GUN=0;gChatOff();GCH=null;GTAB="c";GU="";try{gClose()}catch(e){}try{mBadge()}catch(e){}}
+function grpStop(){if(GUSUB){try{GUSUB()}catch(e){}GUSUB=null}Object.keys(GSUBS).forEach(function(g){GSUBS[g].forEach(function(f){try{f()}catch(e){}})});GSUBS={};GUG={};GST={};GGR={};GSEEN={};GUN=0;gChatOff();GCH=null;GTAB="c";GU="";try{if(GSHEET!=="joinp")gClose()}catch(e){}try{mBadge()}catch(e){}}
 function grpStart(){
   if(!uid||VIEWER)return;if(GU===uid&&GUSUB)return;grpStop();GU=uid;var u0=uid;
   GUSUB=onValue(ref(db,"usergroups/"+u0),function(sn){if(u0!==uid)return;GUG=gClean(sn.val());gSubs();gUnread();if(CV==="messages"&&!GCH&&GTAB==="g")gList()},function(){});
   var t="";try{t=localStorage.getItem("pm_join")||""}catch(e){}
-  if(t){try{localStorage.removeItem("pm_join")}catch(e){}setTimeout(function(){if(uid===u0)gJoinFlow(t)},1800)}
+  if(t){try{localStorage.removeItem("pm_join")}catch(e){}gJoinFlow(t)}
 }
 function gDrop(g){try{remove(ref(db,"usergroups/"+uid+"/"+g)).catch(function(){})}catch(e){}}
 function gSubs(){
@@ -4922,14 +4926,16 @@ function gDraw(){
 }
 function gOpen(id){if(!uid||!id)return;try{grpStart()}catch(e){}GTAB="g";MCH=null;GCH={id:id};GLIM=40;GMS={};GIMG=null;if(CV!=="messages")go("messages");else mView()}
 function gHead(){if(!GCH)return;var n=gName(GCH.id),c=Object.keys(GMEM).length;$("gnm").textContent=n;$("gav").innerHTML=gAv(n,false,(GGR[GCH.id]||{}).p);$("gsub").textContent=c?c+" member"+(c===1?"":"s"):"Group chat"}
-function gChatOff(){if(GMSUB){try{GMSUB()}catch(e){}GMSUB=null}if(GMBSUB){try{GMBSUB()}catch(e){}GMBSUB=null}GMID="";GMEM={}}
+function gChatOff(){if(GDSUB){try{GDSUB()}catch(e){}GDSUB=null}try{$("gdsc").hidden=true}catch(e){}if(GMSUB){try{GMSUB()}catch(e){}GMSUB=null}if(GMBSUB){try{GMBSUB()}catch(e){}GMBSUB=null}GMID="";GMEM={}}
 function gChatOn(){
   if(!GCH||GMID===GCH.id)return;gChatOff();var id=GCH.id;GMID=id;GRP=null;rpDraw();gImgClear();$("gtx").value="";gAuto();
   GMBSUB=onValue(ref(db,"groupmembers/"+id),function(sn){if(!GCH||GCH.id!==id)return;GMEM=gClean(sn.val());gHead();gNote();gMsgs(false);if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
   GMSUB=onValue(query(ref(db,"groupmsgs/"+id),limitToLast(GLIM)),function(sn){if(!GCH||GCH.id!==id)return;GMS=gClean(sn.val());gMsgs(!GOLD);GOLD=false;gRead()},function(){if(GCH&&GCH.id===id)gNote("Could not open this group.")});
+  gDescDraw();GDSUB=onValue(ref(db,"groupdesc/"+id),function(sn){if(!GCH||GCH.id!==id)return;var v=sn.val();GDESC[id]=typeof v==="string"?v:"";gDescDraw();if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
   setTimeout(function(){try{$("gtx").focus()}catch(e){}},60)
 }
-var GOLD=false,GSHEET="";
+var GOLD=false,GSHEET="",GDSUB=null;
+function gDescDraw(){var b=$("gdsc");if(!b)return;if(!GCH){b.hidden=true;return}var id=GCH.id,g=GGR[id]||{},d=GDESC[id]!==undefined?GDESC[id]:(g.d||"");d=String(d||"").replace(/\s+/g," ").trim();if(!d){b.hidden=true;b.textContent="";return}b.innerHTML="<b>Group description</b><br>"+esc(d.length>220?d.slice(0,220)+"\u2026":d);b.hidden=false}
 function gNote(t){var n=$("gnote"),c=$("gcw");if(!GCH){n.hidden=true;return}var x=t||"";n.hidden=!x;n.textContent=x;c.hidden=!!t}
 function gAuto(){var t=$("gtx");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"}
 function gImgClear(){GIMG=null;$("gimw").hidden=true;$("gimp").removeAttribute("src");$("gfile").value=""}
@@ -5007,7 +5013,7 @@ function gInfo(){
   var link=g.inv?gLink(g.inv):"",me=uid===g.by,desc=GDESC[id]!==undefined?GDESC[id]:(g.d||""),long=desc.length>260||(desc.match(/\n/g)||[]).length>5;
   var av=g.p?'<button type="button" class="gavb" data-ga="photo" aria-label="View group photo">'+gAv(g.n,true,g.p)+'</button>':gAv(g.n,true);
   var h='<div class="gi0">'+av+'<div><b>'+esc(g.n||"Group")+'</b><small>'+ks.length+' member'+(ks.length===1?"":"s")+(g.at?" \u00B7 created "+esc(adDateS(+g.at)):"")+'</small></div></div>'
-   +(desc?'<div class="gdesc'+(long?" cl":"")+'" id="gdesc">'+pBioHtml(desc)+'</div>'+(long?'<button type="button" class="btn gh sm" data-ga="more" id="gmore">Read more</button> ':""):"")+(adm?'<button type="button" class="btn gh sm" data-ga="edit">Edit group</button>':"")
+   +(desc?'<div class="gdl">Group description</div><div class="gdesc'+(long?" cl":"")+'" id="gdesc">'+pBioHtml(desc)+'</div>'+(long?'<button type="button" class="btn gh sm" data-ga="more" id="gmore">Read more</button> ':""):"")+(adm?'<button type="button" class="btn gh sm" data-ga="edit">Edit group</button>':"")
    +'<h4>Invite link</h4>'+(link?'<div class="gln"><input readonly id="gliv" value="'+esc(link)+'" aria-label="Invite link"><button type="button" class="btn sm" data-ga="copy">Copy</button>'+(navigator.share?'<button type="button" class="btn gh sm" data-ga="share">Share</button>':"")+'</div><p class="hint" style="margin:0 0 6px">Anyone with this link can join once they sign in. It opens the PipsMind app if they have it.'+(adm?" Reset it to stop old links working.":"")+'</p>'+(adm?'<button type="button" class="btn gh sm" data-ga="reset">Reset link</button>':""):'<p class="hint">No invite link yet.</p>'+(adm?'<button type="button" class="btn gh sm" data-ga="reset">Create link</button>':""))
    +'<h4>Add people</h4><input id="gsq" type="search" placeholder="Search a trader by username\u2026" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="gsr" id="gsr"></div>'
    +'<h4>Members</h4>'+ks.map(function(u){var m=GMEM[u],nm=m.un||pNameOf(u),isA=m.r==="admin",acts="";
@@ -5067,15 +5073,19 @@ function gMember(a,u,n){
   if(a==="promote"||a==="demote"){var o={};o["groupmembers/"+id+"/"+u+"/r"]=a==="promote"?"admin":"member";o["groupmsgs/"+id+"/"+gMid()]=gSysRec(a==="promote"?"adm":"dem",u,n);
     update(ref(db),o).then(function(){msg(a==="promote"?(n||"They")+" is now an admin.":"Admin removed.")}).catch(function(){msg("Could not change that.")});return}
   if(a==="remove"){ask({t:"Remove "+n+"?",m:"They will be taken out of the group. They can rejoin only with a link.",ok:"Remove",danger:true},function(v){if(!v)return;var o={};o["groupmsgs/"+id+"/"+gMid()]=gSysRec("rm",u,n);o["groupmembers/"+id+"/"+u]=null;o["usergroups/"+u+"/"+id]=null;update(ref(db),o).then(function(){msg(n+" was removed.")}).catch(function(){msg("Could not remove them.")})})}}
+function pmJoinBoot(){var t="";try{t=localStorage.getItem("pm_join")||""}catch(e){}if(t){try{localStorage.removeItem("pm_join")}catch(e){}gJoinFlow(t)}}
 function gJoinFlow(tok){
   tok=String(tok||"").trim();if(!/^[A-Za-z0-9]{20,40}$/.test(tok)||!uid)return;
   get(ref(db,"groupinvites/"+tok)).then(function(sn){var v=sn.val();
     if(!v||!v.g){msg("This invite link is not valid any more.");return}
-    if(GUG[v.g]){msg("You are already in "+(v.n||"this group")+".");gOpen(v.g);return}
+    var inG=GUG[v.g]?Promise.resolve(true):get(ref(db,"usergroups/"+uid+"/"+v.g)).then(function(s){return s.exists()}).catch(function(){return false});
+    return inG.then(function(isIn){
+    if(isIn){msg("You are already in "+(v.n||"this group")+".");gOpen(v.g);return}
     GJV={tok:tok,v:v};
     var by=v.by?(PDIR[v.by]&&PDIR[v.by].un)||"":"";
-    gSheet("Group invitation",'<div class="gjv">'+gAv(v.n,true,v.p,true)+'<h3>'+esc(v.n||"Group")+'</h3><p class="gs">'+(by?"Created by "+esc(by)+" \u00B7 ":"")+'Group on PipsMind</p>'+(v.d?'<div class="gdesc">'+pBioHtml(v.d)+(v.d.length>=140?"\u2026":"")+'</div>':"")+'<p class="hint" style="margin:10px 0 0">Members can read and send messages in this group. You can leave at any time.</p><button type="button" class="btn" data-ga="joinyes" id="gjyes">Join group</button><button type="button" class="btn gh" data-ga="joinno">Not now</button></div>',"joinp");
+    gSheet("Group invitation",'<div class="gjv">'+gAv(v.n,true,v.p,true)+'<h3>'+esc(v.n||"Group")+'</h3><p class="gs">'+(by?"Created by "+esc(by)+" \u00B7 ":"")+'Group on PipsMind</p>'+(v.d?'<div class="gdesc">'+pBioHtml(v.d)+(v.d.length>=140?"\u2026":"")+'</div>':"")+'<p class="hint" style="margin:10px 0 0">Members can read and send messages in this group. You can leave at any time.</p><button type="button" class="btn" data-ga="joinyes" id="gjyes">Join group</button><button type="button" class="btn gh" data-ga="joinno">Not now</button></div>',"joinp");try{if(window.__pmJ)document.documentElement.classList.remove("pmin","pmwait","pmsi")}catch(e){}
     if(!by&&v.by){get(ref(db,"pubusers/"+v.by)).then(function(s2){var d=s2.val();if(d&&d.un){PDIR[v.by]=d;if(GSHEET==="joinp"&&GJV&&GJV.tok===tok){var p=document.querySelector("#gmc .gjv .gs");if(p)p.textContent="Created by "+d.un+" \u00B7 Group on PipsMind"}}}).catch(function(){})}
+  });
   }).catch(function(){msg("Could not open that invite link.")})
 }
 function gJoinGo(){var j=GJV;if(!j||!uid)return;var v=j.v,tok=j.tok;if(!UN){msg("Set your username first.");return}
@@ -5093,7 +5103,7 @@ function gJoinAsk(){gSheet("Join with a link",'<p class="hint" style="margin:0 0
   $("glist").addEventListener("click",function(e){var b=e.target.closest("[data-gid]");if(b)gOpen(b.getAttribute("data-gid"))});
   $("gnew").onclick=gNew;$("gjoin").onclick=gJoinAsk;
   $("gback").onclick=function(){GCH=null;GTAB="g";mView()};
-  $("gwho").onclick=function(){gInfo()};$("ginfo").onclick=function(){gInfo()};
+  $("gwho").onclick=function(){gInfo()};$("gdsc").onclick=function(){gInfo()};$("ginfo").onclick=function(){gInfo()};
   $("gmx").onclick=gClose;$("gmd").addEventListener("click",function(e){if(e.target===$("gmd"))gClose()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("gmd")&&!$("gmd").hidden)gClose()});
   $("gimb").onclick=function(){$("gfile").click()};$("gfile").onchange=function(){gPick(this.files&&this.files[0])};$("gimx").onclick=gImgClear;
@@ -5126,7 +5136,7 @@ function gJoinAsk(){gSheet("Join with a link",'<p class="hint" style="margin:0 0
 
 ;
 var MRP=null,GRP=null;
-function rpHtml(rp){if(!rp||typeof rp!=="object"||!rp.k)return"";var n=rp.n===UN?"You":rp.n;return '<div class="mq" data-rq="'+esc(rp.k)+'" style="--q:hsl('+pHue(rp.n)+',65%,55%)"><b style="color:hsl('+pHue(rp.n)+',65%,62%)">'+esc(n||"Someone")+'</b><span>'+(rp.t?esc(rp.t):(rp.i?"\uD83D\uDCF7 Photo":""))+'</span></div>'}
+function rpHtml(rp){if(!rp||typeof rp!=="object"||!rp.k)return"";var n=rp.n===UN?"You":rp.n;return '<div class="mq" data-rq="'+esc(rp.k)+'"><b>'+esc(n||"Someone")+'</b><span>'+(rp.t?esc(rp.t):(rp.i?"\uD83D\uDCF7 Photo":""))+'</span></div>'}
 function rpOut(r){var o={k:r.k,n:r.n};if(r.t)o.t=r.t;if(r.i)o.i=true;return o}
 function rpMake(m,k,name){var r={k:k,n:unCut(name)||"Trader"},t=String(m.t||"").replace(/\s+/g," ").trim().slice(0,120);if(t)r.t=t;if(m.im||m.th)r.i=true;return r}
 function rpDraw(){[["mrp",MRP],["grp",GRP]].forEach(function(x){var b=$(x[0]+"b");if(!b)return;var r=x[1];b.hidden=!r;if(r){$(x[0]+"n").textContent="Replying to "+(r.n===UN?"yourself":r.n);$(x[0]+"t").textContent=r.t||"\uD83D\uDCF7 Photo"}})}
