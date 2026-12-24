@@ -1075,7 +1075,7 @@ body.ppon #pcomp,body.ppon #phint{display:none}
 .mrow.me .mbub{background:#0f766e;border-color:#0f766e;color:#f0fdfa}.mrow.me .mbub a{color:#ccfbf1;text-decoration:underline}.mbub a{color:var(--gold)}
 .mbub .mimg{display:block;max-width:100%;width:260px;border-radius:12px;margin:0 0 6px;cursor:zoom-in;background:rgba(127,127,127,.15);min-height:60px}.mbub .mtm{font-size:10px;opacity:.65;margin-top:3px;text-align:right}
 .macts{display:none;gap:14px;margin-top:4px}.mrow.sel .macts{display:flex}.mun,.mdl{border:0;background:none;font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px}.mun{color:var(--loss)}.mdl{color:var(--mute)}.mrow{cursor:pointer}
-.gdsc{display:block;width:100%;text-align:left;margin:0 0 8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--mute);font:inherit;font-size:13px;line-height:1.4;cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;white-space:pre-wrap;word-break:break-word}.gdsc[hidden]{display:none}.gdsc b{color:var(--text);font-weight:700;font-size:12px;letter-spacing:.2px}.gdl{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+.gdl{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px}
 .mnote{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13px}
 #pmptr{position:fixed;top:0;left:50%;z-index:9000;width:40px;height:40px;border-radius:50%;background:var(--card,#141414);color:var(--gold);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:translate(-50%,-60px);opacity:0;pointer-events:none}#pmptr.spin svg{animation:ptrs .8s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}.mseen{align-self:flex-end;font-size:11px;color:var(--mute);margin:-2px 4px 4px}.mseen.on{color:var(--gold);font-weight:600}.mimw[hidden]{display:none}.mimw{position:relative;display:inline-block;margin:8px 0 0}.mimw img{max-height:110px;max-width:200px;border-radius:12px;display:block;border:1px solid var(--line)}.mimw button{position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--loss);color:#fff;cursor:pointer;line-height:1}.mimw small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
 .mcomp{display:flex;align-items:flex-end;gap:8px;margin-top:8px}.mcomp textarea{flex:1;margin:0;resize:none;max-height:140px;min-height:42px;line-height:1.4}.mcomp .btn{margin:0;flex:none}
@@ -1251,7 +1251,6 @@ body.ppon #pcomp,body.ppon #phint{display:none}
  <div id="glistw" hidden><div class="gtop"><button type="button" class="btn sm" id="gnew">＋ New group</button><button type="button" class="btn gh sm" id="gjoin">Join with a link</button></div><p class="hint" style="margin:0 0 12px">Group chats for you and your friends. Create a group, add traders by username, or share a join link. Up to 40 people per group.</p><div id="glist"></div></div>
  <div id="gchat" hidden>
   <div class="mch"><button type="button" class="btn gh sm" id="gback" aria-label="Back to groups">←</button><button type="button" class="mwho" id="gwho"><span id="gav"></span><span><b id="gnm"></b><small id="gsub" style="display:block;color:var(--mute);font-weight:500"></small></span></button><div class="mmenu"><button type="button" class="btn gh sm" id="ginfo" aria-label="Group info">ℹ</button></div></div>
-  <button type="button" id="gdsc" class="gdsc" hidden aria-label="Read the group description"></button>
   <div id="gmsgs" class="mmsgs" role="log" aria-live="polite"></div>
   <div class="mnote" id="gnote" hidden></div>
   <div id="gcw"><div class="mrpb" id="grpb" hidden><div class="q"><b id="grpn"></b><span id="grpt"></span></div><button type="button" class="btn gh sm" id="grpx" aria-label="Cancel reply">✕</button></div><div class="mimw" id="gimw" hidden><img id="gimp" alt="Photo to send"><button type="button" id="gimx" aria-label="Remove photo">✕</button><small id="gims"></small></div>
@@ -4926,16 +4925,15 @@ function gDraw(){
 }
 function gOpen(id){if(!uid||!id)return;try{grpStart()}catch(e){}GTAB="g";MCH=null;GCH={id:id};GLIM=40;GMS={};GIMG=null;if(CV!=="messages")go("messages");else mView()}
 function gHead(){if(!GCH)return;var n=gName(GCH.id),c=Object.keys(GMEM).length;$("gnm").textContent=n;$("gav").innerHTML=gAv(n,false,(GGR[GCH.id]||{}).p);$("gsub").textContent=c?c+" member"+(c===1?"":"s"):"Group chat"}
-function gChatOff(){if(GDSUB){try{GDSUB()}catch(e){}GDSUB=null}try{$("gdsc").hidden=true}catch(e){}if(GMSUB){try{GMSUB()}catch(e){}GMSUB=null}if(GMBSUB){try{GMBSUB()}catch(e){}GMBSUB=null}GMID="";GMEM={}}
+function gChatOff(){if(GDSUB){try{GDSUB()}catch(e){}GDSUB=null}if(GMSUB){try{GMSUB()}catch(e){}GMSUB=null}if(GMBSUB){try{GMBSUB()}catch(e){}GMBSUB=null}GMID="";GMEM={}}
 function gChatOn(){
   if(!GCH||GMID===GCH.id)return;gChatOff();var id=GCH.id;GMID=id;GRP=null;rpDraw();gImgClear();$("gtx").value="";gAuto();
   GMBSUB=onValue(ref(db,"groupmembers/"+id),function(sn){if(!GCH||GCH.id!==id)return;GMEM=gClean(sn.val());gHead();gNote();gMsgs(false);if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
   GMSUB=onValue(query(ref(db,"groupmsgs/"+id),limitToLast(GLIM)),function(sn){if(!GCH||GCH.id!==id)return;GMS=gClean(sn.val());gMsgs(!GOLD);GOLD=false;gRead()},function(){if(GCH&&GCH.id===id)gNote("Could not open this group.")});
-  gDescDraw();GDSUB=onValue(ref(db,"groupdesc/"+id),function(sn){if(!GCH||GCH.id!==id)return;var v=sn.val();GDESC[id]=typeof v==="string"?v:"";gDescDraw();if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
+  GDSUB=onValue(ref(db,"groupdesc/"+id),function(sn){if(!GCH||GCH.id!==id)return;var v=sn.val();GDESC[id]=typeof v==="string"?v:"";if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
   setTimeout(function(){try{$("gtx").focus()}catch(e){}},60)
 }
 var GOLD=false,GSHEET="",GDSUB=null;
-function gDescDraw(){var b=$("gdsc");if(!b)return;if(!GCH){b.hidden=true;return}var id=GCH.id,g=GGR[id]||{},d=GDESC[id]!==undefined?GDESC[id]:(g.d||"");d=String(d||"").replace(/\s+/g," ").trim();if(!d){b.hidden=true;b.textContent="";return}b.innerHTML="<b>Group description</b><br>"+esc(d.length>220?d.slice(0,220)+"\u2026":d);b.hidden=false}
 function gNote(t){var n=$("gnote"),c=$("gcw");if(!GCH){n.hidden=true;return}var x=t||"";n.hidden=!x;n.textContent=x;c.hidden=!!t}
 function gAuto(){var t=$("gtx");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"}
 function gImgClear(){GIMG=null;$("gimw").hidden=true;$("gimp").removeAttribute("src");$("gfile").value=""}
@@ -5103,7 +5101,7 @@ function gJoinAsk(){gSheet("Join with a link",'<p class="hint" style="margin:0 0
   $("glist").addEventListener("click",function(e){var b=e.target.closest("[data-gid]");if(b)gOpen(b.getAttribute("data-gid"))});
   $("gnew").onclick=gNew;$("gjoin").onclick=gJoinAsk;
   $("gback").onclick=function(){GCH=null;GTAB="g";mView()};
-  $("gwho").onclick=function(){gInfo()};$("gdsc").onclick=function(){gInfo()};$("ginfo").onclick=function(){gInfo()};
+  $("gwho").onclick=function(){gInfo()};$("ginfo").onclick=function(){gInfo()};
   $("gmx").onclick=gClose;$("gmd").addEventListener("click",function(e){if(e.target===$("gmd"))gClose()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("gmd")&&!$("gmd").hidden)gClose()});
   $("gimb").onclick=function(){$("gfile").click()};$("gfile").onchange=function(){gPick(this.files&&this.files[0])};$("gimx").onclick=gImgClear;
