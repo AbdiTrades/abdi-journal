@@ -1073,7 +1073,7 @@ body.ppon #pcomp,body.ppon #phint{display:none}
 .mrow{display:flex;flex-direction:column;align-items:flex-start;max-width:82%}.mrow.me{align-self:flex-end;align-items:flex-end}
 .mbub{padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);word-break:break-word;font-size:14px;line-height:1.45}
 .mrow.me .mbub{background:#0f766e;border-color:#0f766e;color:#f0fdfa}.mrow.me .mbub a{color:#ccfbf1;text-decoration:underline}.mbub a{color:var(--gold)}
-.mbub .mimg{display:block;max-width:100%;width:260px;border-radius:12px;margin:0 0 6px;cursor:zoom-in;background:rgba(127,127,127,.15);min-height:60px}.mbub .mtm{font-size:10px;opacity:.65;margin-top:3px;text-align:right}
+.mbub .mimg{display:block;max-width:100%;width:300px;border-radius:12px;margin:0 0 6px;cursor:zoom-in;background:rgba(127,127,127,.15);min-height:60px}.mbub .mtm{font-size:10px;opacity:.65;margin-top:3px;text-align:right}
 .macts{display:none;gap:14px;margin-top:4px}.mrow.sel .macts{display:flex}.mun,.mdl{border:0;background:none;font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px}.mun{color:var(--loss)}.mdl{color:var(--mute)}.mrow{cursor:pointer}
 .gdl{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 4px}
 .mnote{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13px}
@@ -1920,7 +1920,7 @@ function pLoadImg(file,ok,bad){
 var PBADMSG="This photo could not be opened. Try another photo, or take a screenshot of it and send that (JPG or PNG works best).";
 function mPick(file){if(!file)return;if(!pIsImg(file)){msg("Please choose a photo.");return}
  $("mims").textContent="Preparing HD photo\u2026";$("mimw").hidden=false;
- pLoadImg(file,function(im){var f=pEnc(im,3000,.93,1450000),t=pEnc(im,960,.82,150000);if(!f||!t){mImgClear();msg("That photo is too large. Try another one.");return}MIMG={f:f,t:t};$("mimp").src=t;$("mims").textContent="HD photo ready ("+im.width+"\u00D7"+im.height+")"},function(){mImgClear();msg(PBADMSG)})}
+ pLoadImg(file,function(im){var f=pEnc(im,3600,.94,2400000),t=pEnc(im,1280,.9,380000);if(!f||!t){mImgClear();msg("That photo is too large. Try another one.");return}MIMG={f:f,t:t};$("mimp").src=t;$("mims").textContent="HD photo ready ("+im.width+"\u00D7"+im.height+")"},function(){mImgClear();msg(PBADMSG)})}
 function mSend(){if(MBUSY||!MCH)return;var t=$("mtx").value.replace(/\r/g,"").trim();if(!t&&!MIMG)return;
  if(!UN){msg("Set your username first.");return}
  var d=PDIR[MCH.uid];if(d&&d.dm===false){mNote();return}
@@ -4925,31 +4925,32 @@ function gDraw(){
 }
 function gOpen(id){if(!uid||!id)return;try{grpStart()}catch(e){}GTAB="g";MCH=null;GCH={id:id};GLIM=40;GMS={};GIMG=null;if(CV!=="messages")go("messages");else mView()}
 function gHead(){if(!GCH)return;var n=gName(GCH.id),c=Object.keys(GMEM).length;$("gnm").textContent=n;$("gav").innerHTML=gAv(n,false,(GGR[GCH.id]||{}).p);$("gsub").textContent=c?c+" member"+(c===1?"":"s"):"Group chat"}
-function gChatOff(){if(GDSUB){try{GDSUB()}catch(e){}GDSUB=null}if(GMSUB){try{GMSUB()}catch(e){}GMSUB=null}if(GMBSUB){try{GMBSUB()}catch(e){}GMBSUB=null}GMID="";GMEM={}}
+function gChatOff(){GHID={};if(GHSUB){try{GHSUB()}catch(e){}GHSUB=null}if(GDSUB){try{GDSUB()}catch(e){}GDSUB=null}if(GMSUB){try{GMSUB()}catch(e){}GMSUB=null}if(GMBSUB){try{GMBSUB()}catch(e){}GMBSUB=null}GMID="";GMEM={}}
 function gChatOn(){
   if(!GCH||GMID===GCH.id)return;gChatOff();var id=GCH.id;GMID=id;GRP=null;rpDraw();gImgClear();$("gtx").value="";gAuto();
   GMBSUB=onValue(ref(db,"groupmembers/"+id),function(sn){if(!GCH||GCH.id!==id)return;GMEM=gClean(sn.val());gHead();gNote();gMsgs(false);if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
   GMSUB=onValue(query(ref(db,"groupmsgs/"+id),limitToLast(GLIM)),function(sn){if(!GCH||GCH.id!==id)return;GMS=gClean(sn.val());gMsgs(!GOLD);GOLD=false;gRead()},function(){if(GCH&&GCH.id===id)gNote("Could not open this group.")});
+  GHSUB=onValue(ref(db,"grouphide/"+uid+"/"+id),function(sn){if(!GCH||GCH.id!==id)return;GHID=sn.val()||{};gMsgs(false)},function(){});
   GDSUB=onValue(ref(db,"groupdesc/"+id),function(sn){if(!GCH||GCH.id!==id)return;var v=sn.val();GDESC[id]=typeof v==="string"?v:"";if($("gmd")&&!$("gmd").hidden&&GSHEET==="info")gInfo()},function(){});
   setTimeout(function(){try{$("gtx").focus()}catch(e){}},60)
 }
-var GOLD=false,GSHEET="",GDSUB=null;
+var GOLD=false,GSHEET="",GDSUB=null,GHID={},GHSUB=null;
 function gNote(t){var n=$("gnote"),c=$("gcw");if(!GCH){n.hidden=true;return}var x=t||"";n.hidden=!x;n.textContent=x;c.hidden=!!t}
 function gAuto(){var t=$("gtx");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"}
 function gImgClear(){GIMG=null;$("gimw").hidden=true;$("gimp").removeAttribute("src");$("gfile").value=""}
 function gPick(file){if(!file)return;if(!pIsImg(file)){msg("Please choose a photo.");return}
   $("gims").textContent="Preparing HD photo\u2026";$("gimw").hidden=false;
-  pLoadImg(file,function(im){var f=pEnc(im,3000,.93,1450000),t=pEnc(im,960,.82,150000);if(!f||!t){gImgClear();msg("That photo is too large. Try another one.");return}GIMG={f:f,t:t};$("gimp").src=t;$("gims").textContent="HD photo ready ("+im.width+"\u00D7"+im.height+")"},function(){gImgClear();msg(PBADMSG)})}
+  pLoadImg(file,function(im){var f=pEnc(im,3600,.94,2400000),t=pEnc(im,1280,.9,380000);if(!f||!t){gImgClear();msg("That photo is too large. Try another one.");return}GIMG={f:f,t:t};$("gimp").src=t;$("gims").textContent="HD photo ready ("+im.width+"\u00D7"+im.height+")"},function(){gImgClear();msg(PBADMSG)})}
 function gMsgs(bottom){
   var box=$("gmsgs");if(!box||!GCH)return;var nearEnd=box.scrollHeight-box.scrollTop-box.clientHeight<120;
-  var ks=Object.keys(GMS).sort(),html="",day="",prevF="";
+  var ks=Object.keys(GMS).sort().filter(function(k){return !GHID[k]}),html="",day="",prevF="";
   if(ks.length>=GLIM)html+='<button type="button" class="btn gh sm mold" id="gold">Load earlier messages</button>';
   var shown=0;
   ks.forEach(function(k){var m=GMS[k];if(!m||!m.f)return;var ts=+m.ts||Date.now();shown++;var dd=new Date(ts).toDateString();if(dd!==day){day=dd;prevF="";html+='<div class="mday">'+esc(mDay(ts))+'</div>'}
     if(m.s){var tx=gSysTxt(m);if(tx){html+='<div class="gsy" data-k="'+esc(k)+'">'+esc(tx)+'</div>';prevF=""}return}
     var mine=m.f===uid,nm=m.fn||(GMEM[m.f]&&GMEM[m.f].un)||"Trader",im=m.th&&PCK.test(m.th)?'<img class="mimg" data-gi="'+esc(k)+'" src="'+esc(m.th)+'" alt="Photo">':"";
     var lab=(!mine&&prevF!==m.f)?'<div class="gsn" data-gu="'+esc(m.f)+'" data-gn="'+esc(nm)+'" style="color:hsl('+pHue(nm)+',65%,62%)">'+esc(nm)+'</div>':"";prevF=m.f;
-    html+='<div class="mrow'+(mine?" me":"")+'" data-k="'+esc(k)+'">'+lab+'<div class="mbub">'+rpHtml(m.rp)+im+(m.t?'<div class="mtx">'+pBioHtml(m.t)+'</div>':"")+'<div class="mtm">'+esc(mAgo(ts))+'</div></div>'+rxHtml(m,"g")+'<div class="macts"><button type="button" class="mun" data-rp="'+esc(k)+'">Reply</button><button type="button" class="mun" data-rx="'+esc(k)+'">React</button>'+(mine?'<button type="button" class="mun" data-gun="'+esc(k)+'">Unsend</button>':(gIsAdm()?'<button type="button" class="mun" data-gun="'+esc(k)+'">Remove</button>':""))+'</div></div>'});
+    html+='<div class="mrow'+(mine?" me":"")+'" data-k="'+esc(k)+'">'+lab+'<div class="mbub">'+rpHtml(m.rp)+im+(m.t?'<div class="mtx">'+pBioHtml(m.t)+'</div>':"")+'<div class="mtm">'+esc(mAgo(ts))+'</div></div>'+rxHtml(m,"g")+'<div class="macts"><button type="button" class="mun" data-rp="'+esc(k)+'">Reply</button><button type="button" class="mun" data-rx="'+esc(k)+'">React</button>'+'<button type="button" class="mdl" data-gdl="'+esc(k)+'">Delete for me</button>'+(mine?'<button type="button" class="mun" data-gun="'+esc(k)+'">Delete for everyone</button>':(gIsAdm()?'<button type="button" class="mun" data-gun="'+esc(k)+'">Remove for everyone</button>':""))+'</div></div>'});
   if(!shown)html='<div class="pempty" style="margin:auto"><b>Say hello</b><p>Everyone in '+esc(gName(GCH.id))+' can read what you write here.</p></div>';
   box.innerHTML=html;if(bottom||nearEnd)box.scrollTop=box.scrollHeight}
 function gSend(){
@@ -4964,7 +4965,7 @@ function gSend(){
 }
 function gUnsend(k){if(!GCH)return;var gid=GCH.id,m=GMS[k];if(!m)return;if(m.f!==uid&&!gIsAdm()){msg("You can only unsend your own messages.");return}
   var u={};u["groupmsgs/"+gid+"/"+k]=null;if(m.im)u["groupimgs/"+gid+"/"+k]=null;
-  update(ref(db),u).then(function(){msg(m.f===uid?"Message unsent.":"Message removed.")}).catch(function(){msg("Could not remove it. Check your connection and that the latest Firebase rules are published.")})}
+  update(ref(db),u).then(function(){msg(m.f===uid?"Message deleted for everyone.":"Message removed for everyone.")}).catch(function(){msg("Could not remove it. Check your connection and that the latest Firebase rules are published.")})}
 function gFull(k,thumb){if(!GCH)return;var gid=GCH.id,key="gm_"+k;
   function open(){PFULL[key]=GFULL[key];pFull(key,thumb)}
   if(GFULL[key]){open();return}msg("Opening HD photo\u2026");
@@ -5109,7 +5110,8 @@ function gJoinAsk(){gSheet("Join with a link",'<p class="hint" style="margin:0 0
   $("gtx").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!("ontouchstart" in window)){e.preventDefault();gSend()}});
   $("gmsgs").addEventListener("click",function(e){
     var im=e.target.closest("[data-gi]");if(im){gFull(im.getAttribute("data-gi"),im.getAttribute("src"));return}
-    var un=e.target.closest("[data-gun]");if(un){gUnsend(un.getAttribute("data-gun"));return}
+    var un=e.target.closest("[data-gun]");if(un){var uk=un.getAttribute("data-gun"),um=GMS[uk],own=um&&um.f===uid;ask({t:own?"Delete for everyone?":"Remove this message?",m:own?"It is removed for everyone in the group.":"It is removed for everyone in the group.",ok:own?"Delete for everyone":"Remove",danger:true},function(v){if(v)gUnsend(uk)});return}
+    var gdl=e.target.closest("[data-gdl]");if(gdl){var dk=gdl.getAttribute("data-gdl");ask({t:"Delete this message for you?",m:"It disappears only from your chat. Everyone else can still see it.",ok:"Delete for me",danger:true},function(v){if(!v||!GCH)return;var p={};p["grouphide/"+uid+"/"+GCH.id+"/"+dk]=true;update(ref(db),p).catch(function(){msg("Could not delete that message.")})});return}
     if(e.target.id==="gold"){GLIM+=40;GOLD=true;gChatOff();gChatOn();return}
     var nm=e.target.closest("[data-gu]");if(nm){pOpenProfile(nm.getAttribute("data-gu"),nm.getAttribute("data-gn"));return}
     if(e.target.closest("a"))return;var r=e.target.closest(".mrow");if(r){var was=r.classList.contains("sel");[].forEach.call($("gmsgs").querySelectorAll(".mrow.sel"),function(x){x.classList.remove("sel")});if(!was)r.classList.add("sel")}});
