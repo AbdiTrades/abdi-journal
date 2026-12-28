@@ -2754,7 +2754,7 @@ function proRadar(v){
   var cx=160,cy=128,R=84,labs=["Win %","Profit factor","Avg win/loss","Recovery factor","Max drawdown","Consistency"],
   P=function(i,k){var a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*R*k,cy+Math.sin(a)*R*k]},
   pts=function(f){var s=[];for(var i=0;i<6;i++){var p=P(i,f(i));s.push(p[0].toFixed(1)+","+p[1].toFixed(1))}return s.join(" ")},
-  h='<svg viewBox="0 0 320 262" class="pch prad" role="img" aria-label="Score radar">';
+  h='<svg viewBox="-30 0 380 262" class="pch prad" role="img" aria-label="Score radar">';
   [.25,.5,.75,1].forEach(function(k){h+='<polygon points="'+pts(function(){return k})+'" fill="none" stroke="var(--line)" stroke-width="1"/>'});
   for(var i=0;i<6;i++){var e=P(i,1);h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>'}
   h+='<polygon points="'+pts(function(i){return Math.max(.03,v[i]/100)})+'" fill="var(--gold)" fill-opacity=".22" stroke="var(--gold)" stroke-width="2" stroke-linejoin="round"/>';
