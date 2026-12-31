@@ -1112,7 +1112,7 @@ body.dpro .dbk[data-b="cards"],body.dpro .dbk[data-b="donut"],body.dpro .dbk[dat
 .pg{width:96px;height:56px;flex:0 0 auto}.prn{width:58px;height:58px;flex:0 0 auto}
 .pcn{display:flex;gap:6px;justify-content:flex-end;margin-top:2px}
 .pcn span{font-size:11px;padding:1px 8px;border-radius:99px;font-weight:600}
-.pcn .w{background:var(--winbg);color:var(--win)}.pcn .e{background:rgba(127,127,127,.2);color:var(--mute)}.pcn .l{background:var(--lossbg);color:var(--loss)}
+.pbe{margin-top:6px;text-align:right;font-size:11.5px;color:var(--mute)}.pcn .w{background:var(--winbg);color:var(--win)}.pcn .e{background:rgba(127,127,127,.2);color:var(--mute)}.pcn .l{background:var(--lossbg);color:var(--loss)}
 .pwl{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:var(--line)}
 .pwl i{display:block;background:var(--win)}.pwl u{display:block;background:var(--loss);text-decoration:none}
 .pwlt{display:flex;justify-content:space-between;font-size:12px;font-weight:600}.pwlt .a{color:var(--win)}.pwlt .b{color:var(--loss)}
@@ -1155,6 +1155,27 @@ body.dpro .dbk[data-b="cards"],body.dpro .dbk[data-b="donut"],body.dpro .dbk[dat
 .pcg .dn{color:var(--mute);font-weight:600}.pcg .dv{font-weight:700;font-size:12px;white-space:nowrap}
 .pcg .pw .dv{color:var(--win)}.pcg .pl .dv{color:var(--loss)}.pcg .dt{color:var(--mute);font-size:10.5px;white-space:nowrap}
 @media(max-width:560px){.pkp .pc:last-child{grid-column:1/-1}.pcg .dt{display:none}.pcg .dy{min-height:52px}.pcg .dv{font-size:10.5px}.pkv b{font-size:22px}.pcl .ms{margin-left:0;width:100%}}
+</style>
+<style id="cmp-css">
+.cmpb{display:grid;gap:7px;margin:10px 0 4px}
+.cmpr{display:grid;grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:13px}
+.cmpr .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmpr .nm small{color:var(--mute);font-weight:500}
+.cmpr .tr{position:relative;height:16px;border-radius:99px;background:rgba(127,127,127,.14)}
+.cmpr .tr i{position:absolute;top:0;bottom:0;border-radius:99px;min-width:3px}
+.cmpr .tr i.pos{background:var(--win)}.cmpr .tr i.neg{background:var(--loss)}
+.cmpr .tr u{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--mute);opacity:.6}
+.cmpr .vl{text-align:right;font-weight:700}.cmpr.best .nm{color:var(--gold)}
+.cmpsum{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.cmpsum span{background:rgba(127,127,127,.15);border-radius:99px;padding:4px 12px;font-size:12.5px}
+.cmpsum b{color:var(--gold)}
+.cmpsel{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
+.cmpsel select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;max-width:100%}
+.cmpt{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}.cmpt th:first-child,.cmpt td:first-child{width:36%}
+.cmpt th{font-size:12px;color:var(--mute);text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}.cmpt th:first-child{text-align:left}
+.cmpt td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:normal;overflow-wrap:anywhere}.cmpt td:first-child{text-align:left;color:var(--mute)}
+.cmpt td.win{font-weight:700;background:var(--winbg);color:var(--win)}.cmpt td.win::after{content:" \2713";font-size:11px}
+.cmpv{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.13);font-size:13.5px}
+@media(max-width:560px){.cmpr{grid-template-columns:70px minmax(0,1fr) 64px}.cmpt td,.cmpt th{padding:8px 6px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -2793,7 +2814,7 @@ function renderPro(c,C0){
   if(DMODE!=="pro"||!$("dpro"))return;
   var cs=c.cs,w=0,l=0,be=0,gp=0,gl=0,sw=0,sl=0;
   cs.forEach(function(t){var v=amt(t);if(v>0)gp+=v;else if(v<0)gl-=v;if(eres(t)==="P"){w++;sw+=v}else if(eres(t)==="L"){l++;sl-=v}else be++});
-  var n=cs.length,dn=w+l,wr=dn?w/dn*100:0,pf=gl?gp/gl:(gp?Infinity:0),aw=w?sw/w:0,al=l?sl/l:0,ratio=al?aw/al:(aw?Infinity:0),net=c.net;
+  var rbe=cs.filter(function(t){return t.res==="BE"}).length,n=cs.length,dn=w+l,wr=dn?w/dn*100:0,pf=gl?gp/gl:(gp?Infinity:0),aw=w?sw/w:0,al=l?sl/l:0,ratio=al?aw/al:(aw?Infinity:0),net=c.net;
   var ds=Object.keys(c.map).sort(),pl=ds.map(function(d){return c.map[d].pl}),dw=0,dl=0,de=0;
   pl.forEach(function(v){if(v>0)dw++;else if(v<0)dl++;else de++});
   var dwr=dw+dl?dw/(dw+dl)*100:0;
@@ -2806,7 +2827,7 @@ function renderPro(c,C0){
   var fm=function(v){return v===Infinity?"\u221E":v.toFixed(2)},info=function(t){return '<span class="pi" title="'+esc(t)+'" aria-label="'+esc(t)+'">i</span>'};
   var k='<div class="pkp">'
    +'<div class="pc"><h3>Net P&amp;L '+info("Total profit or loss of all closed trades in the selected account cycle.")+'<span class="pn">'+n+'</span></h3><div class="pkv"><b class="'+cl(net)+'">'+(n?sg(net):"—")+'</b></div></div>'
-   +'<div class="pc"><h3>Trade win % '+info("Winning trades divided by winning plus losing trades. A break even trade counts as a win if it ended in profit and as a loss if it ended in a small loss. Exactly $0 is not counted.")+'</h3><div class="pkv"><b>'+(dn?wr.toFixed(2).replace(/\.?0+$/,""):"0")+'%</b>'+proGauge([[w,"var(--win)"],[be,"var(--mute)"],[l,"var(--loss)"]])+'</div><div class="pcn"><span class="w">'+w+'</span><span class="e">'+be+'</span><span class="l">'+l+'</span></div></div>'
+   +'<div class="pc"><h3>Trade win % '+info("Winning trades divided by winning plus losing trades. A break even trade counts as a win if it ended in profit and as a loss if it ended in a small loss. Exactly $0 is not counted.")+'</h3><div class="pkv"><b>'+(dn?wr.toFixed(2).replace(/\.?0+$/,""):"0")+'%</b>'+proGauge([[w,"var(--win)"],[be,"var(--mute)"],[l,"var(--loss)"]])+'</div><div class="pcn"><span class="w">'+w+'</span><span class="e">'+be+'</span><span class="l">'+l+'</span></div>'+(rbe?'<div class="pbe" title="Trades saved as break even. They count as a win or a loss by their result, and as break even only at exactly $0.">'+rbe+' saved as break even</div>':'')+'</div>'
    +'<div class="pc"><h3>Profit factor '+info("Money won divided by money lost. Above 1 means the account makes money.")+'</h3><div class="pkv"><b>'+(gl||gp?fm(pf):"—")+'</b>'+proRing(gp,gl)+'</div></div>'
    +'<div class="pc"><h3>Day win % '+info("Profitable days divided by profitable plus losing days.")+'</h3><div class="pkv"><b>'+(dw+dl?Math.round(dwr):0)+'%</b>'+proGauge([[dw,"var(--win)"],[de,"var(--mute)"],[dl,"var(--loss)"]])+'</div><div class="pcn"><span class="w">'+dw+'</span><span class="e">'+de+'</span><span class="l">'+dl+'</span></div></div>'
    +'<div class="pc"><h3>Avg win / loss trade '+info("Average winning trade divided by average losing trade.")+'</h3><div class="pkv"><b>'+(aw||al?fm(ratio):"—")+'</b></div><div class="pwl">'+(aw+al?'<i style="width:'+(aw/(aw+al)*100).toFixed(1)+'%"></i><u style="width:'+(al/(aw+al)*100).toFixed(1)+'%"></u>':'')+'</div><div class="pwlt"><span class="a">'+(w?proK(aw):"—")+'</span><span class="b">'+(l?proK(-al):"—")+'</span></div></div>'
@@ -3700,7 +3721,7 @@ function renderRecap(c){
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rm]");if(!b)return;var v=+b.dataset.rm,d=new Date();if(v===0){RM={y:d.getFullYear(),m:d.getMonth()}}else{var n=new Date(RM.y,RM.m+v,1);RM={y:n.getFullYear(),m:n.getMonth()}}try{renderRecap()}catch(err){console.error(err)}});
 function render(){
   if(uid&&!VIEWER&&!DREADY)return;
-  var C0=calc(),c=viewC(C0),w=c.cs.filter(function(t){return eres(t)==="P"}).length,l=c.cs.filter(function(t){return eres(t)==="L"}).length,be=c.cs.length-w-l,n=c.cs.length,dn=w+l;
+  var C0=calc(),c=viewC(C0),w=c.cs.filter(function(t){return eres(t)==="P"}).length,l=c.cs.filter(function(t){return eres(t)==="L"}).length,be=c.cs.filter(function(t){return t.res==="BE"}).length,n=c.cs.length,dn=w+l;
   var net=c.net,open=c.vtrades.length-n;
   var avg=dn?c.cs.filter(function(t){return t.res!=="BE"}).reduce(function(s,t){return s+num(t.rr)},0)/dn:0,rl=n?c.cs.reduce(function(s,t){var r=rlOf(t);return s+(r&&r.length?ckCount(r)/r.length:(t.rules?1:0))},0)/n:0;
   var cd=[["Account balance",money(c.bal),"k",""],["Net profit / loss",sg(net),"",cl(net)],["Total trades",n,"",""],["Win trades",w,"","pos"],["Loss trades",l,"","neg"],["Break even",be,"",""],["Win rate",(dn?Math.round(w/dn*100):0)+"%","",""],["Average RR",avg.toFixed(2),"",""],["Rules followed",Math.round(rl*100)+"%","",""],["Open trades",open,"",""]];
@@ -3723,11 +3744,11 @@ function render(){
   var C=2*Math.PI*40,wl=dn?C*w/dn:0;
   $("donut").innerHTML='<svg viewBox="0 0 120 120" width="150" style="display:block;margin:0 auto"><circle cx="60" cy="60" r="40" fill="none" stroke="'+(dn?"var(--loss)":"var(--line)")+'" stroke-width="16"/>'+(dn?'<circle cx="60" cy="60" r="40" fill="none" stroke="var(--win)" stroke-width="16" stroke-dasharray="'+wl+' '+C+'" transform="rotate(-90 60 60)"/>':'')+'<text x="60" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">'+(dn?Math.round(w/dn*100):0)+'%</text></svg>';
   lastC=C0;drawEq(C0);try{renderPro(c,C0)}catch(e){}
-  var vis=c.vtrades.filter(function(t){return (JF==="all"||eres(t)===JF)&&(!JD||t.date===JD)});
+  var vis=c.vtrades.filter(function(t){return (JF==="all"||(JF==="BE"?t.res==="BE":eres(t)===JF))&&(!JD||t.date===JD)});
   var dsO=vis.reduce(function(o,t){o[t.date]=1;return o},{});if(JF==="all")Object.keys(NT()).forEach(function(k){if((!JD||k===JD)&&c.inV(k)&&!S.trades.some(function(t){return t.date===k}))dsO[k]=1});var ds=Object.keys(dsO).sort().reverse(),h='<div class="jf">'+[["all","All"],["P","Profit"],["L","Loss"],["BE","Break even"],["O","Open"]].map(function(x){return '<button data-f="'+x[0]+'" class="'+(JF===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'<span class="cnt">'+vis.length+' trade'+(vis.length===1?"":"s")+'</span></div>'+jdBar();
   if(!ds.length)h+='<div class="empty">'+(S.trades.length?"No trades match this filter.":"No trades yet. Open “New trade” in the menu to add one.")+'</div>';
   ds.forEach(function(d){
-    var di=c.map[d],ts=dayList(d).filter(function(t){return (JF==="all"||eres(t)===JF)&&(!c.vk||c.tcyc(t)===c.vk)}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+    var di=c.map[d],ts=dayList(d).filter(function(t){return (JF==="all"||(JF==="BE"?t.res==="BE":eres(t)===JF))&&(!c.vk||c.tcyc(t)===c.vk)}),wk=new Date(d+"T00:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:"numeric"});
     if(!dayList(d).length&&NT()[d]){h+='<div class="day" id="d-'+d+'"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">No trade</span></div>'+ntCard(d,NT()[d])+'<div class="df2"><button class="btn gh sm" data-add="'+d+'">＋ Add a trade for this day</button></div></div>';return}
     h+='<div class="day" id="d-'+d+'"><div class="dh"><b>'+esc(wk)+'</b><span class="dm">'+ts.length+' trade'+(ts.length===1?"":"s")+'</span>'+(di?'<span class="dm">Initial <b>'+money(di.init)+'</b></span><span class="dm">Day <b class="'+(di.pl>0?"gp":di.pl<0?"gl":"")+'">'+sg(di.pl)+'</b></span><span class="dm">Closing <b>'+money(di.close)+'</b></span>':'<span class="dm">Open trades only</span>')+'</div>';
     var all=dayList(d);ts.forEach(function(t){h+=tradeCard(t,all.indexOf(t)+1)});
@@ -4157,9 +4178,56 @@ function pyRender(){
   if(!np){h+='<div class="p"><div class="empty">No payouts yet. When you withdraw from a funded account, tap \u201CRecord payout\u201D. Your balance will reset to the capital you choose and a new cycle begins.</div></div>';el.innerHTML=h;return}
   var rows=cy.slice().reverse().map(function(x){var dn=x.w+x.l;return'<tr><td><b>'+x.k+'</b></td><td>'+(x.n?pyD(x.from)+' \u2013 '+(x.ev?pyD(x.ev.date):"now"):(x.ev?pyD(x.ev.date):"No trades yet"))+'</td><td>'+x.n+'</td><td>'+(dn?Math.round(x.w/dn*100)+"%":"\u2014")+'</td><td class="'+cl(x.pl)+'">'+sg(x.pl)+'</td><td>'+money(x.cap)+'</td><td>'+money(x.end)+'</td><td>'+(x.ev?'<b class="pos">'+money(x.ev.amt)+'</b>':'<span class="tg">Active</span>')+'</td><td><button type="button" class="btn gh sm" data-cyview="'+x.k+'">View</button></td></tr>'}).join("");
   h+='<div class="p"><h2>Cycles</h2><p class="hint">Each payout closes a cycle and starts the next one.</p><div class="pyw"><table class="pyt"><thead><tr><th>#</th><th>Period</th><th>Trades</th><th>Win rate</th><th>P&amp;L</th><th>Started at</th><th>Ended at</th><th>Payout</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  h+=pyCompare(c,cy);
   h+='<div class="p" style="margin-top:14px"><h2>Payout history</h2>'+c.pays.slice().reverse().map(function(p){return'<div class="pyr"><div><b>'+money(p.amt)+'</b> <span class="dm">'+pyD(p.date)+'</span><p class="hint" style="margin:2px 0 0">Reset to '+money(p.after)+(p.note?' \u00B7 '+esc(p.note):'')+'</p></div><div class="df2"><button type="button" class="btn gh sm" data-pyedit="'+esc(p.id)+'">Edit</button> <button type="button" class="btn gh sm" data-pydel="'+esc(p.id)+'">Delete</button></div></div>'}).join("")+'</div>';
   el.innerHTML=h;
 }
+
+/* ---- Compare cycles (past vs current) ---- */
+var PYA=0,PYB=0;
+function pyStats(c,cy){
+  return cy.map(function(x){
+    var ts=c.cs.filter(function(t){return c.tcyc(t)===x.k}),w=0,l=0,gp=0,gl=0,sw=0,sl=0,dm={},be=0;
+    ts.forEach(function(t){var v=amt(t),e=eres(t);if(t.res==="BE")be++;if(v>0)gp+=v;else if(v<0)gl-=v;if(e==="P"){w++;sw+=v}else if(e==="L"){l++;sl-=v}dm[t.date]=(dm[t.date]||0)+v});
+    var ds=Object.keys(dm).sort(),eq=x.cap,pk=eq,dd=0,ddp=0,best=null,worst=null;
+    ds.forEach(function(d){var v=dm[d];eq+=v;if(eq>pk)pk=eq;if(pk-eq>dd){dd=pk-eq;ddp=pk>0?dd/pk*100:0}if(best===null||v>best)best=v;if(worst===null||v<worst)worst=v});
+    var first=ds[0]||"",lastD=x.ev?x.ev.date:(ds.length?ds[ds.length-1]:""),span=first&&lastD?Math.max(1,Math.round((new Date(lastD+"T00:00:00")-new Date(first+"T00:00:00"))/864e5)+1):0,dn=w+l;
+    return{k:x.k,cap:x.cap,n:x.n,w:w,l:l,be:be,wr:dn?w/dn*100:null,net:x.pl,ret:x.cap>0&&x.n?x.pl/x.cap*100:null,pf:gl?gp/gl:(gp?Infinity:null),aw:w?sw/w:null,al:l?sl/l:null,days:ds.length,best:best,worst:worst,dd:ds.length?ddp:null,span:span,exp:x.n?x.pl/x.n:null,pay:x.ev?x.ev.amt:null,cur:!x.ev,from:first,to:x.ev?x.ev.date:""}
+  })
+}
+function pyCompare(c,cy){
+  if(cy.length<2)return"";
+  var st=pyStats(c,cy),cur=st[st.length-1],act=st.filter(function(s){return s.n});
+  if(act.length<2)return'<div class="p" style="margin-top:14px"><h2>Compare cycles</h2><p class="hint">You need trades in at least two cycles to compare them. Keep trading and this fills in.</p></div>';
+  var rk=act.slice().sort(function(a,b){return (b.ret||0)-(a.ret||0)||b.net-a.net}),best=rk[0],worst=rk[rk.length-1],pos=rk.indexOf(cur)+1;
+  var rv=act.map(function(s){return s.ret||0}),lo=Math.min(0,Math.min.apply(null,rv)),hi=Math.max(0,Math.max.apply(null,rv)),rg=(hi-lo)||1,xp=function(v){return(v-lo)/rg*100},z=xp(0);
+  var bars=st.map(function(s){
+    if(!s.n)return'<div class="cmpr"><span class="nm">Cycle '+s.k+'</span><span class="tr"></span><span class="vl">\u2014</span></div>';
+    var v=s.ret||0,x=xp(v),l=Math.min(z,x),w=Math.abs(x-z);
+    return'<div class="cmpr'+(s===best?' best':'')+'"><span class="nm">'+(s===best?'\uD83C\uDFC6 ':'')+'Cycle '+s.k+(s.cur?' <small>now</small>':'')+'</span><span class="tr"><u style="left:'+z.toFixed(1)+'%"></u><i class="'+(v>=0?'pos':'neg')+'" style="left:'+l.toFixed(1)+'%;width:'+w.toFixed(1)+'%"></i></span><span class="vl '+cl(v)+'">'+(v>=0?'+':'')+v.toFixed(1)+'%</span></div>'}).join("");
+  var A=PYA&&st[PYA-1]?PYA:(st.length>1?st.length-1:1),B=PYB&&st[PYB-1]?PYB:st.length;
+  var opt=function(v){return st.map(function(s){return'<option value="'+s.k+'"'+(s.k===v?' selected':'')+'>Cycle '+s.k+(s.cur?' (current)':'')+(s.from?' \u00B7 '+pyD(s.from):'')+'</option>'}).join("")};
+  var a=st[A-1],b=st[B-1],body="";
+  var f={money:function(v){return v==null?"\u2014":money(v)},sg:function(v){return v==null?"\u2014":sg(v)},pct:function(v){return v==null?"\u2014":v.toFixed(1)+"%"},spct:function(v){return v==null?"\u2014":(v>=0?"+":"")+v.toFixed(1)+"%"},num:function(v){return v==null?"\u2014":String(v)},pf:function(v){return v==null?"\u2014":v===Infinity?"\u221E":v.toFixed(2)},d:function(v){return v?v+" day"+(v===1?"":"s"):"\u2014"}};
+  var rows=[["Period",null,function(s){return s.from?pyD(s.from)+" \u2013 "+(s.to?pyD(s.to):"now"):"\u2014"}],
+    ["Net P&L","net",function(s){return f.sg(s.n?s.net:null)},1],["Return on starting balance","ret",function(s){return f.spct(s.ret)},1],["Started with","cap",function(s){return f.money(s.cap)}],
+    ["Trades","n",function(s){return f.num(s.n)}],["Days traded","days",function(s){return f.num(s.days)}],["Wins / losses",null,function(s){return s.n?s.w+" / "+s.l:"\u2014"}],
+    ["Win rate","wr",function(s){return f.pct(s.wr)},1],["Profit factor","pf",function(s){return f.pf(s.pf)},1],["Average win","aw",function(s){return f.money(s.aw)},1],["Average loss","al",function(s){return s.al==null?"\u2014":money(-s.al)},-1],
+    ["Per trade (expectancy)","exp",function(s){return f.sg(s.exp)},1],["Best day","best",function(s){return f.sg(s.best)},1],["Worst day","worst",function(s){return f.sg(s.worst)},1],["Biggest drawdown","dd",function(s){return f.pct(s.dd)},-1],["Length",null,function(s){return f.d(s.span)}],["Payout taken","pay",function(s){return s.pay==null?"Not yet":money(s.pay)}]];
+  var wa=0,wb=0,why=[];
+  rows.forEach(function(r){
+    var av=r[1]?a[r[1]]:null,bv=r[1]?b[r[1]]:null,ca="",cb="";
+    if(r[3]&&a.n&&b.n&&av!=null&&bv!=null&&av!==bv){var up=r[3]===1?av>bv:av<bv;if(up){ca=" win";wa++}else{cb=" win";wb++}}
+    body+='<tr><td>'+r[0]+'</td><td class="'+ca.trim()+'">'+r[2](a)+'</td><td class="'+cb.trim()+'">'+r[2](b)+'</td></tr>'});
+  var verdict=A===B?"Pick two different cycles to compare.":(!a.n||!b.n?"One of these cycles has no trades yet.":(wa===wb?"These two cycles are level: each is better on "+wa+" measures.":"<b>Cycle "+(wa>wb?a.k:b.k)+"</b> did better: it wins "+Math.max(wa,wb)+" of "+(wa+wb)+" measures. Return on starting balance: Cycle "+a.k+" "+f.spct(a.ret)+" vs Cycle "+b.k+" "+f.spct(b.ret)+"."));
+  return'<div class="p" style="margin-top:14px"><h2>Compare cycles</h2><p class="hint">Return is profit divided by the balance the cycle started with, so cycles with different starting balances compare fairly.</p>'
+   +'<div class="cmpsum"><span>\uD83C\uDFC6 Best cycle <b>Cycle '+best.k+' ('+f.spct(best.ret)+')</b></span><span>Weakest <b>Cycle '+worst.k+' ('+f.spct(worst.ret)+')</b></span>'+(cur.n?'<span>Current cycle ranks <b>#'+pos+' of '+act.length+'</b></span>':'')+'</div>'
+   +'<div class="cmpb" role="img" aria-label="Return per cycle">'+bars+'</div>'
+   +'<div class="cmpsel"><label>Compare <select id="pcmpA">'+opt(A)+'</select></label><label>with <select id="pcmpB">'+opt(B)+'</select></label></div>'
+   +'<div class="pyw"><table class="cmpt"><thead><tr><th></th><th>Cycle '+a.k+(a.cur?' (current)':'')+'</th><th>Cycle '+b.k+(b.cur?' (current)':'')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'
+   +'<div class="cmpv">'+verdict+'</div></div>';
+}
+document.addEventListener("change",function(e){var s=e.target;if(!s||!s.id)return;if(s.id==="pcmpA"){PYA=+s.value;pyRender()}else if(s.id==="pcmpB"){PYB=+s.value;pyRender()}});
 function pyOpen(id){
   var p=id?pyAll().filter(function(x){return x.id===id})[0]:null;PYE=p?p.id:null;
   $("pyform").style.display="";$("pyft").textContent=p?"Edit payout":"Record a payout";
