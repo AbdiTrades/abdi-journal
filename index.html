@@ -1177,6 +1177,22 @@ body.dpro .dbk[data-b="cards"],body.dpro .dbk[data-b="donut"],body.dpro .dbk[dat
 .cmpv{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.13);font-size:13.5px}
 @media(max-width:560px){.cmpr{grid-template-columns:70px minmax(0,1fr) 64px}.cmpt td,.cmpt th{padding:8px 6px;font-size:12.5px}}
 </style>
+<style id="ny-css">
+.nyb{position:relative;overflow:hidden;background:linear-gradient(90deg,#0b1f3a,#1d3f72 50%,#0b1f3a);color:#fff;font-size:13.5px;line-height:1.4;padding:8px 40px 8px 0;border-bottom:1px solid var(--gold)}
+.nyb b{color:#ffd76a}
+.nyt{display:flex;width:max-content;animation:nym 42s linear infinite}
+.nyb:hover .nyt{animation-play-state:paused}
+.nyt span{white-space:nowrap;padding-right:56px}
+@keyframes nym{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.nyt{width:auto;animation:none}.nyt span{white-space:normal;padding:0 8px;text-align:center;flex:1}.nyt span+span{display:none}.nyb{padding-left:8px}}
+#nyt27{display:none}
+.nyb button{position:absolute;right:0;top:0;bottom:0;transform:none;background:#0b1f3a;box-shadow:-10px 0 10px #0b1f3a;border:0;color:#fff;opacity:.75;font-size:16px;cursor:pointer;padding:6px 8px;line-height:1}
+.nyb button:hover{opacity:1}
+.nyr{display:table;font:800 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1a1405;background:linear-gradient(90deg,#ffd76a,#f5b301);padding:8px 14px;border-radius:99px;margin:0 0 16px;box-shadow:0 0 0 4px rgba(245,179,1,.18)}
+#nycv{position:fixed;left:0;top:0;pointer-events:none;z-index:151}
+#intro .nyb{position:sticky;top:0;z-index:3}
+@media(prefers-reduced-motion:reduce){#nycv{display:none}}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><svg viewBox="150 100 200 310"><g class="pg pf"><rect x="193" y="109" width="13" height="48" rx="6.5"/><rect x="193" y="348" width="13" height="54" rx="6.5"/><path fill-rule="evenodd" d="M187 152H277C309 152 335 178 335 210C335 242 309 268 277 268H222V343Q222 353 212 353H187Q177 353 177 343V162Q177 152 187 152ZM222 197V238H270C281 238 290 229 290 217.500C290 206 281 197 270 197Z"/></g><path class="pl" pathLength="1" d="M187 152H277C309 152 335 178 335 210C335 242 309 268 277 268H222V343Q222 353 212 353H187Q177 353 177 343V162Q177 152 187 152ZM222 197V238H270C281 238 290 229 290 217.500C290 206 281 197 270 197Z"/><g class="pk pc pc1"><rect x="253" y="344" width="7" height="51"/><rect x="244" y="361" width="24" height="26" rx="4"/></g><g class="pk pc pc2"><rect x="283" y="326" width="7" height="62"/><rect x="275" y="339" width="23" height="42" rx="4"/></g><g class="pk pc pc3"><rect x="313" y="298" width="7" height="85"/><rect x="305" y="315" width="24" height="60" rx="4"/></g></svg><div class="sl"><b style="--i:0">P</b><b style="--i:1">i</b><b style="--i:2">p</b><b style="--i:3">s</b><b style="--i:4">M</b><b style="--i:5">i</b><b style="--i:6">n</b><b style="--i:7">d</b></div><div class="sm" id="spm">Opening shared journal…</div></div>
@@ -4157,10 +4173,67 @@ function nyAnnounce(){
       if(busy){if(tries<30)setTimeout(wait,2500);return}
       try{localStorage.setItem(k,"1")}catch(e){}
       set(ref(db,"users/"+uid+"/profile/ny27"),true).catch(function(){});
+      try{nyBurst()}catch(e){}
       popup({title:"Happy New Year 2027 \uD83C\uDF89",text:"Thank you for trading with PipsMind. From all of us at Abdi Trades, we wish you a disciplined, patient and consistently profitable 2027.\n\nOne thought for the year: protect your capital first. Risk a small, fixed amount on every trade, follow your plan, and judge yourself by how well you kept your rules, not by the result of a single trade. Journal every trade and review it weekly. Consistency is what compounds.",ok:"Thank you",ms:60000})
     })()
   }).catch(function(){})
 }
+/* ---- New Year look for the public website (31 Dec 2026 to 15 Jan 2027) ---- */
+var NYB=(function(){var d=today();return d>="2026-12-31"&&d<="2027-01-15"})(),NYCV=null,NYV=0;
+function nyRM(){try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
+var NYTXT="\uD83C\uDF89 <b>Happy New Year 2027!</b> Wishing every trader a disciplined, profitable year. \u2726 Protect your capital first, risk small and stay patient. \u2726 From Abdi Trades and the PipsMind team \uD83C\uDF86";
+function nyMk(id){
+  var b=document.createElement("div");b.className="nyb";b.setAttribute("role","note");if(id)b.id=id;
+  var s="<span>"+NYTXT+"</span>";
+  b.innerHTML='<div class="nyt">'+s+s+s+s.replace("<span>",'<span aria-hidden="true">')+s.replace("<span>",'<span aria-hidden="true">')+s.replace("<span>",'<span aria-hidden="true">')+'</div><button type="button" aria-label="Close">\u2715</button>';
+  b.querySelector("button").onclick=function(){try{localStorage.setItem("pm_nyb27","1")}catch(e){}[].forEach.call(document.querySelectorAll(".nyb"),function(n){n.remove()})};
+  return b
+}
+function nyBanner(){
+  if(!NYB)return;
+  var dis=false;try{dis=!!localStorage.getItem("pm_nyb27")}catch(e){}
+  [["land",".hero h1"],["intro",".il h1"]].forEach(function(x){
+    var l=$(x[0]);if(!l)return;
+    var hd=l.querySelector(x[1]);if(hd&&!hd.querySelector(".nyr")){var s=document.createElement("span");s.className="nyr";s.textContent="\uD83C\uDF86 Happy New Year 2027";hd.insertBefore(s,hd.firstChild)}
+    if(dis||l.querySelector(".nyb"))return;
+    l.insertBefore(nyMk(""),l.firstChild)
+  });
+  var tp=document.querySelector(".top");
+  if(!dis&&tp&&tp.parentNode&&!$("nyt27")){
+    tp.parentNode.insertBefore(nyMk("nyt27"),tp);
+    var sh=function(){var n=$("nyt27"),t=document.querySelector(".top");if(!n)return;n.style.display=(t&&t.offsetParent!==null)?"block":"none"};
+    sh();setInterval(sh,600)
+  }
+}
+function nyFall(){
+  var l=$("land"),it=$("intro");if(!NYB||nyRM()||NYCV||!l)return;
+  var cv=document.createElement("canvas");cv.id="nycv";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);NYCV=cv;
+  var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),cols=["#ffd76a","#f5b301","#ffffff","#3ddc97","#5aa9ff","#ff6b6b"],ps=[];
+  function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(dpr,0,0,dpr,0,0)}
+  function mk(top){return{x:Math.random()*W,y:top?-12:Math.random()*H,w:5+Math.random()*5,h:3+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.12,vy:.6+Math.random()*1.1,vx:(Math.random()-.5)*.5,c:cols[Math.random()*cols.length|0],ph:Math.random()*6.28}}
+  size();for(var i=0,N=window.innerWidth<700?32:64;i<N;i++)ps.push(mk(false));
+  window.addEventListener("resize",size);
+  var last=0;(function tick(t){
+    requestAnimationFrame(tick);
+    if(document.hidden||t-last<33)return;last=t;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.vy;p.ph+=.03;p.x+=p.vx+Math.sin(p.ph)*.4;p.r+=p.vr;if(p.y>H+12){ps[i]=mk(true);continue}cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.85;cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  })(0)
+}
+function nyBurst(){
+  if(nyRM())return;
+  var cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483000";document.body.appendChild(cv);
+  var dpr=Math.min(2,window.devicePixelRatio||1),W=window.innerWidth,H=window.innerHeight,cx=cv.getContext("2d"),cols=["#ffd76a","#f5b301","#ffffff","#3ddc97","#5aa9ff","#ff6b6b"],ps=[];
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  function shot(x,y){for(var i=0;i<48;i++){var a=Math.random()*6.283,s=2+Math.random()*5;ps.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:cols[i%cols.length]})}}
+  shot(W*.3,H*.35);setTimeout(function(){shot(W*.7,H*.3)},350);setTimeout(function(){shot(W*.5,H*.2)},700);
+  var t0=0;(function f(t){
+    if(!t0)t0=t;cx.clearRect(0,0,W,H);
+    ps=ps.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.life-=.012;if(p.life<=0)return false;cx.globalAlpha=p.life;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.3,0,6.283);cx.fill();return true});
+    if(t-t0<4200)requestAnimationFrame(f);else cv.remove()
+  })(0)
+}
+try{nyBanner();nyFall()}catch(e){}
 /* ---- Per-user summary (used by the private admin page) ---- */
 var USJ=0,USTM=null;
 function usKey(){return "pm_usc_"+uid}
