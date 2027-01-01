@@ -2509,7 +2509,7 @@ function dcLoad(){try{var d=JSON.parse(localStorage.getItem(dcKey())||"null");if
 function sub(){
   unsub();TLOAD=false;TL=PL=SL=false;if(!S.trades.length&&!(S.pay||[]).length)dcLoad();
   DREADY=!!(S.trades.length||(S.pay||[]).length);clearTimeout(dcT);dcT=setTimeout(function(){if(!DREADY){DREADY=true;render()}},4000);
-  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;TL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave();pmReady();try{pyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
+  unT=onValue(ref(db,base()+"/trades"),function(sn){var v=sn.val()||{};S.trades=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});TLOAD=true;TL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave();pmReady();try{pyAnnounce()}catch(e){}try{nyAnnounce()}catch(e){}try{usCount()}catch(e){}},err);
   unNT=onValue(ref(db,base()+"/notrade"),function(sn){S.nt=sn.val()||{};render();dcSave()},err);
   unPy=onValue(ref(db,base()+"/payouts"),function(sn){var v=sn.val()||{};S.pay=Object.keys(v).map(function(k){return Object.assign({id:k},v[k])});PL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave();try{usCount()}catch(e){}if(CV==="payouts")try{pyRender()}catch(e){}},err);
   unS=onValue(ref(db,base()+"/settings/start"),function(sn){var v=sn.val();S.start=v==null?100:v;$("start").value=S.start;$("sstart").value=S.start;SL=true;DREADY=DREADY||(TL&&PL&&SL);render();dcSave()},err);
@@ -4144,6 +4144,23 @@ function pyAnnounce(){
     try{localStorage.setItem(k,"1")}catch(e){}
     popup({title:"New: Payouts & account resets \uD83D\uDCB0",text:"Trading a funded account? Record each payout and your account goes back to the capital you choose. Every cycle starts with fresh stats, and older cycles are one tap away in the Viewing box. Open Payouts in the menu to try it.",ok:"Maybe later",more:{label:"Open Payouts",fn:function(){go("payouts")}},ms:30000})
   })()}
+/* ---- New Year 2027 greeting (shown once per user, in January 2027) ---- */
+var NYD=false;
+function nyAnnounce(){
+  if(NYD||VIEWER||!uid)return;NYD=true;
+  var d=today();if(d<"2027-01-01"||d>"2027-01-31")return;
+  var k="pm_ny27_"+uid;try{if(localStorage.getItem(k))return}catch(e){}
+  get(ref(db,"users/"+uid+"/profile/ny27")).then(function(sn){
+    if(sn.val()){try{localStorage.setItem(k,"1")}catch(e){}return}
+    var tries=0;(function wait(){tries++;
+      var busy=document.hidden||document.documentElement.classList.contains("pmin")||$("lock").classList.contains("on")||$("okp").classList.contains("on")||$("dlg").classList.contains("on");
+      if(busy){if(tries<30)setTimeout(wait,2500);return}
+      try{localStorage.setItem(k,"1")}catch(e){}
+      set(ref(db,"users/"+uid+"/profile/ny27"),true).catch(function(){});
+      popup({title:"Happy New Year 2027 \uD83C\uDF89",text:"Thank you for trading with PipsMind. From all of us at Abdi Trades, we wish you a disciplined, patient and consistently profitable 2027.\n\nOne thought for the year: protect your capital first. Risk a small, fixed amount on every trade, follow your plan, and judge yourself by how well you kept your rules, not by the result of a single trade. Journal every trade and review it weekly. Consistency is what compounds.",ok:"Thank you",ms:60000})
+    })()
+  }).catch(function(){})
+}
 /* ---- Per-user summary (used by the private admin page) ---- */
 var USJ=0,USTM=null;
 function usKey(){return "pm_usc_"+uid}
